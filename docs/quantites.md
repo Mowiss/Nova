@@ -184,27 +184,6 @@ La colonne « Version 1.2 » garde les quantités précédentes, au cas où il f
 | Barillet garni | Bastos | 1 | **3** | 1,5 % |
 | Chargeur plein | Bastos | 1 | **2** | 1,0 % |
 
-## Départ : 60 cartes
-
-| Carte | Type | Version 1.2 | Maintenant | Part de la pioche |
-|---|---|---|---|---|
-| Bat'a'clou | Arme | 2 | **6** | 10,0 % |
-| Stylet d'assassin | Arme | 5 | **4** | 6,7 % |
-| Grimoire Boule de feu | Arme | 4 | 4 | 6,7 % |
-| Revolver Bolt .38 | Arme | 1 | **3** | 5,0 % |
-| Bras Piston | MOD | 7 | **3** | 5,0 % |
-| Sacoche banane | Sac | 4 | **5** | 8,3 % |
-| Sac à main | Sac | 4 | **2** | 3,3 % |
-| $kraps | Objet | 2 | **5** | 8,3 % |
-| Grenade S.M.O.C.K | Consommable | 7 | **3** | 5,0 % |
-| Bastos perdu | Bastos | 5 | **6** | 10,0 % |
-| Paire de Bastos | Bastos | 3 | 3 | 5,0 % |
-| Trou dans le sol | Fourberie | 2 | 2 | 3,3 % |
-| Trou dans le mur | Fourberie | 4 | 4 | 6,7 % |
-| Steak de raptor | Fourberie | 3 | 3 | 5,0 % |
-| Grasse matinée | Fourberie | 4 | **5** | 8,3 % |
-| Assurance vie | Fourberie | 3 | **2** | 3,3 % |
-
 ## Personnages : 8 cartes
 
 | Carte | Type | Version 1.2 | Maintenant | Part de la pioche |

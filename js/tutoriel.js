@@ -3,17 +3,17 @@
 // Tout se déduit de la situation : annuler un choix ou recommencer ne demande rien de particulier.
 
 const MOI = 0, LUI = 1;
-const STYLET = "dep-stylet-d-assassin", BRAS = "dep-bras-piston", SACOCHE = "dep-sacoche-banane", GRENADE = "dep-grenade-s-m-o-c-k", BASTOS = "dep-bastos-perdu", GRIMOIRE = "dep-grimoire-boule-de-feu";
+const STYLET = "loot-stylet-d-assassin", BRAS = "loot-bras-piston", SACOCHE = "loot-sacoche-banane", GRENADE = "loot-grenade-s-m-o-c-k", BASTOS = "loot-bastos-perdu", GRIMOIRE = "loot-grimoire-boule-de-feu";
 const PARADE = "loot-un-plan-previsible", VOL = "loot-mains-baladeuses", HEROS = "hero-la-trifide", HEROS_LUI = "hero-l-elfe";
 const GNOME = "ave-gnome-chapardeur", RAPTOR = "ave-raptor-laser", FLAMAND = "ave-flamand-gore", LAPILOPE = "ave-lapilope", PORTE = "ave-exploration-entree", SORTIE = "exp-par-ici-la-sortie", CACHE = "exp-cache-de-bastos-2";
 const RAVITAILLEMENT = "ave-ravitaillement", TROPHEE = "ave-trophee";
 
 /** Cartes dans l'ordre où elles sont piochées, les deux joueurs confondus. */
 export const PIOCHES = {
-  depart: [STYLET, BRAS, BASTOS, SACOCHE, GRENADE, /* l'adversaire */ GRIMOIRE, SACOCHE, "dep-grasse-matinee", "dep-trou-dans-le-mur", "dep-skraps"],
   aventure: [GNOME, RAVITAILLEMENT, RAPTOR, "ave-proto-pigeon", PORTE, PORTE, FLAMAND, TROPHEE, LAPILOPE],
   exploration: [CACHE, "exp-cache-de-bastos-1", SORTIE, SORTIE],
-  loot: [PARADE, "loot-soda-novacola", "loot-soda-novacola", "loot-p-q-uantique", VOL, "loot-sac-a-dos"],
+  // Les 5 premières cartes de chaque joueur, puis celles gagnées en route
+  loot: [STYLET, BRAS, BASTOS, SACOCHE, GRENADE, /* l'adversaire */ GRIMOIRE, SACOCHE, "loot-grasse-matinee", "loot-trou-dans-le-mur", "loot-skraps", PARADE, "loot-soda-novacola", "loot-soda-novacola", "loot-p-q-uantique", VOL, "loot-sac-a-dos"],
 };
 export const LECONS = ["Préparation", "Le combat", "L'entraide et les missions", "Les Fourberies et le donjon", "La défaite", "La victoire"];
 
@@ -72,7 +72,7 @@ export function guide(p) {
     if (d.titre === "Victoire") return l === 1 ? dit(`Gagné ! Vous avez pioché 1 Loot : ${nom(PARADE)}. Gardez cette carte, elle vous servira bientôt.`)
       : l === 2 ? dit(`Gagné ! ${lui} reçoit 1 Loot tiré au hasard, les 2 autres sont pour vous. Ce sont des **consommables** : juste ce que demande la quête.`) : null;
     if (d.titre === "Défaite") return E.combat ? dit("Perdu, mais pas mort. Voyons comment vous en sortir.")
-      : dit(`**Et sans assez de cartes à défausser ?** ${nom("dep-repromaton")} vous sauve. Sinon, vous payez 5 Bastos. Sinon, votre personnage **meurt** : ses cartes et ses Bastos vont aux autres. Il revient au tour suivant, avec de nouvelles cartes et **toutes ses missions**.`);
+      : dit(`**Et sans assez de cartes à défausser ?** ${nom("loot-repromaton")} vous sauve. Sinon, vous payez 5 Bastos. Sinon, votre personnage **meurt** : ses cartes et ses Bastos vont aux autres. Il revient au tour suivant, avec de nouvelles cartes et **toutes ses missions**.`);
     if (id(derniere?.uid) === VOL) return dit(`Quand une carte est révélée, les autres joueurs peuvent réagir avec une **Fourberie**. ${lui} en profite pour essayer de voler votre arme !`);
     if (id(derniere?.uid) === PARADE) return dit("Bien joué : le vol est annulé et votre arme reste à vous. Une carte jouée part à la défausse.");
     if (derniere?.evenement?.type === "lieu") return dit(J.lieu === "interieur" ? "Vous voilà en **Intérieur**. En franchissant une porte, on **pioche aussitôt** dans le nouveau paquet : voyons ce que cache ce donjon."

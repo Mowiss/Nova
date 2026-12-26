@@ -5,7 +5,7 @@
   "limiteMain": 5,
   "nombreMains": 2,
   "prixRepromatologie": 5,
-  "paquetDepart": true,
+  "paquetDepart": false,
   "defaiteDefausse": true,
   "garderPersonnage": true,
   "piocheAuPassage": true,

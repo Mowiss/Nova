@@ -30,7 +30,7 @@ test("un objet détruit par une créature ou un piège nomme la carte responsabl
 });
 test("tirer avec une arme à feu ne la fait pas perdre", () => {
   let tirs = 0;
-  for (let graine = 21; graine < 27; graine++) {
+  for (let graine = 21; graine < 41; graine++) {
     const p = new Partie({ cartes, joueurs: ["Ada", "Bob", "Cléo"].map((nom) => ({ nom, ia: true })), graine, reglages });
     for (let i = 0; p.demande && p.etat.tour < 150 && i < 40000; i++) {
       if (p.demande.genre === "pause") { p.continuer(); continue; }

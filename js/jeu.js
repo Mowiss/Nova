@@ -18,7 +18,7 @@ import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "1.9";
+const VERSION = "2.0";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;

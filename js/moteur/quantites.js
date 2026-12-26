@@ -28,7 +28,6 @@ const convient = (c, cible) => (cible.cartes ? cible.cartes.includes(c.id) || ci
 /** Cartes encore en jeu, mais devenues inutiles à cause des quantités choisies. */
 export function sansIssue(cartes, q) {
   const nom = Object.fromEntries(cartes.map((c) => [c.id, c.nom])), alertes = [];
-  if (!cartes.some((c) => c.pile === "depart" && c.type === "arme" && quantite(c, q))) alertes.push({ id: "depart", texte: "Le paquet de départ n'a plus d'arme : elles seront prises dans le Loot." });
   const reste = (cible) => cartes.reduce((n, c) => n + (convient(c, cible) ? quantite(c, q) : 0), 0);
   for (const c of cartes) {
     if (!quantite(c, q)) continue;

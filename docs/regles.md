@@ -9,8 +9,8 @@ Une mission est une quête qui s'accomplit : fournir les cartes demandées, atte
 
 ## Mise en place
 1. Chaque joueur choisit un personnage et le place côté **Surface**.
-2. Quatre pioches : **Aventure**, **Exploration**, **Loot** et **Départ**.
-3. Chaque joueur pioche **5 cartes Départ**, dont **exactement une arme**, et peut s'équiper aussitôt.
+2. Trois pioches : **Aventure**, **Exploration** et **Loot**.
+3. Chaque joueur pioche **5 cartes Loot** et peut s'équiper aussitôt.
 4. Le premier joueur est tiré au hasard.
 
 ## Tour de jeu
@@ -46,16 +46,9 @@ La main est limitée à **5 cartes** (6 pour le Démon), plus les sacs. L'excéd
 5. **En cas de défaite, chaque participant défausse autant de cartes que le Loot de la créature.** Il les choisit dans sa main et son équipement. La quantité n'est pas partagée : chacun paie la sienne en entier.
 6. Celui qui n'a pas assez de cartes à défausser meurt. Les autres survivent. Une carte de fuite évite les deux.
 
-## Paquet de départ
-Il sert seulement aux personnages neufs : au début de la partie et à chaque retour après une mort. Le joueur pioche 5 cartes et doit avoir **une arme, ni plus ni moins**.
-- **Plusieurs armes :** il en garde une, défausse les autres et repioche autant de cartes. Il recommence jusqu'à n'avoir qu'une arme.
-- **Aucune arme :** il pioche jusqu'à trouver une arme, puis choisit une carte de sa main pour lui faire de la place. Cette carte et toutes les autres cartes tirées sont remélangées dans le paquet.
-
-Une carte Départ défaussée rejoint la défausse du paquet de départ, même en cours de partie.
-
 ## Mort
 - **5 Bastos ou plus :** payer 5 Bastos et tout conserver.
-- **Moins de 5 Bastos :** le personnage meurt. Sa main, son équipement et ses Bastos sont mélangés, puis distribués un par un aux autres, en commençant par le joueur le moins riche puis dans le sens du tour. À son tour suivant, le joueur revient avec le même personnage, 5 cartes Départ et 0 Bastos.
+- **Moins de 5 Bastos :** le personnage meurt. Sa main, son équipement et ses Bastos sont mélangés, puis distribués un par un aux autres, en commençant par le joueur le moins riche puis dans le sens du tour. À son tour suivant, le joueur revient avec le même personnage, 5 cartes Loot et 0 Bastos.
 
 ## Règles d'or
 - Si une carte contredit les règles, la carte a raison.
@@ -114,7 +107,5 @@ En écrivant le jeu, d'autres cas sont apparus. Voici comment ils sont réglés 
 | J19 | Défaite : cartes qui comptent | Celles de la main et de l'équipement, y compris une créature portée. Les $kraps, impossibles à défausser, ne comptent pas. Les compagnons et les mutations non plus |
 | J20 | Défaite : quantité à défausser | Le Loot affiché pendant le combat. Si une carte l'augmente (« Stimulant de combat »), le prix de la défaite augmente aussi |
 | J21 | Corbours, qui dévore le meilleur objet | Dès que le joueur ne peut pas payer la défaite en cartes, même s'il survit ensuite avec « Assurance vie » ou 5 Bastos (choix confirmé en version 1.4) |
-| J22 | Paquet de départ épuisé ou sans arme | Il est complété avec le Loot |
-| J23 | Cartes Départ et quêtes | Elles valent les cartes Loot du même nom, par exemple les $kraps pour Kessaoutss ou l'Artisan |
 | J24 | Créature demandée par plusieurs quêtes (« Trophée » et « Prime ») | Le joueur choisit à laquelle il la donne : une créature ne sert qu'une fois, tout de suite après le combat et en Surface |
 | J25 | Pioche automatique après un changement de lieu | Une seule carte en plus par pioche : si c'est encore une porte, le joueur change de lieu et son tour continue. Elle ne vaut que pour « Exploration » et « Par ici la sortie », piochées par le joueur dont c'est le tour. Une Fourberie qui déplace un joueur (« Trou dans le sol », « Trou dans le mur ») ne fait pas piocher, et « Porte murée » annule aussi la pioche |

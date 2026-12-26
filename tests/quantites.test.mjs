@@ -64,7 +64,7 @@ test("des paquets tirés au hasard ne bloquent jamais une partie", () => {
       if (d.genre === "pause") p.continuer(); else p.repondre(d.joueurs[0], decider(p, d.joueurs[0], d, alea));
     }
     assert.ok(controles > 3);
-    for (const c of cartes) assert.equal(compter(p, c.id), quantite(c, quantites));
+    for (const c of cartes) assert.equal(compter(p, c.id), c.pile === "depart" ? 0 : quantite(c, quantites));
     const copie = Partie.rejouer({ cartes, joueurs: joueurs(nombre), graine: g, reglages, quantites }, p.suite);
     for (const x of [p, copie]) while (x.demande?.genre === "pause") x.continuer();
     assert.equal(copie.etat.tour, p.etat.tour);

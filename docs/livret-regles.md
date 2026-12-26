@@ -1,6 +1,6 @@
 # NOVA : livret de règles
 
-Règles à jour au 26 décembre 2026, version 1.5 du jeu. Elles valent pour le jeu vidéo comme pour une partie avec les cartes imprimées.
+Règles à jour au 26 décembre 2026, version 2.0 du jeu. Elles valent pour le jeu vidéo comme pour une partie avec les cartes imprimées.
 
 **En bref.** De 2 à 6 aventuriers explorent Aldébaran. À votre tour, vous vous équipez, vous affrontez ce que vous piochez, puis vous faites avancer les quêtes. Entraide, promesses et coups bas sont permis.
 
@@ -17,17 +17,11 @@ La partie s'arrête **dès qu'un joueur atteint l'un des deux objectifs** :
 - Atteindre l'objectif en Bastos suffit à tout moment, même pendant le tour d'un autre joueur.
 
 ## 2. Mise en place
-1. Préparez quatre pioches mélangées : **Aventure**, **Exploration**, **Loot** et **Départ**.
+1. Préparez trois pioches mélangées : **Aventure**, **Exploration** et **Loot**.
 2. Tirez le premier joueur au hasard.
 3. Dans l'ordre du tour, chacun choisit un personnage différent et le place côté **Surface**. Il le garde toute la partie.
-4. Chacun pioche **5 cartes Départ**, dont une seule arme (voir ci-dessous).
+4. Chacun pioche **5 cartes Loot**.
 5. Chacun peut s'équiper aussitôt. L'Humain reçoit ses 2 Bastos.
-
-### Le paquet de départ
-Il ne sert qu'aux personnages neufs : en début de partie et à chaque retour après une mort. Il faut avoir **une arme, ni plus ni moins**.
-
-- **Plusieurs armes :** gardez-en une, défaussez les autres et repiochez autant de cartes. Recommencez jusqu'à n'avoir qu'une arme.
-- **Aucune arme :** piochez jusqu'à en trouver une, puis choisissez une carte de votre main pour lui faire de la place. Cette carte et toutes les autres cartes tirées sont remélangées dans le paquet.
 
 ## 3. Les personnages
 
@@ -128,7 +122,7 @@ Un joueur en danger de mort applique la première solution possible :
 2. **Payer 5 Bastos** : il survit et garde tout le reste. S'il les a, il paie.
 3. **Mourir.** Sa main, son équipement et ses Bastos sont mélangés, puis distribués un par un aux autres joueurs, en commençant par le moins riche, puis dans le sens du tour. Ses compagnons et ses mutations sont défaussés.
 
-**À son tour suivant**, il revient en Surface avec le même personnage, 5 cartes Départ, 0 Bastos et **toutes ses missions accomplies**. Il joue ce tour normalement.
+**À son tour suivant**, il revient en Surface avec le même personnage, 5 cartes Loot, 0 Bastos et **toutes ses missions accomplies**. Il joue ce tour normalement.
 
 Pendant la **Comète millénaire**, un joueur en Surface ne peut utiliser ni « Assurance vie » ni ses 5 Bastos : il meurt.
 
@@ -214,9 +208,8 @@ Les quatre bars (Le Bar Bar, Le Cyber Balto, Le Pink Flamingo, So Dom & Go More)
 | Sujet | Avant | Maintenant |
 |---|---|---|
 | Victoire | 20 Bastos | 3 missions ou 20 Bastos, avec une partie courte à 2 missions ou 10 Bastos |
-| Cartes de départ | 5 cartes Loot | 5 cartes d'un paquet de départ, dont exactement une arme |
 | Combat perdu | La mort, sauf fuite | Défausser autant de cartes que le Loot de la créature, la mort si l'on n'en a pas assez |
-| Retour après une mort | Nouveau personnage, 5 cartes Loot | Même personnage, 5 cartes Départ, missions conservées |
+| Retour après une mort | Nouveau personnage, 5 cartes Loot | Même personnage, 5 cartes Loot, missions conservées |
 | Changement de lieu | La pioche attend le tour suivant | Une carte du nouveau paquet est piochée aussitôt |
 | Bastos | Gagnés grâce aux cartes et aux ventes | Aussi des cartes Bastos (+1 à +5) à encaisser |
 | Quêtes | Sans ces trois cartes | Trophée, Prime et Ravitaillement ajoutées |

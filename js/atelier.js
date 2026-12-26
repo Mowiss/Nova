@@ -7,7 +7,7 @@ import { borner, MAXIMUM, MINIMUM, modifiees, nettoyer, quantite, resume, sansIs
 
 const FAMILLES = { feu: "arme à feu", energie: "arme à énergie", "corps-a-corps": "corps à corps", epee: "épée", magie: "magie", outil: "outil" };
 const TEINTES = { heros: "#e83030", quete: "#1c9a22", rencontre: "#f26d00", environnement: "#d3a821", creature: "#a83aab", armure: "#7f9cf5", sac: "#94a3b8", arme: "#4f7ae0", objet: "#2dd4bf", mod: "#a78bfa", consommable: "#f472b6", bastos: "#ffd23f", fourberie: "#30c2e9" };
-const ORDRE = ["aventure", "exploration", "loot", "depart", "personnage"];
+const ORDRE = ["aventure", "exploration", "loot", "personnage"];
 const ETATS = [["", "Toutes les cartes"], ["modifiee", "Modifiées"], ["retiree", "Retirées du jeu"], ["verifier", "À vérifier"]];
 
 const s = (n) => (n > 1 ? "s" : "");

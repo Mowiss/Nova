@@ -568,7 +568,16 @@ test("Défaite à plusieurs : chacun paie la quantité entière, seul celui qui 
   assert.deepEqual(paye, [["J0", 3], ["J1", 3]]); assert.deepEqual([0, 1, 2].map((k) => t.J(k).mort), [false, false, true]);
 });
 
-// ---------------------------------------------------------------- Paquet de départ
+test("Version 2.0 : les 5 cartes de départ viennent du Loot, il n'y a plus de paquet Départ", () => {
+  const reglages = JSON.parse(readFileSync(new URL("../donnees/reglages.json", import.meta.url), "utf8"));
+  const p = new Partie({ cartes, joueurs: [{ nom: "A" }, { nom: "B", ia: true }, { nom: "C", ia: true }], graine: 8, reglages });
+  while (p.demande.contexte === "heros") p.repondre(p.demande.joueurs[0], p.demande.options[p.demande.joueurs[0]][0].id);
+  assert.equal(p.demande.contexte, "preparation");
+  for (const J of p.etat.joueurs) { assert.equal(J.main.length, 5); assert.ok(J.main.every((u) => p.def(u).pile === "loot")); }
+  assert.ok(!p.etat.cartes.some((id) => id.startsWith("dep-")));
+});
+
+// ---------------------------------------------------------------- Paquet de départ (seulement pour rejouer les parties des versions 1.0 à 1.9)
 const depart = (graine, nombre, quantites = {}, reglages = {}) => new Partie({ cartes, joueurs: Array.from({ length: nombre }, (_, i) => ({ nom: `J${i}`, ia: true })), graine, quantites, reglages: { paquetDepart: true, defaiteDefausse: true, garderPersonnage: true, delaiReaction: 0, ...reglages } });
 const armes = (p, J) => J.main.filter((u) => p.def(u).type === "arme").length;
 /** Joue jusqu'au premier entretien ; rend les décisions rencontrées. */
