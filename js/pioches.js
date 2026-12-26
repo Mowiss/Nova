@@ -1,4 +1,4 @@
-// Les pioches posées sur la table, et le trajet des cartes entre pioches, joueurs, centre de la table et défausses.
+// Les pioches posées sur la table, et le trajet des cartes entre pioches, joueurs et centre de la table. Une carte défaussée retourne vers sa pioche.
 import { adresseImage, el } from "./carte.js";
 import * as anim from "./animations.js";
 
@@ -39,18 +39,14 @@ export function dessinerPioches(zone, { partie, prete, tirer, voir }) {
   const E = partie.etat;
   // Une partie commencée avant la version 1.0 n'a pas de paquet de départ.
   zone.replaceChildren(...Object.keys(NOMS).filter((pile) => pile !== "depart" || partie.regles.paquetDepart).map((pile) => {
-    const n = E.pioches[pile].length, l = E.defausses[pile], dessus = l.length ? partie.def(l.at(-1)) : null, aMoi = prete === pile;
-    const reste = el("b", "reste", String(n)), pioche = el("button", "pioche", dosDeCarte(pile), reste), rebut = el("button", "rebut");
-    pioche.type = rebut.type = "button";
-    pioche.dataset.pioche = rebut.dataset.rebut = pile;
+    // La défausse ne se montre pas : on la consulte en touchant la pioche.
+    const n = E.pioches[pile].length, aMoi = prete === pile, pioche = el("button", "pioche", dosDeCarte(pile));
+    pioche.type = "button";
+    pioche.dataset.pioche = pile;
     pioche.style.setProperty("--epais", n ? Math.min(4, Math.ceil(n / 25)) : 0);
-    pioche.setAttribute("aria-label", aMoi ? `Piocher une carte ${NOMS[pile]}` : `Pioche ${NOMS[pile]} : ${n} carte${s(n)}. Voir le détail`);
+    pioche.setAttribute("aria-label", aMoi ? `Piocher une carte ${NOMS[pile]}` : `Pioche ${NOMS[pile]} : ${n} carte${s(n)}. Voir le détail et la défausse`);
     pioche.onclick = aMoi ? tirer : () => voir(pile);
-    if (dessus?.image) { const i = el("img"); Object.assign(i, { src: adresseImage(dessus.image), alt: "" }); rebut.append(i); }
-    if (l.length) rebut.append(el("b", "", String(l.length)));
-    rebut.setAttribute("aria-label", `Défausse ${NOMS[pile]} : ${l.length} carte${s(l.length)}${dessus ? `, dernière : ${dessus.nom}` : ""}. Voir le détail`);
-    rebut.onclick = () => voir(pile);
-    return el("div", `paquet${aMoi ? " prete" : ""}${n ? "" : " epuisee"}`, el("strong", "", NOMS[pile]), pioche, rebut);
+    return el("div", `paquet${aMoi ? " prete" : ""}${n ? "" : " epuisee"}`, pioche, el("strong", "", NOMS[pile]), el("b", "reste", String(n)));
   }));
 }
 
@@ -58,7 +54,7 @@ export function dessinerPioches(zone, { partie, prete, tirer, voir }) {
 function rectangle(lieu, { moi, centre }) {
   const [quoi, x] = lieu.split(":");
   if (quoi === "centre") return centre;
-  const cible = { pioche: `#pioches [data-pioche="${x}"]`, defausse: `#pioches [data-rebut="${x}"]`, tapis: "#tapis .rangee", joueur: Number(x) === moi ? "#moi .zone-main" : `#rivaux [data-j="${x}"]` }[quoi];
+  const cible = { pioche: `#pioches [data-pioche="${x}"]`, defausse: `#pioches [data-pioche="${x}"]`, tapis: "#tapis .rangee", joueur: Number(x) === moi ? "#moi .zone-main" : `#rivaux [data-j="${x}"]` }[quoi];
   const r = cible && document.querySelector(cible)?.getBoundingClientRect();
   if (!r?.width) return null;
   if (quoi === "tapis" && r.top > document.querySelector(".table").getBoundingClientRect().bottom - 20) return null; // plus bas que la partie visible
@@ -127,6 +123,6 @@ export function animerTrajets({ avant, apres, partie, moi, centre, recevoir }) {
     if (!p) continue;
     if (retours > 2) p.classList.add("melange");
     else if (sorties) p.classList.add("tiree");
-    if (sorties || retours) anim.compter(p.querySelector(".reste").firstChild, avant.filter((ou) => ou === `pioche:${pile}`).length, apres.filter((ou) => ou === `pioche:${pile}`).length);
+    if (sorties || retours) anim.compter(p.parentElement.querySelector(".reste").firstChild, avant.filter((ou) => ou === `pioche:${pile}`).length, apres.filter((ou) => ou === `pioche:${pile}`).length);
   }
 }

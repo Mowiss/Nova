@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 2.2 | 26/12/2026 | Défausses retirées de la table, à consulter en touchant une pioche |
 | 2.1 | 26/12/2026 | Plateau en haut de l'écran : piste de Bastos en surface et sous terre, un pion par joueur, une étoile par mission |
 | 2.0 | 26/12/2026 | Plus de paquet Départ : les 5 cartes de départ viennent de la pioche Loot, sans arme garantie |
 | 1.9 | 26/12/2026 | Choix du personnage : tous en éventail dans les mains, celui qu'on touche en sort |
