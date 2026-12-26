@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 2.6 | 26/12/2026 | Le texte des cartes n'est plus recopié à côté : la carte est agrandie |
 | 2.5 | 26/12/2026 | Table recadrée par Momo, décor toujours à jour après une mise en ligne |
 | 2.4 | 26/12/2026 | Table à bord perdu en bas, à gauche et à droite |
 | 2.3 | 26/12/2026 | Établi sous les mains : équipement posé autour de la silhouette, relié à la craie, POWER sur l'écran |

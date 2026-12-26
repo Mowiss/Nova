@@ -20,7 +20,7 @@ import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "2.5";
+const VERSION = "2.6";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -764,20 +764,16 @@ function dessinerScene(d) {
     const lignes = E.journal.slice(E.debut.ligne).filter((l) => l.ton !== "tour");
     montre = lignes.find((l) => l.ton === "pioche")?.uid ?? null;
     haut.append(el("h2", "", d.titre));
-    if (partie.J(E.actif).ia) haut.append(el("p", "", "Joué par l'ordinateur : rien à décider."));
-    if (montre !== null) haut.append(el("p", "lecture", texteDe(montre)));
     bas.append(deroule(lignes), ecarts() ?? "", el("div", "choix", Object.assign(bouton(suivant(), () => { jeton++; terminerBilan(); avancer(); }, "bouton principal"), { id: "continuer" }), enTutoriel() || suivant() === "Passer à mon tour" ? null : bouton("Aller à mon tour", () => { jeton++; allerAMonTour = true; terminerBilan(); avancer(); })));
   } else if (coup) {
-    haut.append(el("h2", "", `${partie.nom(coup.evenement.par)} vous vise !`), el("p", "", `${partie.nom(coup.evenement.par)} joue « ${def(coup.uid).nom} » contre vous.`), el("p", "lecture", texteDe(coup.uid)));
+    haut.append(el("h2", "", `${partie.nom(coup.evenement.par)} vous vise !`), el("p", "", `${partie.nom(coup.evenement.par)} joue « ${def(coup.uid).nom} » contre vous.`));
     bas.append(el("p", "effet-coup", suiteDuCoup(coup)), el("div", "choix", bouton("Continuer", () => { jeton++; anim.couperBannieres(); partie.continuer(); avancer(); }, "bouton principal")));
   } else if (d.genre === "pause") {
     haut.append(pourquoiMoi(d) ?? "", el("h2", "", d.titre || partie.nom(d.pour)));
-    if (montre !== null && d.titre === def(montre).nom) haut.append(el("p", "lecture", texteDe(montre)));
     bas.append(evenements(), el("div", "choix", bouton("Continuer", () => { jeton++; anim.couperBannieres(); partie.continuer(); avancer(); }, "bouton principal")));
   } else if (!aMoi) montre = sceneSpectateur(d, haut, bas) ?? montre;
   else if (d.genre === "reaction") {
     haut.append(el("h2", "", d.titre), el("p", "", recitReaction(d)));
-    if (montre !== null) haut.append(el("p", "lecture", texteDe(montre)));
     // Mêmes cartes que celles entourées dans la main : on peut les jouer ici ou les toucher pour les lire.
     const jouer = d.options[MOI].filter((o) => o.uid !== undefined).map((o) => bouton(`Jouer « ${def(o.uid).nom} »`, () => repondre(o.id)));
     const passer = d.options[MOI].some((o) => o.id === "passer") ? bouton("Laisser faire", () => repondre("passer"), "bouton principal") : null; // le guide peut écarter ce choix
@@ -789,7 +785,6 @@ function dessinerScene(d) {
     haut.append(pourquoiMoi(d) ?? "", el("h2", "", d.titre));
     if (d.texte) haut.append(el("p", d.contexte === "aventure" ? "si-place" : "", d.texte));
     if (parole) haut.append(bulle());
-    else if (montre !== null && !["defausser", "heros"].includes(d.contexte)) haut.append(el("p", "lecture", texteDe(montre)));
     if (d.contexte === "entretien" && recents.length) bas.append(evenements());
     if (d.contexte === "combat" || d.contexte === "renfort") bas.append(duel(d.sujet), ...conseilsCombat(d));
     else if (E.combat && ["aide", "promesse", "marchandage"].includes(d.contexte)) {
@@ -816,13 +811,18 @@ function dessinerScene(d) {
   if (imprevu && d.numero !== vu?.numero) $(".table").scrollTop = 0; // l'explication doit se voir en premier
   scene.classList.toggle("sans-carte", montre === null || d?.contexte === "heros");
   const carte = montre === null || d?.contexte === "heros" ? null : el("button", "montree", dessinerCarte(def(montre)));
-  if (carte) { carte.type = "button"; carte.setAttribute("aria-label", `Agrandir « ${def(montre).nom} »`); carte.onclick = () => ouvrirCarte(montre); carte.dataset.uid = montre; if (scene.dataset.montre !== String(montre)) retournable(carte, def(montre)); }
+  if (carte) { carte.type = "button"; carte.setAttribute("aria-label", `Agrandir « ${def(montre).nom} ». ${texteDe(montre)}`); carte.onclick = () => ouvrirCarte(montre); carte.dataset.uid = montre; if (scene.dataset.montre !== String(montre)) retournable(carte, def(montre)); }
   scene.classList.toggle("neuve", Boolean(d) && d.numero !== vu?.numero);
-  haut.querySelector("h2")?.classList.add("titre-scene");
+  // La carte dit déjà son nom et son texte : à côté, on ne garde que ce qu'elle ne dit pas.
+  const titre = haut.querySelector("h2");
+  titre?.classList.add("titre-scene");
+  if (carte && titre && titre.textContent === el("h2", "", def(montre).nom).textContent) titre.classList.add("deja-lu");
+  const nombre = bas.querySelectorAll(".bouton").length, aCote = Boolean(carte) && nombre <= (haut.querySelector(".parole") ? 2 : 3) && !bas.querySelector(".choix-cartes");
+  scene.classList.toggle("a-cote", aCote);
+  // Beaucoup de boutons : ils passent sous la carte, et le duel remplit la place libre à côté d'elle.
+  if (carte && !aCote && bas.querySelector(".duel")) haut.append(bas.querySelector(".duel"));
   scene.dataset.montre = String(montre);
   scene.replaceChildren(...[carte, haut, bas].filter(Boolean));
-  const texte = haut.querySelector(".lecture");
-  if (texte && d.genre !== "reaction" && texte.scrollHeight > texte.clientHeight + 2) { const b = bouton("Lire la suite", () => ouvrirCarte(montre), "lire-suite"); texte.after(b); }
 }
 /** En ligne, pendant qu'un autre joueur décide : la carte en jeu, ce qui s'est passé depuis le début du tour et qui l'on attend. */
 function sceneSpectateur(d, haut, bas) {
@@ -831,7 +831,6 @@ function sceneSpectateur(d, haut, bas) {
   haut.append(el("h2", "", !E.tour ? "Préparation" : E.actif === MOI ? "Votre tour" : `Tour de ${partie.nom(E.actif)}`));
   // Pendant les réactions, on ne nomme pas ceux qui hésitent : cela révélerait qu'ils ont une carte à jouer.
   haut.append(el("p", "attente-joueur", d.genre === "reaction" ? "Les autres joueurs peuvent réagir…" : `${partie.nom(qui)} ${OCCUPATIONS[d.contexte] ?? "réfléchit"}…`));
-  if (carte !== null) haut.append(el("p", "lecture", texteDe(carte)));
   if (hors.length) bas.append(el("div", "hors-ligne-avis", el("p", "", `${hors.map((j) => partie.nom(j)).join(" et ")} : connexion perdue.`), ...hors.map((j) => bouton(`Confier ${partie.nom(j)} à l'ordinateur`, () => confier(j)))));
   if (E.combat && !E.combat.exploit) bas.append(duel({ ...E.combat, total: partie.powerEquipe(E.combat), besoin: partie.powerAdverse(E.combat) }));
   if (lignes.length) bas.append(deroule(lignes));
