@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 2.1 | 26/12/2026 | Plateau en haut de l'écran : piste de Bastos en surface et sous terre, un pion par joueur, une étoile par mission |
 | 2.0 | 26/12/2026 | Plus de paquet Départ : les 5 cartes de départ viennent de la pioche Loot, sans arme garantie |
 | 1.9 | 26/12/2026 | Choix du personnage : tous en éventail dans les mains, celui qu'on touche en sort |
 | 1.8 | 26/12/2026 | Choix du personnage en plein écran, tenu entre les deux mains |
@@ -73,6 +74,7 @@ Les titres, images et quantités changés dans l'atelier sont enregistrés avec 
 | `donnees/version-joueurs.json` | Les cartes de l'atelier montrées aux testeurs, et l'adresse du questionnaire |
 | `outils/preparer-page.sh` | Rassemble les fichiers à envoyer à l'adresse privée du jeu |
 | `donnees/quantites-avant-0.8.json` | Les quantités d'avant la version 0.8, pour relire les anciens journaux |
+| `js/plateau.js`, `style/plateau.css`, `images/plateau.webp` | Le plateau et les pions |
 | `js/heros.js`, `style/heros.css` | Le choix du personnage |
 | `style/main.css` | L'éventail de cartes et les deux mains |
 | `outils/un-fichier.mjs` | Fabrique la version à double-cliquer (`npm i esbuild`, puis `node outils/un-fichier.mjs`) |

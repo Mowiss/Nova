@@ -13,12 +13,13 @@ import { dessinerPlaces, dessinerSalon, formulaireEnLigne } from "./salon.js";
 import * as retouches from "./retouches.js";
 import { adapter, connue, modifiees } from "./moteur/quantites.js";
 import * as tutoriel from "./tutoriel.js";
+import { COULEURS_PIONS, dessinerPlateau, etoiles, pastille } from "./plateau.js";
 import { choixHeros } from "./heros.js";
 import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "2.0";
+const VERSION = "2.1";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -316,6 +317,17 @@ function detailPower(j) {
   const dl = el("dl", "classement", ...lignes.flatMap((l) => [el("dt", "", l.texte), el("dd", "", `${l.valeur > 0 ? "+" : ""}${l.valeur}`)]));
   return [el("p", "", lignes.length ? `POWER : ${total}` : "POWER : 0, aucun bonus actif."), dl];
 }
+const visage = (J) => ({ id: personnage(J) === null ? null : partie.etat.cartes[personnage(J)], image: imageDe(J) });
+/** Tous les joueurs, avec le POWER et les cartes que les pions du plateau ne montrent pas. */
+function ouvrirJoueurs() {
+  const E = partie.etat;
+  ouvrirFiche(el("h2", "", "Les joueurs"), el("div", "joueurs", ...E.joueurs.map((J, j) => {
+    const { id, image } = visage(J), b = el("button", `ligne-joueur${E.actif === j && E.tour ? " actif" : ""}`, pastille(id, image, COULEURS_PIONS[j % COULEURS_PIONS.length]), el("strong", "", j === MOI ? `${J.nom} (vous)` : J.nom, J.missions.length ? etoiles(J.missions.length) : null, absent(j) ? el("span", "lieu", "Hors ligne") : lieu(J)), el("span", "chiffres", ...Object.values(chiffres(J)).filter(Boolean)));
+    b.type = "button";
+    b.onclick = () => ouvrirJoueur(j);
+    return b;
+  })), bouton("Fermer", fermerFiche));
+}
 function ouvrirJoueur(j) {
   const J = partie.J(j);
   const range = (titre, uids) => (uids.length ? el("div", "", el("h3", "", titre), el("div", "rangee", ...uids.map((u) => vignette(u)))) : null);
@@ -570,15 +582,7 @@ function dessiner() {
   $("#jeu").classList.toggle("choix-heros", d?.contexte === "heros" && d.genre !== "pause" && d.joueurs.includes(MOI));
   reperes = [];
   dessinerEtat();
-  $("#rivaux").replaceChildren(...partie.autres(MOI).concat(E.joueurs.filter((J) => J.mort && J.id !== MOI).map((J) => J.id)).map((j) => {
-    const J = partie.J(j), c = chiffres(J), b = el("button", `rival${E.actif === j && E.tour ? " actif" : ""}${J.mort ? " mort" : ""}${absent(j) ? " hors-ligne" : ""}`, portrait(J), el("span", "qui", el("strong", "", J.nom), absent(j) ? el("span", "lieu", "Hors ligne") : lieu(J)), el("span", "chiffres", ...Object.values(c)));
-    reperes[j] = c;
-    b.dataset.j = j;
-    b.type = "button";
-    b.onclick = () => ouvrirJoueur(j);
-    b.setAttribute("aria-label", `${J.nom} : ${J.missions.length} missions, ${J.bastos} Bastos, ${partie.power(j).total} POWER. Voir le détail`);
-    return b;
-  }));
+  reperes = dessinerPlateau($("#rivaux"), { partie, moi: MOI, bandes: partie.regles.bastosVictoire, visage, compteurs: (j) => chiffres(partie.J(j)), absent, voir: ouvrirJoueur, voirTous: ouvrirJoueurs });
   const tirer = !attente && d?.contexte === "entretien" && d.pour === MOI && d.joueurs.includes(MOI);
   dessinerPioches($("#pioches"), { partie, prete: tirer ? partie.pileAventure(MOI) : null, tirer: piocher, voir: ouvrirPioche });
   dessinerTapis();
@@ -1169,6 +1173,7 @@ document.addEventListener("wheel", (e) => {
 
 $("#ouvrir-menu").append(icone("engrenage"));
 $("#ouvrir-menu").onclick = ouvrirMenu;
+$("#ouvrir-journal").append(icone("journal"));
 $("#ouvrir-journal").onclick = ouvrirJournal;
 try {
   const [c, r] = await Promise.all(["cartes", "reglages"].map(async (f) => { const x = await fetch(`donnees/${f}.json`, { cache: "no-cache" }); if (!x.ok) throw new Error(`${f} : ${x.status}`); return x.text(); }));

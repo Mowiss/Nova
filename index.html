@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="style/animations.css">
   <link rel="stylesheet" href="style/pioches.css">
   <link rel="stylesheet" href="style/main.css">
+  <link rel="stylesheet" href="style/plateau.css">
   <link rel="stylesheet" href="style/heros.css">
   <link rel="stylesheet" href="style/atelier.css">
 </head>
@@ -25,10 +26,10 @@
   <div id="jeu" class="jeu" hidden>
     <header class="barre">
       <p id="etat-tour"></p>
-      <button type="button" class="petit" id="ouvrir-journal">Journal</button>
+      <button type="button" class="petit" id="ouvrir-journal" aria-label="Journal de la partie"></button>
       <button type="button" class="petit" id="ouvrir-menu" aria-label="Menu et paramètres"></button>
     </header>
-    <section class="rivaux" id="rivaux" aria-label="Adversaires"></section>
+    <section class="rivaux" id="rivaux" aria-label="Plateau"></section>
     <section class="pioches" id="pioches" aria-label="Pioches et défausses"></section>
     <main class="table">
       <section class="guide" id="guide" aria-live="polite" hidden></section>
