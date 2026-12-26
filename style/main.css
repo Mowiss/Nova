@@ -40,9 +40,7 @@
 .anime .robot-part .main-robot { display: block; animation: robot-entre .3s ease-in reverse forwards; }
 @keyframes robot-entre { from { transform: translate(70%, 60%); } }
 
-.zone-equip:has(.rien) { display: none; }
-@media (max-width: 899px) { .zones h3 { display: none; } }
-@media (min-width: 900px) { .zones:has(.zone-equip .rien) { grid-template-columns: minmax(0, 1fr); } .eventail { margin: 0; --c: clamp(84px, 14dvh, 130px); --pas: min(var(--c) * .86, var(--libre) / max(1, var(--n) - 1)); } }
+@media (min-width: 900px) { .eventail { --pas: min(var(--c) * .86, var(--libre) / max(1, var(--n) - 1)); } }
 
 /* Le logo NOVA de l'accueil */
 .accueil-jeu .logo { width: min(82vw, 400px); height: auto; justify-self: center; filter: drop-shadow(0 0 14px rgb(48 194 233 / .45)); }

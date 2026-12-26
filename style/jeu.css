@@ -149,7 +149,6 @@
 .vignette .nom { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.1em; margin: .15rem .25rem .2rem; font-size: .8rem; line-height: 1.05; font-weight: 700; }
 .vignette .badge { position: absolute; top: 2px; padding: 0 .3rem; border-radius: 5px; background: rgb(11 15 26 / .88); font-size: .9rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .vignette .badge.m { right: 2px; padding: .1rem .25rem; color: #7dd3fc; } .vignette .badge.g { left: 2px; color: #fbbf24; } .vignette .badge.d { right: 2px; color: #34d399; }
-@media (max-width: 899px) { .zone-equip .vignette .badge.d { top: auto; bottom: 2px; } }
 @media (max-height: 620px) and (max-width: 899px) { .scene.imprevu .lecture, .scene.imprevu .lire-suite { display: none; } }
 .vignette.active { box-shadow: 0 0 0 2px var(--accent); }
 .vignette.nouvelle { box-shadow: 0 0 0 2px #34d399; }
@@ -158,19 +157,7 @@
 .choix .bouton.mission { border-color: #7dd3fc; background: #12304d; color: #e6f6ff; font-weight: 700; }
 .vignette.choisie { outline: 4px solid var(--alerte); outline-offset: -2px; }
 
-.moi { border-top: 1px solid var(--bord); background: #0f1627; padding: .4rem .7rem .5rem; display: grid; gap: .35rem; }
-.moi.actif { border-top: 2px solid var(--accent); }
-.identite { display: flex; align-items: center; gap: .6rem; }
-.identite button { padding: 0; border: 0; background: none; cursor: pointer; }
-.identite img, .identite .portrait-vide { width: 40px; height: 44px; }
-.identite img { object-fit: cover; object-position: 50% 20%; border-radius: 6px; display: block; }
-.identite .chiffres { font-size: 1.12rem; gap: 0 .9rem; }
-.identite .chiffres button { min-height: 44px; display: inline-flex; align-items: center; gap: .2rem; text-decoration: underline dotted; text-underline-offset: 4px; }
-.zones { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-.zones h3 { margin: 0; font-size: .88rem; color: var(--doux); font-weight: 600; }
-.zone-equip .vignette { --l: 62px; }
-.zone-equip .vignette .nom { display: none; }
-.zones .rien { margin: 0; color: var(--doux); font-size: .95rem; }
+.moi { display: grid; }
 
 .journal ol { margin: 0; padding: 0; list-style: none; }
 .journal li { padding: .12rem 0; }
@@ -222,9 +209,6 @@
   .suite-scene > .choix .bouton.mission { flex-basis: 100%; }
   .duel { padding: .3rem .8rem; }
   .duel strong { font-size: 1.6rem; }
-  .zone-equip .vignette { --l: 50px; }
-  .zone-main .vignette { --l: 68px; }
-  .zones h3 { display: none; }
 }
 @media (min-width: 900px) {
   .jeu { grid-template-columns: minmax(0, 1fr) 290px; }
@@ -238,11 +222,8 @@
   .scene.sans-carte .suite-scene { grid-column: 1; }
   .scene > .montree { grid-row: 1 / 4; }
   /* La main prend toute la place libre, et ses cartes se resserrent avant de devoir défiler */
-  .zones { grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 1.4rem; }
-  .zones .vignette { flex: 0 1 var(--l); min-width: 66px; }
   .tapis .rangee { flex-wrap: wrap; }
-  .vignette, .zone-equip .vignette { --l: 96px; }
-  .zone-equip .vignette .nom { display: -webkit-box; }
+  .vignette { --l: 96px; }
 }
 /* Très grand écran : pioches en colonne à gauche de la table */
 @media (min-width: 1150px) {
@@ -274,7 +255,7 @@
 }
 /* Écran court : la main n'apparaît que lorsqu'il y a une carte à y toucher, et prend alors la place des pioches */
 @media (max-width: 899px) and (max-height: 760px) {
-  .tutoriel:not(.main-utile) .zones, .tutoriel.main-utile .pioches { display: none; }
+  .tutoriel:not(.main-utile) .zone-main, .tutoriel.main-utile .pioches { display: none; }
   .tutoriel.main-utile { grid-template-rows: auto auto minmax(0, 1fr) auto; }
 }
 @media (max-width: 899px) and (max-height: 600px) {

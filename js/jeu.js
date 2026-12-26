@@ -14,12 +14,13 @@ import * as retouches from "./retouches.js";
 import { adapter, connue, modifiees } from "./moteur/quantites.js";
 import * as tutoriel from "./tutoriel.js";
 import { COULEURS_PIONS, dessinerPlateau, etoiles, pastille } from "./plateau.js";
+import { etabli } from "./etabli.js";
 import { choixHeros } from "./heros.js";
 import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "2.2";
+const VERSION = "2.3";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -609,7 +610,7 @@ function animer() {
     const db = vu.bastos[j] - avant.bastos[j], dp = vu.power[j] - avant.power[j];
     if (db) { anim.compter(r.bastos.childNodes[1], avant.bastos[j], vu.bastos[j]); anim.jaillir(r.bastos, db, db > 0 ? "gain" : "perte"); if (j === MOI) anim.eclats(r.bastos, db > 0 ? anim.OR : anim.FEU, Math.min(60, 12 + 6 * Math.abs(db))); }
     if (r.missions && vu.missions[j] !== avant.missions[j]) { anim.compter(r.missions.childNodes[1], avant.missions[j], vu.missions[j]); anim.jaillir(r.missions, vu.missions[j] - avant.missions[j], "power"); }
-    if (dp && j === MOI) { anim.compter(r.power.childNodes[1], avant.power[j], vu.power[j]); anim.jaillir(r.power, dp, dp > 0 ? "power" : "perte"); }
+    if (dp && j === MOI) { anim.compter(r.power.lastChild.firstChild, avant.power[j], vu.power[j]); anim.jaillir(r.power, dp, dp > 0 ? "power" : "perte"); }
   });
   const evts = E.journal.slice(avant.ligne).filter((l) => l.evenement).map((l) => l.evenement), pour = (type, j) => evts.find((e) => e.type === type && (j === undefined || e.j === j));
   const image = $("#scene .montree"), duel = pour("victoire", MOI) ? "vaincue" : pour("defaite", MOI) ? "gagnante" : null;
@@ -690,19 +691,13 @@ function eventail(vignettes) {
   return zone;
 }
 function dessinerMoi(J) {
-  const zone = $("#moi"), garder = [...zone.querySelectorAll(".rangee")].map((x) => x.scrollLeft);
+  const zone = $("#moi"), total = partie.power(MOI).total, power = el("button", "ecran-power", el("span", "", "POWER :"), el("b", "", String(total)));
   zone.className = `moi${partie.etat.actif === MOI && partie.etat.tour ? " actif" : ""}`;
-  const tete = el("button", "", portrait(J));
-  tete.type = "button";
-  tete.setAttribute("aria-label", "Voir mon personnage");
-  tete.onclick = () => ouvrirJoueur(MOI);
-  const { bastos: b, power: p, missions: m } = chiffres(J), pw = el("button", "c-power", ...p.childNodes);
-  pw.type = "button";
-  pw.setAttribute("aria-label", `POWER ${partie.power(MOI).total}, voir le détail`);
-  pw.onclick = () => ouvrirFiche(el("h2", "", "Mon POWER"), ...detailPower(MOI), bouton("Fermer", fermerFiche));
-  b.append(el("span", "but", ` / ${partie.regles.bastosVictoire}`));
-  m?.append(el("span", "but", ` / ${partie.regles.missionsVictoire}`));
-  reperes[MOI] = { missions: m, bastos: b, power: pw };
+  power.type = "button";
+  power.setAttribute("aria-label", `POWER ${total}, voir le détail`);
+  power.onclick = () => ouvrirFiche(el("h2", "", "Mon POWER"), ...detailPower(MOI), bouton("Fermer", fermerFiche));
+  // Missions, Bastos et lieu se lisent sur le plateau.
+  reperes[MOI] = { ...reperes[MOI], power: power };
   let rang = 0;
   const arrivee = (v, u) => { if (vu && !vu.main.has(u) && J.main.includes(u)) { v.classList.add("arrive"); v.style.setProperty("--i", rang++); } return v; };
   // Pendant une défausse, toucher une carte de la main la choisit, comme dans la liste ; les autres repères de couleur s'effacent.
@@ -712,10 +707,11 @@ function dessinerMoi(J) {
     if (jeter && J.main.includes(u)) return { classes: "bloquee" };
     return { classes: `${optionsDe(u).length ? "active" : ""} ${!jeter && connues.size && !connues.has(u) && J.main.includes(u) ? "nouvelle" : ""}` };
   };
-  const cartes_ = (l, vide) => (l.length ? el("div", "rangee", ...l.map((u) => arrivee(vignette(u, reglage(u)), u))) : el("p", "rien", vide));
-  zone.replaceChildren(el("div", "identite", tete, el("strong", "", J.nom), el("span", "chiffres", m, b, pw), lieu(J)),
-    el("div", "zones", el("div", "zone-equip", el("h3", "", "Équipement"), cartes_([...J.equip, ...J.devant], "Aucun équipement")), el("div", "zone-main", el("h3", "", `Ma main (${J.main.length} sur ${partie.limiteMain(J)})`), J.main.length ? eventail(J.main.map((u) => arrivee(vignette(u, reglage(u)), u))) : (mainsAvant = 0, el("p", "rien", "Aucune carte en main")))));
-  zone.querySelectorAll(".rangee").forEach((x, i) => { x.scrollLeft = garder[i] ?? 0; });
+  /** Où un objet se rattache au corps. */
+  const place = (u) => { const p = partie.profil(u), e = def(u).emplacement; return J.devant.includes(u) ? "autre" : p.type === "arme" || p.mains ? "arme" : ["tete", "torse", "pieds", "sac", "mod"].includes(e) ? e : p.type; };
+  const objets = [...J.equip, ...J.devant].map((u) => ({ uid: u, quoi: place(u), mains: partie.profil(u).mains, carte: arrivee(vignette(u, reglage(u)), u) }));
+  zone.replaceChildren(etabli({ objets, power, voir: () => ouvrirJoueur(MOI) }),
+    el("div", "zone-main", J.main.length ? eventail(J.main.map((u) => arrivee(vignette(u, reglage(u)), u))) : (mainsAvant = 0, el("p", "rien", "Aucune carte en main"))));
 }
 
 function recitReaction(d) {
@@ -802,7 +798,7 @@ function dessinerScene(d) {
     }
     if (d.montre) bas.append(el("div", "rangee", ...d.montre.map((u) => vignette(u))));
     const toutes = d.options[MOI], enCartes = !ACTIONS.includes(d.contexte) && !["combat", "renfort", "achat", "fuite"].includes(d.contexte);
-    if (enCartes && toutes.some((o) => o.uid !== undefined)) bas.append(d.contexte === "heros" ? choixHeros(toutes, { def, choisir: repondre, lire: ouvrirCarte }) : grilleCartes(toutes.filter((o) => o.uid !== undefined), d), indefaussables(d) ?? "");
+    if (enCartes && toutes.some((o) => o.uid !== undefined)) bas.append(d.contexte === "heros" ? choixHeros(toutes, { def, choisir: repondre, lire: ouvrirCarte }) : dejaVisibles(d) ? el("p", "consigne", `Touchez ${d.min === d.max ? `${d.min} carte${d.min > 1 ? "s" : ""}` : "des cartes"} à défausser, dans votre main ou sur la table.`) : grilleCartes(toutes.filter((o) => o.uid !== undefined), d), indefaussables(d) ?? "");
     const boutons = toutes.filter((o) => (ACTIONS.includes(d.contexte) ? o.principal || o.enVue || o.quete !== undefined : !enCartes || o.uid === undefined));
     const rang = (o) => (o.mission ? -1 : o.principal ? 0 : o.danger ? 2 : 1); // une mission à portée passe toujours en premier
     const l = [...boutons].sort((a, b) => rang(a) - rang(b)).map((o) => { const b = bouton(o.enVue ? `Jouer « ${def(o.uid).nom} » : ${o.label[0].toLowerCase()}${o.label.slice(1)}` : o.label, () => (o.id === "suite" ? piocher() : repondre(o.id)), `bouton${o.principal || boutons.length === 1 ? " principal" : ""}${o.danger ? " danger" : ""}${o.mission ? " mission" : ""}`); if (o.mission) b.prepend(icone("mission"), " "); return b; });
@@ -892,6 +888,8 @@ function indefaussables(d) {
   const l = [...new Set(noms)].map((n) => { const k = noms.filter((x) => x === n).length; return `${k > 1 ? `${k} ` : ""}« ${n} »`; }).join(" et ");
   return el("p", "note", `${l} : impossible à défausser, ${noms.length > 1 ? "ces cartes restent" : "cette carte reste"} en main.`);
 }
+/** Toutes les cartes à choisir sont déjà sous les yeux du joueur : inutile de les montrer une seconde fois. */
+const dejaVisibles = (d) => d.contexte === "defausser" && d.pour === MOI && plusieurs(d) && d.options[MOI].every((o) => { const J = partie.J(MOI); return o.uid === undefined || J.main.includes(o.uid) || J.equip.includes(o.uid) || J.devant.includes(o.uid); });
 function grilleCartes(options, d) {
   const multiple = plusieurs(d), aventure = d.contexte === "aventure", grand = aventure;
   return el("ul", `choix-cartes${grand ? " grandes" : ""}${aventure ? " duo" : ""}`, ...options.map((o, i) => {

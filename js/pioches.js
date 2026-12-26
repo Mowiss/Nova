@@ -109,7 +109,7 @@ export function animerTrajets({ avant, apres, partie, moi, centre, recevoir }) {
       if (k >= 18) break;
       const place = aMoi ? document.querySelector(`#moi [data-uid="${u}"]`) : null, vers = place ? cadre(place) : rectangle(ou, contexte);
       if (!vers) continue;
-      if (place) { const main = place.closest(".rangee, .eventail").getBoundingClientRect(); vers.x = Math.min(main.right - 10, Math.max(main.left + 10, vers.x)); }
+      if (place) { const main = place.closest(".planche, .eventail").getBoundingClientRect(); vers.x = Math.min(main.right - 10, Math.max(main.left + 10, vers.x)); }
       const delai = depart + k++ * ECART, carte = partie.def(u);
       let noeud = dosDeCarte(carte.pile, "vol");
       if (quoi !== "joueur") { noeud = el("span", "vol face", carte.image ? el("img") : el("b", "", carte.nom)); if (carte.image) Object.assign(noeud.firstChild, { src: adresseImage(carte.image), alt: "" }); }

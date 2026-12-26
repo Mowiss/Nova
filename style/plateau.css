@@ -1,6 +1,6 @@
 /* Plateau : piste de Bastos en surface et sous terre */
 .rivaux { display: block; padding: 0; overflow: hidden; border-bottom: 1px solid var(--bord); background: #0d0a08; margin-top: env(safe-area-inset-top); }
-.plateau { position: relative; aspect-ratio: 2576 / 1104; width: 100%; margin: 0 auto; background: url("../images/plateau.webp") center / 100% 100%; cursor: pointer; container-type: inline-size; }
+.plateau { position: relative; margin-bottom: -4.5% !important; aspect-ratio: 2576 / 1104; width: 100%; margin: 0 auto; background: url("../images/plateau.webp") center / 100% 100%; cursor: pointer; container-type: inline-size; }
 .bandes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--bandes), minmax(0, 1fr)); }
 .bandes span { position: relative; border-left: 1px solid rgb(255 255 255 / .16); }
 .bandes span:nth-child(even) { background: rgb(255 255 255 / .07); }
