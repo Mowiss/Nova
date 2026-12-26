@@ -25,7 +25,7 @@ export function choixHeros(options, { def, choisir, lire }) {
     const b = el("button", "heros-carte", dessinerCarte(def(o.uid)));
     b.type = "button";
     b.setAttribute("aria-label", def(o.uid).nom);
-    b.onclick = (e) => { if (!e.detail) i === place ? lire(o.uid) : montrer(i); }; // clavier ; le doigt et la souris passent par la zone
+    b.onclick = (e) => { if (!e.detail) i === place ? lire(o.uid, b) : montrer(i); }; // clavier ; le doigt et la souris passent par la zone
     return b;
   });
   const vide = seul ? null : el("div", "heros-vide", el("span", "", "Touchez une carte pour la sortir de votre main"));
@@ -92,7 +92,7 @@ export function choixHeros(options, { def, choisir, lire }) {
     geste = null;
     if (!s?.haut) return;
     const d = point(e)[0] - s.x;
-    if (Math.abs(d) < 12) { if (s.carte && place >= 0) lire(options[place].uid); } // la carte sortie se lit en grand
+    if (Math.abs(d) < 12) { if (s.carte && place >= 0) lire(options[place].uid, cartes[place]); } // la carte sortie se lit en grand
     else if (!seul && Math.abs(d) > 35) montrer(Math.min(n - 1, Math.max(0, d < 0 ? place + 1 : (place < 0 ? n : place) - 1)));
   };
   zone.onpointercancel = () => { geste = null; };

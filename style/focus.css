@@ -1,0 +1,16 @@
+/* Une carte regardée de près */
+dialog.focus { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom)); border: 0; background: none; color: var(--texte); overflow: hidden; }
+dialog.focus[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+dialog.focus::backdrop { background: none; }
+.focus-fond { position: fixed; inset: 0; background: rgb(4 7 15 / .55); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+.focus-scene { position: relative; min-height: 0; display: grid; place-items: center; perspective: 1100px; container-type: size; }
+.focus-carte { position: relative; width: min(100cqw, 100cqh * 840 / 1360, 420px); transform-style: preserve-3d; }
+.focus-face, .focus-dos { backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 5% / 3.1%; }
+.focus-face { box-shadow: 0 18px 50px rgb(0 0 0 / .7); }
+.focus-dos { position: absolute; inset: 0; transform: rotateY(180deg); display: grid; place-items: center; border: 5px solid #0b0f1a; background: repeating-linear-gradient(45deg, rgb(0 0 0 / .2) 0 12px, transparent 12px 24px), var(--cadre); }
+.focus-dos img { width: 52%; height: auto; }
+.focus-suite { position: relative; display: grid; gap: .7rem; width: min(100%, 460px); margin: 0 auto; }
+.focus-infos { margin: 0; padding: .5rem .9rem; border-radius: 10px; background: rgb(6 9 17 / .8); list-style: none; max-height: 22dvh; overflow-y: auto; }
+.focus-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.focus-actions .bouton { flex: 1 1 45%; min-height: 54px; font-size: 1.1rem; }
+.seule .focus-suite { min-height: 5vh; }

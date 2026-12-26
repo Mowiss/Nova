@@ -14,13 +14,14 @@ import * as retouches from "./retouches.js";
 import { adapter, connue, modifiees } from "./moteur/quantites.js";
 import * as tutoriel from "./tutoriel.js";
 import { COULEURS_PIONS, dessinerPlateau, etoiles, pastille } from "./plateau.js";
+import { fermer as quitterFocus, ouvert as enFocus, regarder } from "./focus.js";
 import { etabli } from "./etabli.js";
 import { choixHeros } from "./heros.js";
 import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "2.6";
+const VERSION = "2.7";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -93,7 +94,7 @@ function vignette(u, { onclick, classes = "" } = {}) {
   const or = partie.effet(u, "encaisser")?.valeur;
   if (p.prix || or) b.append(el("span", "badge d", or ? `+${or} B` : `${p.prix} B`));
   b.setAttribute("aria-label", `${p.nom}${v ? `, ${v} POWER` : ""}${p.prix ? `, ${p.prix} Bastos` : ""}`);
-  b.onclick = onclick ?? (() => ouvrirCarte(u));
+  b.onclick = onclick ?? (() => ouvrirCarte(u, b));
   return b;
 }
 /** Carte du personnage, y compris pendant qu'un mort attend son retour. */
@@ -290,10 +291,11 @@ document.addEventListener("visibilitychange", () => { if (table?.commencee && do
 // ------------------------------------------------------------------ Fiches
 const fiche = $("#fiche");
 function ouvrirFiche(...contenu) { fiche.replaceChildren(el("div", "fiche-bloc", ...contenu)); if (!fiche.open) fiche.showModal(); fiche.scrollTop = 0; }
-function fermerFiche() { if (fiche.open) fiche.close(); }
+function fermerFiche() { quitterFocus(true); if (fiche.open) fiche.close(); }
 fiche.addEventListener("click", (e) => { if (e.target === fiche) fermerFiche(); });
 
-function ouvrirCarte(u) {
+/** Montre une carte de près. `source` : la petite carte touchée, d'où elle part et où elle revient. */
+function ouvrirCarte(u, source) {
   const d = def(u), a = partie.etat.attaches[u], q = partie.etat.quetes.find((x) => x.uid === u);
   const infos = [];
   for (const x of [...(a?.pieces ?? []), ...(a?.ensemble ?? []), ...(a?.ameliorations ?? [])]) infos.push(`Avec « ${def(x).nom} »`);
@@ -308,10 +310,7 @@ function ouvrirCarte(u) {
   }
   const actions = optionsDe(u).map((o) => bouton(partie.demande.genre === "reaction" ? "Jouer cette carte" : o.label, () => repondre(o.id), `bouton${o.secondaire ? "" : " principal"}`));
   const lieuHeros = partie.etat.joueurs.find((J) => J.heros === u)?.lieu;
-  fiche.replaceChildren(el("div", "fiche-corps", el("div", "fiche-carte", dessinerCarte(d, { interieur: lieuHeros === "interieur" })),
-    el("div", "", el("h2", "", partie.profil(u).nom), el("p", "fiche-texte", texteDe(u)), infos.length ? el("ul", "", ...infos.map((t) => el("li", "", t))) : null, el("div", "fiche-actions", ...actions, bouton("Fermer", fermerFiche)))));
-  if (!fiche.open) fiche.showModal();
-  fiche.scrollTop = 0;
+  regarder({ uid: u, carte: d, interieur: lieuHeros === "interieur", texte: texteDe(u), infos, actions, source: source ?? document.querySelector(`#moi [data-uid="${u}"], #tapis [data-uid="${u}"]`) });
 }
 function detailPower(j) {
   const { total, lignes } = partie.power(j, partie.etat.combat);
@@ -533,7 +532,7 @@ function pourquoiMoi(d) {
     b.style.setProperty("--cadre", COULEURS.fourberie);
     if (c.image) { const i = el("img"); i.src = adresseImage(c.image); i.alt = ""; b.append(i); } else b.append(icone("objet"));
     b.setAttribute("aria-label", `Lire « ${c.nom} »`);
-    b.onclick = () => ouvrirCarte(l.uid);
+    b.onclick = () => ouvrirCarte(l.uid, b);
     t.append(b, el("span", "", el("strong", "", `Tour de ${actif}, mais c'est à vous. `), `${partie.nom(l.evenement.par)} a joué « ${c.nom} » contre vous.`));
   } else if (d.genre !== "pause") t.append(el("span", "", el("strong", "", `Tour de ${actif}, mais c'est à vous de répondre.`)));
   else return null;
@@ -811,7 +810,7 @@ function dessinerScene(d) {
   if (imprevu && d.numero !== vu?.numero) $(".table").scrollTop = 0; // l'explication doit se voir en premier
   scene.classList.toggle("sans-carte", montre === null || d?.contexte === "heros");
   const carte = montre === null || d?.contexte === "heros" ? null : el("button", "montree", dessinerCarte(def(montre)));
-  if (carte) { carte.type = "button"; carte.setAttribute("aria-label", `Agrandir « ${def(montre).nom} ». ${texteDe(montre)}`); carte.onclick = () => ouvrirCarte(montre); carte.dataset.uid = montre; if (scene.dataset.montre !== String(montre)) retournable(carte, def(montre)); }
+  if (carte) { carte.type = "button"; carte.setAttribute("aria-label", `Agrandir « ${def(montre).nom} ». ${texteDe(montre)}`); carte.onclick = () => ouvrirCarte(montre, carte); carte.dataset.uid = montre; if (scene.dataset.montre !== String(montre)) retournable(carte, def(montre)); }
   scene.classList.toggle("neuve", Boolean(d) && d.numero !== vu?.numero);
   // La carte dit déjà son nom et son texte : à côté, on ne garde que ce qu'elle ne dit pas.
   const titre = haut.querySelector("h2");
@@ -854,7 +853,7 @@ function deroule(lignes) {
       b.style.setProperty("--cadre", COULEURS[d.type] ?? "#4f7ae0");
       if (d.image) { const i = el("img"); i.src = adresseImage(d.image); i.alt = ""; b.append(i); } else b.append(icone(iconesDeTitre(d)[0] ?? "objet"));
       b.setAttribute("aria-label", `Lire « ${d.nom} »`);
-      b.onclick = () => ouvrirCarte(l.uid);
+      b.onclick = () => ouvrirCarte(l.uid, b);
       li.append(b);
     }
     li.append(el("span", "", recit(l)));
@@ -899,7 +898,7 @@ function grilleCartes(options, d) {
       basculer(o.id);
     };
     let image;
-    if (grand) { image = el("button", "montree", dessinerCarte(def(o.uid))); image.type = "button"; image.setAttribute("aria-label", `Lire « ${o.label} »`); image.onclick = () => ouvrirCarte(o.uid); image.style.cssText = "padding:0;border:0;background:none;cursor:zoom-in"; if (aventure && d.numero !== vu?.numero) retournable(image, def(o.uid)); }
+    if (grand) { image = el("button", "montree", dessinerCarte(def(o.uid))); image.type = "button"; image.setAttribute("aria-label", `Lire « ${o.label} »`); image.onclick = () => ouvrirCarte(o.uid, image); image.style.cssText = "padding:0;border:0;background:none;cursor:zoom-in"; if (aventure && d.numero !== vu?.numero) retournable(image, def(o.uid)); }
     else image = vignette(o.uid, { classes: pris ? "choisie" : "" });
     const b = bouton(pris ? "Retirer" : aventure ? "Garder" : "Choisir", choisir, "petit");
     b.setAttribute("aria-label", `${b.textContent} : ${o.label}`);
@@ -942,7 +941,7 @@ async function avancer() {
         // En ligne, les autres attendent : le résumé finit par s'effacer.
         for (let s = prefs.rythme ? 0 : LECTURE; s > 0; s--) { const b = $("#continuer"); if (b) b.textContent = `${suivant()} (${s})`; await attendre(1000); if (perime()) return; }
         if (prefs.rythme) await attendre((2 + 0.9 * (partie.etat.journal.length - partie.etat.debut.ligne)) * 1000 * prefs.rythme);
-        while ((fiche.open || enScene()) && !perime()) await attendre(200);
+        while ((fiche.open || enFocus() || enScene()) && !perime()) await attendre(200);
         if (perime()) return;
       }
       terminerBilan();
@@ -995,7 +994,7 @@ async function decompte(duree, perime) {
     const b = $("#passer");
     if (b) b.textContent = `Laisser faire (${Math.ceil(reste / 10)})`;
     await attendre(100);
-    while (!table && (fiche.open || enScene()) && !perime()) await attendre(100); // en solo, le temps s'arrête pendant la lecture d'une carte
+    while (!table && (fiche.open || enFocus() || enScene()) && !perime()) await attendre(100); // en solo, le temps s'arrête pendant la lecture d'une carte
     if (perime()) return;
   }
   repondre("passer");
