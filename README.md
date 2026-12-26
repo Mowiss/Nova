@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 2.5 | 26/12/2026 | Table recadrée par Momo, décor toujours à jour après une mise en ligne |
 | 2.4 | 26/12/2026 | Table à bord perdu en bas, à gauche et à droite |
 | 2.3 | 26/12/2026 | Établi sous les mains : équipement posé autour de la silhouette, relié à la craie, POWER sur l'écran |
 | 2.2 | 26/12/2026 | Défausses retirées de la table, à consulter en touchant une pioche |
@@ -77,7 +78,7 @@ Les titres, images et quantités changés dans l'atelier sont enregistrés avec 
 | `donnees/version-joueurs.json` | Les cartes de l'atelier montrées aux testeurs, et l'adresse du questionnaire |
 | `outils/preparer-page.sh` | Rassemble les fichiers à envoyer à l'adresse privée du jeu |
 | `donnees/quantites-avant-0.8.json` | Les quantités d'avant la version 0.8, pour relire les anciens journaux |
-| `js/etabli.js`, `style/etabli.css`, `images/etabli.webp` | La table et l'équipement |
+| `js/etabli.js`, `style/etabli.css`, `images/table-nova.webp` | La table et l'équipement |
 | `js/plateau.js`, `style/plateau.css`, `images/plateau.webp` | Le plateau et les pions |
 | `js/heros.js`, `style/heros.css` | Le choix du personnage |
 | `style/main.css` | L'éventail de cartes et les deux mains |

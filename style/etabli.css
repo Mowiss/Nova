@@ -1,10 +1,10 @@
 /* Établi : la table sous les mains, l'équipement autour de la silhouette */
 .moi, .moi.actif { container-type: inline-size; padding: 0; gap: 0; border-top: 0; background: linear-gradient(#0b0f1a, #15100c 30%, #0c0908); }
 .anime .moi.actif::before { content: none; }
-.etabli { --w: min(calc(100cqw / .79), 72dvh); position: relative; height: calc(var(--w) * .365); }
-.planche { position: absolute; left: 50%; top: calc(var(--w) * -.077); width: var(--w); aspect-ratio: 4 / 3; margin-left: calc(var(--w) * -.5); z-index: 0; }
+.etabli { --w: min(100cqw, 58dvh); position: relative; height: calc(var(--w) * .462); }
+.planche { position: absolute; left: 50%; top: calc(var(--w) * -.088); width: var(--w); aspect-ratio: 1815 / 1393; margin-left: calc(var(--w) * -.5); z-index: 0; }
 /* À bord perdu : l'image couvre l'écran, et ses planches se répètent de chaque côté s'il est plus large */
-.planche::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -8%; left: calc(var(--w) * -3); right: calc(var(--w) * -3); background: url("../images/etabli.webp") calc(var(--w) * 3.105) 0 / calc(var(--w) * .79) 100% no-repeat, url("../images/etabli-bois.webp") calc(var(--w) * 2.625) 0 / calc(var(--w) * .48) 100% repeat-x; }
+.planche::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -24%; left: calc(var(--w) * -3); right: calc(var(--w) * -3); background: url("../images/table-nova.webp") calc(var(--w) * 3) 0 / var(--w) 100% no-repeat, url("../images/table-nova-bois.webp") calc(var(--w) * 2.7) 0 / calc(var(--w) * .6) 100% repeat-x; }
 .planche > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .planche path { fill: none; stroke: #ece7db; stroke-width: 6; stroke-linecap: round; opacity: .95; }
 .planche path + path { stroke-width: 3; opacity: .7; }
@@ -13,18 +13,18 @@
 .anime .trace circle { animation: apparait .2s .65s backwards; }
 @keyframes tracer { from { stroke-dashoffset: 1; } }
 @keyframes apparait { from { opacity: 0; } }
-.silhouette { position: absolute; left: 41%; top: 30%; width: 18%; height: 34%; padding: 0; border: 0; background: none; cursor: pointer; }
+.silhouette { position: absolute; left: 38%; top: 37%; width: 24%; height: 42%; padding: 0; border: 0; background: none; cursor: pointer; }
 
 /* L'écran */
-.ecran-power { position: absolute; left: 63.4%; top: 14.2%; width: 21.2%; height: 13.2%; display: flex; align-items: center; justify-content: center; gap: .3em; padding: 0; border: 0; border-radius: 4px; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .28) 0 1px, transparent 1px 3px); color: #7dffb0; font-weight: 700; font-size: calc(var(--w) * .037); line-height: 1; letter-spacing: .02em; text-shadow: 0 0 6px rgb(80 255 150 / .8), 0 0 14px rgb(80 255 150 / .4); font-variant-numeric: tabular-nums; cursor: pointer; }
+.ecran-power { position: absolute; left: 67.2%; top: 17.6%; width: 26.4%; height: 16%; display: flex; align-items: center; justify-content: center; gap: .3em; padding: 0; border: 0; border-radius: 4px; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .28) 0 1px, transparent 1px 3px); color: #7dffb0; font-weight: 700; font-size: calc(var(--w) * .046); line-height: 1; letter-spacing: .02em; text-shadow: 0 0 6px rgb(80 255 150 / .8), 0 0 14px rgb(80 255 150 / .4); font-variant-numeric: tabular-nums; cursor: pointer; }
 .ecran-power b { font-size: 1.55em; }
 .ecran-power::after { content: ""; position: absolute; inset: -14% -8%; }
 
 /* Cartes posées */
-.planche .vignette.posee { --l: calc(var(--w) * .105); position: absolute; width: var(--l); min-width: 0; margin: calc(var(--l) * -.5) 0 0 calc(var(--l) * -.5); border-width: 2px; border-radius: 6px; box-shadow: 1px 3px 6px rgb(0 0 0 / .75); }
+.planche .vignette.posee { --l: calc(var(--w) * .133); position: absolute; width: var(--l); min-width: 0; margin: calc(var(--l) * -.5) 0 0 calc(var(--l) * -.5); border-width: 2px; border-radius: 6px; box-shadow: 1px 3px 6px rgb(0 0 0 / .75); }
 .planche .vignette.posee .nom { display: none; }
 .planche .vignette.posee img, .planche .vignette.posee .sans-image { aspect-ratio: 1; }
-.planche .vignette.posee .badge { font-size: calc(var(--w) * .028); padding: 0 .2em; line-height: 1.2; }
+.planche .vignette.posee .badge { font-size: calc(var(--w) * .036); padding: 0 .2em; line-height: 1.2; }
 .planche .vignette.posee .badge.d { top: auto; bottom: 1px; right: 1px; } .planche .vignette.posee .badge.g { top: 1px; left: 1px; }
 .planche .vignette.active { box-shadow: 0 0 0 2px var(--accent), 1px 3px 6px rgb(0 0 0 / .75); }
 .anime .se-pose { animation: se-pose .3s cubic-bezier(.2, 1.3, .5, 1) backwards; }
@@ -33,13 +33,13 @@
 /* La main, par-dessus la table */
 .zone-main { position: relative; z-index: 2; min-height: calc(clamp(74px, 11.8dvh, 100px) * 1.3); }
 .eventail { margin: 0; height: calc(var(--c) * 1.34); }
-.zone-main .rien { margin: 0; padding-top: 1.4rem; text-align: center; color: var(--doux); }
-@media (max-width: 899px) and (max-height: 700px) { .etabli { height: calc(var(--w) * .335); } }
+.zone-main .rien { width: fit-content; margin: 2.6rem auto 0; padding: .3rem .8rem; border-radius: 8px; background: rgb(6 9 17 / .78); color: var(--texte); }
+@media (max-width: 899px) and (max-height: 700px) { .etabli { height: calc(var(--w) * .425); } }
 
 /* Grand écran : la table à gauche, la main à droite */
 @media (min-width: 900px) {
   .moi { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
-  .etabli { --w: min(48cqw, 56dvh); width: calc(var(--w) * .92); height: calc(var(--w) * .5); }
+  .etabli { --w: min(38cqw, 45dvh); width: calc(var(--w) * 1.1); height: calc(var(--w) * .63); }
   .eventail { --c: clamp(84px, 14dvh, 130px); height: calc(var(--c) * 1.5); }
 }
 .consigne { margin: 0; color: var(--doux); }

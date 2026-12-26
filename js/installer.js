@@ -17,7 +17,7 @@ export async function preparerHorsLigne(cartes) {
     const { active } = await navigator.serviceWorker.ready;
     const deja = performance.getEntriesByType("resource").map((r) => r.name).filter((n) => n.startsWith(location.origin) && !n.endsWith("/sw.js"));
     const images = cartes.flatMap((c) => [c.image, c.imageInterieur]).filter(Boolean).map((i) => `images/cartes/${i}`);
-    const mains = ["main-humaine", "main-humaine-pouce", "main-robot", "main-robot-pouce", "logo-nova-dos", "plateau", "etabli", "etabli-bois"].map((i) => `images/${i}.webp`);
+    const mains = ["main-humaine", "main-humaine-pouce", "main-robot", "main-robot-pouce", "logo-nova-dos", "plateau", "table-nova", "table-nova-bois"].map((i) => `images/${i}.webp`);
     active.postMessage({ garder: [...new Set(["./", "docs/livret-regles.md", "manifest.webmanifest", "images/fond-atelier.webp", "polices/rajdhani-latin-600-normal.woff2", "polices/rajdhani-latin-700-normal.woff2", ...deja, ...mains, ...images].map((f) => new URL(f, location.href.split(/[?#]/)[0]).href))] });
   } catch { /* le jeu marche aussi sans copie */ }
 }

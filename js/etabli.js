@@ -3,8 +3,8 @@ import { el } from "./carte.js";
 import { actif } from "./animations.js";
 
 // Repères en parts de la largeur (x) et de la hauteur (y) de l'image.
-const PLACES = { K: [0.39, 0.232], A: [0.282, 0.232], B: [0.17, 0.232], C: [0.282, 0.39], D: [0.17, 0.39], E: [0.282, 0.545], F: [0.17, 0.545], G: [0.718, 0.39], H: [0.83, 0.39], I: [0.718, 0.545], J: [0.83, 0.545] };
-const CORPS = { tete: [0.483, 0.345], torse: [0.485, 0.47], gauche: [0.372, 0.468], droite: [0.633, 0.468], pieds: [0.462, 0.63], dos: [0.455, 0.41], puce: [0.545, 0.425], cote: [0.528, 0.55] };
+const PLACES = { K: [0.361, 0.287], A: [0.223, 0.287], B: [0.081, 0.287], C: [0.223, 0.483], D: [0.081, 0.483], E: [0.223, 0.676], F: [0.081, 0.676], G: [0.778, 0.483], H: [0.92, 0.483], I: [0.778, 0.676], J: [0.92, 0.676] };
+const CORPS = { tete: [0.479, 0.427], torse: [0.481, 0.583], gauche: [0.338, 0.58], droite: [0.67, 0.58], pieds: [0.452, 0.782], dos: [0.443, 0.508], puce: [0.558, 0.527], cote: [0.536, 0.682] };
 const PREFERE = { tete: "KAB", torse: "ACB", pieds: "EFI", gauche: "CDA", droite: "GHI", sac: "BDF", mod: "HJI", autre: "JIF" };
 const ORDRE = "GCEAIKHDJBF";
 const SVG = "http://www.w3.org/2000/svg";
@@ -13,7 +13,7 @@ const SVG = "http://www.w3.org/2000/svg";
 function craie([x1, y1], [x2, y2], graine, neuf) {
   let n = (graine * 9301 + 49297) % 233280;
   const h = () => (n = (n * 9301 + 49297) % 233280) / 233280 - 0.5, g = document.createElementNS(SVG, "g");
-  const X = (x) => x * 1000, Y = (y) => y * 750;
+  const X = (x) => x * 1000, Y = (y) => y * 767;
   for (let k = 0; k < 2; k++) {
     const p = document.createElementNS(SVG, "path"), m = [(X(x1) + X(x2)) / 2 + h() * 34, (Y(y1) + Y(y2)) / 2 + h() * 34];
     p.setAttribute("d", `M${X(x1) + h() * 5} ${Y(y1) + h() * 5} Q${m[0]} ${m[1]} ${X(x2) + h() * 7} ${Y(y2) + h() * 7}`);
@@ -36,7 +36,7 @@ let avant = new Set();
  */
 export function etabli({ objets, power, voir }) {
   const libres = new Set(ORDRE), traits = document.createElementNS(SVG, "svg"), planche = el("div", "planche", traits);
-  traits.setAttribute("viewBox", "0 0 1000 750");
+  traits.setAttribute("viewBox", "0 0 1000 767");
   traits.setAttribute("aria-hidden", "true");
   traits.innerHTML = '<filter id="craie" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>';
   const dessin = document.createElementNS(SVG, "g");
