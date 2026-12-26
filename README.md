@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.8 | 26/12/2026 | Choix du personnage en plein écran, tenu entre les deux mains |
 | 1.7 | 26/12/2026 | Le lien ouvre directement le jeu, paramètres et règles dans l'engrenage, jeu installable et jouable sans connexion |
 | 1.6 | 26/12/2026 | Cartes tenues en main, en éventail (une main jusqu'à 2 cartes, deux à partir de 3), nouveau logo NOVA |
 | 1.5 | 26/12/2026 | Écrans plus clairs : qui vous vise et avec quelle carte, pourquoi une décision vous revient, ce qui détruit un objet ou tue un personnage |
@@ -70,6 +71,7 @@ Les titres, images et quantités changés dans l'atelier sont enregistrés avec 
 | `donnees/version-joueurs.json` | Les cartes de l'atelier montrées aux testeurs, et l'adresse du questionnaire |
 | `outils/preparer-page.sh` | Rassemble les fichiers à envoyer à l'adresse privée du jeu |
 | `donnees/quantites-avant-0.8.json` | Les quantités d'avant la version 0.8, pour relire les anciens journaux |
+| `js/heros.js`, `style/heros.css` | Le choix du personnage |
 | `style/main.css` | L'éventail de cartes et les deux mains |
 | `outils/un-fichier.mjs` | Fabrique la version à double-cliquer (`npm i esbuild`, puis `node outils/un-fichier.mjs`) |
 | `outils/relire.mjs` | Rejoue une partie à partir de son journal téléchargé |

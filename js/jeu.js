@@ -13,11 +13,12 @@ import { dessinerPlaces, dessinerSalon, formulaireEnLigne } from "./salon.js";
 import * as retouches from "./retouches.js";
 import { adapter, connue, modifiees } from "./moteur/quantites.js";
 import * as tutoriel from "./tutoriel.js";
+import { choixHeros } from "./heros.js";
 import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "1.7";
+const VERSION = "1.8";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -565,6 +566,8 @@ function dessiner() {
   noterHeures(); // l'heure d'un événement est celle où il apparaît à l'écran, pas celle du choix suivant
   const E = partie.etat, d = partie.demande, moi = partie.J(MOI);
   $("#jeu").classList.toggle("interieur", moi.lieu === "interieur");
+  // Au choix du personnage, il n'y a encore rien à lire sur la table : l'écran ne montre que lui.
+  $("#jeu").classList.toggle("choix-heros", d?.contexte === "heros" && d.genre !== "pause" && d.joueurs.includes(MOI));
   reperes = [];
   dessinerEtat();
   $("#rivaux").replaceChildren(...partie.autres(MOI).concat(E.joueurs.filter((J) => J.mort && J.id !== MOI).map((J) => J.id)).map((j) => {
@@ -795,7 +798,7 @@ function dessinerScene(d) {
     }
     if (d.montre) bas.append(el("div", "rangee", ...d.montre.map((u) => vignette(u))));
     const toutes = d.options[MOI], enCartes = !ACTIONS.includes(d.contexte) && !["combat", "renfort", "achat", "fuite"].includes(d.contexte);
-    if (enCartes && toutes.some((o) => o.uid !== undefined)) bas.append(grilleCartes(toutes.filter((o) => o.uid !== undefined), d), indefaussables(d) ?? "");
+    if (enCartes && toutes.some((o) => o.uid !== undefined)) bas.append(d.contexte === "heros" ? choixHeros(toutes, { def, choisir: repondre, lire: ouvrirCarte }) : grilleCartes(toutes.filter((o) => o.uid !== undefined), d), indefaussables(d) ?? "");
     const boutons = toutes.filter((o) => (ACTIONS.includes(d.contexte) ? o.principal || o.enVue || o.quete !== undefined : !enCartes || o.uid === undefined));
     const rang = (o) => (o.mission ? -1 : o.principal ? 0 : o.danger ? 2 : 1); // une mission à portée passe toujours en premier
     const l = [...boutons].sort((a, b) => rang(a) - rang(b)).map((o) => { const b = bouton(o.enVue ? `Jouer « ${def(o.uid).nom} » : ${o.label[0].toLowerCase()}${o.label.slice(1)}` : o.label, () => (o.id === "suite" ? piocher() : repondre(o.id)), `bouton${o.principal || boutons.length === 1 ? " principal" : ""}${o.danger ? " danger" : ""}${o.mission ? " mission" : ""}`); if (o.mission) b.prepend(icone("mission"), " "); return b; });
@@ -886,7 +889,7 @@ function indefaussables(d) {
   return el("p", "note", `${l} : impossible à défausser, ${noms.length > 1 ? "ces cartes restent" : "cette carte reste"} en main.`);
 }
 function grilleCartes(options, d) {
-  const multiple = plusieurs(d), aventure = d.contexte === "aventure", grand = aventure || d.contexte === "heros";
+  const multiple = plusieurs(d), aventure = d.contexte === "aventure", grand = aventure;
   return el("ul", `choix-cartes${grand ? " grandes" : ""}${aventure ? " duo" : ""}`, ...options.map((o, i) => {
     const pris = selection.includes(o.id);
     const choisir = () => {
