@@ -28,16 +28,3 @@ test("un objet détruit par une créature ou un piège nomme la carte responsabl
   const attendu = { dissous: "dissoutPireObjet", "dévoré": "devoreMeilleurObjet", "abandonné": "perdreMeilleurObjet" };
   for (const { p, l } of perdus) assert.ok(p.effet(l.evenement.cause, attendu[l.texte.match(/est (\S+)\.$/)[1]]), l.texte);
 });
-test("tirer avec une arme à feu ne la fait pas perdre", () => {
-  let tirs = 0;
-  for (let graine = 21; graine < 41; graine++) {
-    const p = new Partie({ cartes, joueurs: ["Ada", "Bob", "Cléo"].map((nom) => ({ nom, ia: true })), graine, reglages });
-    for (let i = 0; p.demande && p.etat.tour < 150 && i < 40000; i++) {
-      if (p.demande.genre === "pause") { p.continuer(); continue; }
-      const j = p.demande.joueurs[0], c = decider(p, j, p.demande);
-      p.repondre(j, c);
-      if (String(c).startsWith("activer:")) { tirs++; assert.ok(p.J(j).equip.includes(Number(c.slice(8)))); }
-    }
-  }
-  assert.ok(tirs > 3);
-});

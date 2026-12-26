@@ -197,9 +197,13 @@ test("Marouflard, Netrunner, Slime, Corbours, Miaounotaure", () => {
   t = table({ bastos: 5, equip: [loot("mekatana"), loot("veste-de-crooner")] }, {}).tour(0).pioche(ave("corbours")); t.si("combat", "renoncer"); t.d; assert.ok(t.a(0, loot("veste-de-crooner")) && !t.a(0, loot("mekatana")));
   t = table({ lieu: "interieur", main: [loot("pain-de-c-6"), loot("huile-de-violence")] }, {}).tour(0).pioche(exp("miaounotaure")); t.si("combat", "boost"); t.si("combat", "boost"); t.si("combat", "combattre"); t.d; assert.equal(t.J(0).main.length, 6);
 });
-test("Armes à Bastos, JunkGun, huile et stimulant", () => {
-  let t = table({ bastos: 2, equip: [loot("desert-beagle-50")] }, {}).tour(0).pioche(ave("raptor-laser"));
-  assert.equal(t.d.sujet.total, 0); t.si("combat", "activer"); assert.equal(t.d.sujet.total, 10); assert.equal(t.J(0).bastos, 1);
+test("Armes à feu gratuites, JunkGun, huile et stimulant", () => {
+  let t;
+  for (const [arme, bonus] of [["revolver-bolt-38", 3], ["desert-beagle-50", 10], ["mitrailleuse-lourde", 10]]) {
+    t = table({ bastos: 2, equip: [loot(arme)] }, {}).tour(0).pioche(ave("raptor-laser"));
+    assert.equal(t.d.sujet.total, bonus); assert.ok(!t.d.options[0].some((o) => o.id.startsWith("activer:"))); assert.equal(t.J(0).bastos, 2);
+  }
+  assert.ok(!cartes.some((c) => c.effets.some((e) => e.type === "consomme")));
   t = table({ equip: [loot("junkgun")], main: [loot("novembeam")] }, {}).tour(0).pioche(ave("raptor-laser")); t.si("combat", "charger"); if (t.d.contexte === "munition") t.si("munition", String(t.uid(0, loot("novembeam")))); assert.equal(t.d.sujet.total, 8);
   t = table({ equip: [loot("mekatana")], main: [loot("huile-de-violence")] }, {}).tour(0).pioche(ave("raptor-laser")); t.si("combat", "boost"); assert.equal(t.d.sujet.total, 10);
   t = table({ equip: [loot("mekatana")] }, { main: [loot("stimulant-de-combat")] }).tour(0).pioche(ave("zombie")); t.si("combat", "combattre"); t.jouer(1, loot("stimulant-de-combat")); t.d; assert.equal(t.J(0).main.length, 2);

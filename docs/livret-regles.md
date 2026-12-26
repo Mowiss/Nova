@@ -1,6 +1,6 @@
 # NOVA : livret de règles
 
-Règles à jour au 26 décembre 2026, version 2.0 du jeu. Elles valent pour le jeu vidéo comme pour une partie avec les cartes imprimées.
+Règles à jour au 26 décembre 2026, version 2.9 du jeu. Elles valent pour le jeu vidéo comme pour une partie avec les cartes imprimées.
 
 **En bref.** De 2 à 6 aventuriers explorent Aldébaran. À votre tour, vous vous équipez, vous affrontez ce que vous piochez, puis vous faites avancer les quêtes. Entraide, promesses et coups bas sont permis.
 
@@ -81,7 +81,7 @@ Défaussez l'excédent si vous dépassez **5 cartes en main**, plus celles permi
 2. **POWER égal ou supérieur à celui de la créature : victoire.** Piochez le Loot indiqué sur la carte.
 3. POWER insuffisant : utilisez des cartes, demandez de l'aide, fuyez ou perdez.
 
-Certaines armes coûtent des Bastos : vous payez à chaque combat où vous utilisez leur bonus. Tirer ne fait pas perdre l'arme : elle reste équipée. Elle peut en revanche être détruite par une créature comme le Slime, volée, ou défaussée après une défaite.
+Une arme équipée donne toujours son bonus, armes à feu comprises : tirer ne coûte pas de Bastos. Elle peut en revanche être détruite par une créature comme le Slime, volée, ou défaussée après une défaite.
 
 **Un combat peut vous tomber dessus pendant le tour d'un autre joueur**, s'il joue « Steak de raptor » ou « Poussette amicale » contre vous. Vous combattez à sa place, et le Loot est pour vous si vous gagnez.
 

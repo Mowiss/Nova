@@ -21,7 +21,7 @@ import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "2.8";
+const VERSION = "2.9";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -546,7 +546,6 @@ function conseilsCombat(d) {
     const v = J.equip.map((u) => partie.bonusObjet(u)), pires = [...new Set(J.equip.filter((_, i) => v[i] === Math.min(...v)).map((u) => partie.profil(u).nom))];
     l.push(el("p", "conseil t-perte", `Victoire ou défaite, « ${def(c.uid).nom} » détruira ensuite ${pires.length > 1 ? "un de vos objets équipés les plus faibles" : `« ${pires[0]} », votre objet équipé le plus faible`}.`));
   }
-  if (d.options[MOI].some((o) => o.id.startsWith("activer:"))) l.push(el("p", "conseil", "Tirer coûte des Bastos, mais ne vous fait pas perdre l'arme."));
   return l;
 }
 /** La raison d'une mort, d'après le journal : la créature et, s'il y en a un, le joueur qui l'a envoyée. */

@@ -2232,7 +2232,7 @@
       "pile": "loot",
       "type": "arme",
       "nom": "Revolver Bolt .38",
-      "texte": "Revolver 6 coups. Un classique. Consomme 1 Bastos pour profiter de son bonus.",
+      "texte": "Revolver 6 coups. Un classique.",
       "quantite": 3,
       "bonus": 3,
       "prix": 5,
@@ -2244,12 +2244,7 @@
       "familles": [
         "feu"
       ],
-      "effets": [
-        {
-          "type": "consomme",
-          "valeur": 1
-        }
-      ]
+      "effets": []
     },
     {
       "id": "loot-triple-canon-scie",
@@ -2280,7 +2275,7 @@
       "pile": "loot",
       "type": "arme",
       "nom": "Desert Beagle .50",
-      "texte": "Gros pistolet semi-automatique calibre 50. Il consomme 1 Bastos si vous voulez profiter de son bonus.",
+      "texte": "Gros pistolet semi-automatique calibre 50.",
       "quantite": 2,
       "bonus": 10,
       "prix": 8,
@@ -2293,19 +2288,14 @@
       "familles": [
         "feu"
       ],
-      "effets": [
-        {
-          "type": "consomme",
-          "valeur": 1
-        }
-      ]
+      "effets": []
     },
     {
       "id": "loot-mitrailleuse-lourde",
       "pile": "loot",
       "type": "arme",
       "nom": "Mitrailleuse lourde",
-      "texte": "Dépensez 2 Bastos pour profiter de son bonus.",
+      "texte": "Crache un déluge de plomb.",
       "quantite": 2,
       "bonus": 10,
       "prix": 8,
@@ -2318,12 +2308,7 @@
       "familles": [
         "feu"
       ],
-      "effets": [
-        {
-          "type": "consomme",
-          "valeur": 2
-        }
-      ]
+      "effets": []
     },
     {
       "id": "loot-pist-o-laser",
@@ -3515,7 +3500,7 @@
       "pile": "depart",
       "type": "arme",
       "nom": "Revolver Bolt .38",
-      "texte": "Revolver 6 coups. Un classique. Consomme 1 Bastos pour profiter de son bonus.",
+      "texte": "Revolver 6 coups. Un classique.",
       "quantite": 3,
       "bonus": 3,
       "prix": 5,
@@ -3527,12 +3512,7 @@
       "familles": [
         "feu"
       ],
-      "effets": [
-        {
-          "type": "consomme",
-          "valeur": 1
-        }
-      ],
+      "effets": [],
       "jumelle": "loot-revolver-bolt-38"
     },
     {

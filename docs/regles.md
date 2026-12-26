@@ -73,7 +73,7 @@ Réponses validées le 25 décembre 2026. Chacune peut encore être changée.
 | P11 | « Arme laser » et « arme à énergie », est-ce la même chose ? | Oui : Pist'o'laser, Proto-gun, Beam Blade et Novembeam |
 | P12 | Quand peut-on jouer une Fourberie ? | Après chaque carte révélée, pendant 10 secondes, délai abrégé si tout le monde passe |
 | P13 | Un personnage peut-il être pris deux fois ? | Non, chaque personnage est unique dans la partie |
-| P14 | Quand une arme consomme-t-elle des Bastos ? | À chaque combat où l'on choisit d'utiliser son bonus |
+| P14 | Une arme consomme-t-elle des Bastos ? | Non, jamais (version 2.9) : son bonus compte dès qu'elle est équipée |
 
 ## Règles essayées puis abandonnées
 | N° | Règle | Pourquoi |
