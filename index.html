@@ -2,19 +2,42 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOVA, le jeu de cartes d'Aldébaran</title>
-  <meta name="description" content="Version de test du jeu de cartes NOVA, dans l'univers d'Aldébaran.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NOVA, le jeu de cartes</title>
+  <meta name="claude:search" content="Jeu de cartes à jouer dans la page, dans un univers de science-fiction façon borne d'arcade. On affronte un à cinq adversaires gérés par l'ordinateur : équiper son personnage, combattre des créatures, négocier de l'aide, accomplir des missions ou amasser des Bastos. Un atelier permet de voir toutes les cartes, de changer leur titre et leur image, et de régler leur nombre dans chaque pioche.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0f1a">
   <link rel="icon" href="images/icone-nova.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="images/appli-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style/cartes.css">
   <link rel="stylesheet" href="style/site.css">
+  <link rel="stylesheet" href="style/jeu.css">
+  <link rel="stylesheet" href="style/animations.css">
+  <link rel="stylesheet" href="style/pioches.css">
+  <link rel="stylesheet" href="style/main.css">
+  <link rel="stylesheet" href="style/atelier.css">
 </head>
 <body>
-  <main class="accueil">
-    <h1><img src="images/logo-nova.webp" width="1200" height="659" alt="NOVA"></h1>
-    <p>Prototype à tester : une partie seul contre un à cinq adversaires gérés par l'ordinateur.</p>
-    <nav><a class="bouton principal" href="jeu.html">Jouer</a><a class="bouton" href="cartes.html">Atelier des cartes</a></nav>
-  </main>
+  <main id="accueil" class="accueil-jeu"></main>
+  <main id="atelier" class="atelier" hidden></main>
+  <div id="jeu" class="jeu" hidden>
+    <header class="barre">
+      <p id="etat-tour"></p>
+      <button type="button" class="petit" id="ouvrir-journal">Journal</button>
+      <button type="button" class="petit" id="ouvrir-menu" aria-label="Menu et paramètres"></button>
+    </header>
+    <section class="rivaux" id="rivaux" aria-label="Adversaires"></section>
+    <section class="pioches" id="pioches" aria-label="Pioches et défausses"></section>
+    <main class="table">
+      <section class="guide" id="guide" aria-live="polite" hidden></section>
+      <section class="scene" id="scene" aria-live="polite"></section>
+      <section class="tapis" id="tapis" aria-label="Table"></section>
+    </main>
+    <section class="moi" id="moi" aria-label="Mon personnage"></section>
+    <aside class="journal" id="journal" aria-label="Journal de la partie"></aside>
+  </div>
+  <dialog class="fiche" id="fiche"></dialog>
+  <script type="module" src="js/jeu.js"></script>
 </body>
 </html>

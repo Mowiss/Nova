@@ -47,3 +47,16 @@
 /* Le logo NOVA de l'accueil */
 .accueil-jeu .logo { width: min(82vw, 400px); height: auto; justify-self: center; filter: drop-shadow(0 0 14px rgb(48 194 233 / .45)); }
 .accueil-jeu h1 { margin: 0; display: grid; justify-self: center; }
+
+/* Accueil : un bouton pour jouer, tout le reste dans l'engrenage */
+.accueil-jeu { position: relative; }
+.accueil-jeu > .engrenage { position: absolute; top: calc(.7rem + env(safe-area-inset-top)); right: .8rem; width: 48px; }
+.engrenage, #ouvrir-menu { display: grid; place-items: center; min-width: 48px; padding: 0; }
+.engrenage .icone, #ouvrir-menu .icone { width: 26px; height: 26px; }
+.depart { display: grid; gap: .3rem; }
+.jouer { min-height: 64px; font-size: 1.5rem; }
+.resume-partie { min-height: 44px; }
+.parametres { display: grid; gap: .6rem; }
+.bouton.installer { border-color: var(--accent); }
+.etapes { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
+.barre { padding-top: calc(.3rem + env(safe-area-inset-top)); }

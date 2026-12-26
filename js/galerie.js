@@ -10,7 +10,7 @@ try {
   if (!reponse.ok) throw new Error(reponse.status);
   const { cartes } = await reponse.json();
   demarrer(cartes);
-  montrerAtelier(zone, { cartes, fermer: () => { location.href = "jeu.html"; }, retour: "Jouer" });
+  montrerAtelier(zone, { cartes, fermer: () => { location.href = "./"; }, retour: "Jouer" });
 } catch (erreur) {
   console.error(erreur);
   zone.replaceChildren(el("p", "vide-liste", "Les cartes n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page."));

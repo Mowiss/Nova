@@ -6,7 +6,7 @@ import { objectif } from "./rapport.js";
 
 const CLE_CREEES = "nova-parties-creees";
 const bouton = (texte, action, classe = "bouton") => { const b = el("button", classe, texte); b.type = "button"; b.onclick = action; return b; };
-const lienDe = (code) => { const u = new URL("jeu.html", location.href); u.search = `?partie=${code}`; return u.href; };
+const lienDe = (code) => { const u = new URL("index.html", location.href); u.search = `?partie=${code}`; return u.href; };
 
 function dessinerQR(texte) {
   const q = qrcode(0, "M");

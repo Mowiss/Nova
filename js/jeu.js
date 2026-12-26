@@ -13,10 +13,11 @@ import { dessinerPlaces, dessinerSalon, formulaireEnLigne } from "./salon.js";
 import * as retouches from "./retouches.js";
 import { adapter, connue, modifiees } from "./moteur/quantites.js";
 import * as tutoriel from "./tutoriel.js";
+import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "1.6";
+const VERSION = "1.7";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -413,7 +414,7 @@ function quitterTutoriel() {
 function menuTutoriel() {
   const annuler = bouton("Annuler mon dernier choix", annulerChoix);
   annuler.disabled = dernierChoix() < 0;
-  ouvrirFiche(el("h2", "", "Première partie guidée"), el("p", "", `Pour gagner : ${objectif(partie.regles)}.`), annuler, bouton("Lire les règles", ouvrirRegles), bouton("Recommencer depuis le début", commencerTutoriel), bouton("Quitter la partie guidée", quitterTutoriel), bouton("Fermer", fermerFiche));
+  ouvrirFiche(el("h2", "", "Première partie guidée"), el("p", "", `Pour gagner : ${objectif(partie.regles)}.`), annuler, bouton("Lire les règles", ouvrirRegles), boutonInstaller(), bouton("Recommencer depuis le début", commencerTutoriel), bouton("Quitter la partie guidée", quitterTutoriel), bouton("Fermer", fermerFiche));
 }
 /** Fin de la partie guidée : ce qu'il reste à découvrir en jouant. */
 function finTutoriel() {
@@ -422,6 +423,8 @@ function finTutoriel() {
     bouton("Jouer une vraie partie", quitterTutoriel, "bouton principal"), bouton("Lire les règles", ouvrirRegles), bouton("Recommencer la partie guidée", commencerTutoriel));
 }
 
+/** Bouton d'installation, absent quand le jeu est déjà installé ou ne peut pas l'être. */
+const boutonInstaller = () => (installable() ? bouton("Installer l'appli", () => installer(ouvrirFiche, () => bouton("Fermer", fermerFiche)), "bouton installer") : null);
 function ouvrirMenu() {
   if (enTutoriel()) return menuTutoriel();
   const rythme = el("select");
@@ -434,8 +437,8 @@ function ouvrirMenu() {
   const annulable = dernierChoix() >= 0, nouvelles = Object.keys(parametres.quantites ?? {}).length;
   const annuler = bouton("Annuler mon dernier choix", annulerChoix);
   annuler.disabled = !annulable;
-  if (table) ouvrirFiche(el("h2", "", "Menu"), el("p", "", `Partie en ligne, code ${table.code}.`), el("div", "corriger", el("label", "", "Résumés des tours", rythme), el("label", "", "Animations", mouvement)), el("p", "", `Pour gagner : ${objectif(partie.regles)}.`), table.place < 0 ? bouton("Reprendre ma place", reprendrePlace) : null, table.jeSuisHote ? bouton("Corriger la partie", ouvrirCorrection) : null, bouton("Journal de la partie", ouvrirJournal), regles, bouton("Quitter la table (vous pourrez revenir)", quitterTable), bouton("Fermer", fermerFiche));
-  else ouvrirFiche(el("h2", "", "Menu"), el("div", "corriger", el("label", "", "Tours des adversaires", rythme), el("label", "", "Animations", mouvement)), el("p", "", `Pour gagner : ${objectif(partie.regles)}.${reglesEssai(partie.regles) ? ` Anciennes règles à l'essai : ${reglesEssai(partie.regles)}.` : ""}`), nouvelles && !JOUEURS ? el("p", "", `Paquets réglés dans l'atelier : ${nouvelles} carte${nouvelles > 1 ? "s" : ""} modifiée${nouvelles > 1 ? "s" : ""}.`) : null, annuler, JOUEURS ? null : bouton("Corriger la partie", ouvrirCorrection), bouton("Journal de la partie", ouvrirJournal), JOUEURS ? null : bouton("Atelier des cartes", () => ouvrirAtelier(true)), boutonAvis(journalComplet), regles,
+  if (table) ouvrirFiche(el("h2", "", "Menu"), el("p", "", `Partie en ligne, code ${table.code}.`), el("div", "corriger", el("label", "", "Résumés des tours", rythme), el("label", "", "Animations", mouvement)), el("p", "", `Pour gagner : ${objectif(partie.regles)}.`), table.place < 0 ? bouton("Reprendre ma place", reprendrePlace) : null, table.jeSuisHote ? bouton("Corriger la partie", ouvrirCorrection) : null, bouton("Journal de la partie", ouvrirJournal), regles, boutonInstaller(), bouton("Quitter la table (vous pourrez revenir)", quitterTable), bouton("Fermer", fermerFiche));
+  else ouvrirFiche(el("h2", "", "Menu"), el("div", "corriger", el("label", "", "Tours des adversaires", rythme), el("label", "", "Animations", mouvement)), el("p", "", `Pour gagner : ${objectif(partie.regles)}.${reglesEssai(partie.regles) ? ` Anciennes règles à l'essai : ${reglesEssai(partie.regles)}.` : ""}`), nouvelles && !JOUEURS ? el("p", "", `Paquets réglés dans l'atelier : ${nouvelles} carte${nouvelles > 1 ? "s" : ""} modifiée${nouvelles > 1 ? "s" : ""}.`) : null, annuler, JOUEURS ? null : bouton("Corriger la partie", ouvrirCorrection), bouton("Journal de la partie", ouvrirJournal), JOUEURS ? null : bouton("Atelier des cartes", () => ouvrirAtelier(true)), boutonAvis(journalComplet), regles, boutonInstaller(),
     bouton("Quitter (la partie est gardée)", () => { fermerFiche(); jeton++; montrerAccueil(); }), bouton("Fermer", fermerFiche));
 }
 /** Corrections manuelles : utiles pour un cas imprévu ou pour essayer une carte précise. */
@@ -1033,7 +1036,33 @@ function ouvrirAtelier(enPartie = false) {
 addEventListener("popstate", () => fermerAtelier?.());
 
 // ------------------------------------------------------------------ Accueil
-let arreterAccueil = () => {};
+/** Paramètres de l'accueil : chaque réglage est gardé dès qu'il change. */
+function ouvrirParametres(change = () => {}) {
+  const garder = () => { ecrire(CLE_PREFS, prefs); change(); };
+  const champ = (titre, nom, choix, lireValeur = Number) => {
+    const c = el("select");
+    for (const [v, t] of choix) c.add(new Option(t, v, false, prefs[nom] === v));
+    c.onchange = () => { prefs[nom] = lireValeur(c.value); garder(); };
+    return el("label", "", titre, c);
+  };
+  const nom = el("input"), mouvement = el("select"), n = modifiees(cartes, retouches.lireQuantites()).length, dernier = lire(CLE_DERNIER);
+  Object.assign(nom, { value: prefs.nom, maxLength: 16, placeholder: "Votre pseudo", autocomplete: "nickname" });
+  nom.oninput = () => { prefs.nom = nom.value.trim(); garder(); };
+  for (const [v, t] of [[true, "Complètes"], [false, "Réduites"]]) mouvement.add(new Option(t, v, false, anim.actif() === v));
+  mouvement.onchange = () => { prefs.animations = mouvement.value === "true"; anim.regler(prefs.animations); garder(); };
+  let paquets = null;
+  if (n && !JOUEURS) {
+    const c = el("input");
+    Object.assign(c, { type: "checkbox", checked: prefs.mesQuantites });
+    c.onchange = () => { prefs.mesQuantites = c.checked; garder(); };
+    paquets = el("label", "case", c, el("span", "", "Jouer avec les quantités de l'atelier", el("small", "", `Nombre d'exemplaires changé pour ${n} carte${n > 1 ? "s" : ""}.`)));
+  }
+  ouvrirFiche(...[el("h2", "", "Paramètres"), el("div", "parametres", bouton("Lire les règles", ouvrirRegles), boutonInstaller()),
+    el("div", "nouvelle", el("label", "", "Pseudo", nom), champ("Adversaires", "ia", [1, 2, 3, 4, 5].map((k) => [k, `${k} adversaire${k > 1 ? "s" : ""}`])), champ("Pour gagner", "objectif", OBJECTIFS, String), champ("Tours des adversaires", "rythme", RYTHMES),
+      champ("Temps pour réagir", "delai", [[0, "Sans limite (conseillé en solo)"], [20, "20 secondes"], [10, "10 secondes (règle officielle)"]]), el("label", "", "Animations", mouvement), paquets),
+    dernier && el("div", "nouvelle", el("p", "", `Journal de votre dernière partie terminée (${dernier.date})`), ...boutonsJournal(() => dernier)),
+    el("p", "note", `NOVA, version ${VERSION}`), bouton("Fermer", fermerFiche)].filter(Boolean));
+}
 function montrerAccueil({ onglet = "seul", code = "", message = "" } = {}) {
   $("#jeu").hidden = true;
   const zone = $("#accueil"), sauvee = lire(CLE);
@@ -1045,60 +1074,34 @@ function montrerAccueil({ onglet = "seul", code = "", message = "" } = {}) {
   invite.setAttribute("aria-hidden", "true");
   anim.vider();
   vu = null;
-  const champ = (titre, nom, choix, aide) => {
-    const c = el("select");
-    c.name = nom;
-    for (const [v, t] of choix) c.add(new Option(t, v, false, prefs[nom] === v));
-    return el("label", "", titre, c, aide ? el("small", "", aide) : null);
-  };
-  const caseACocher = (nom, titre, aide) => {
-    const c = el("input");
-    Object.assign(c, { type: "checkbox", name: nom, checked: prefs[nom] });
-    return el("label", "case", c, el("span", "", titre, el("small", "", aide)));
-  };
   const memoire = lire(CLE_LIGNE)?.code, auSalon = (o = {}) => ({ prefs, garder: () => ecrire(CLE_PREFS, prefs), version: VERSION, empreinte, lire, ecrire, entrer, ...o });
-  const nom = el("input");
-  Object.assign(nom, { name: "nom", value: prefs.nom, maxLength: 16, placeholder: "Votre pseudo", autocomplete: "nickname" });
-  const lancer = el("button", "bouton principal", "Commencer"), casePaquets = caseACocher("mesQuantites", "Jouer avec les quantités de l'atelier", "-");
-  // Les quantités partagées peuvent arriver, ou changer, pendant que cet écran est affiché.
-  const compterPaquets = () => { const n = modifiees(cartes, retouches.lireQuantites()).length; casePaquets.hidden = !n || JOUEURS; casePaquets.querySelector("small").textContent = `Nombre d'exemplaires changé pour ${n} carte${n > 1 ? "s" : ""}.`; };
-  compterPaquets();
-  arreterAccueil();
-  arreterAccueil = retouches.ecouter(compterPaquets);
-  const formulaire = el("form", "nouvelle", el("h2", "", "Nouvelle partie"), el("label", "", "Pseudo", nom),
-    champ("Adversaires", "ia", [1, 2, 3, 4, 5].map((n) => [n, `${n} adversaire${n > 1 ? "s" : ""}`])),
-    champ("Pour gagner", "objectif", OBJECTIFS),
-    champ("Tours des adversaires", "rythme", RYTHMES),
-    champ("Temps pour réagir", "delai", [[0, "Sans limite (conseillé en solo)"], [20, "20 secondes"], [10, "10 secondes (règle officielle)"]]),
-    casePaquets, lancer);
-  formulaire.onsubmit = async (e) => {
-    e.preventDefault();
-    if (lancer.disabled) return;
+  const lancer = bouton("Jouer", async () => {
     lancer.disabled = true;
     await retouches.attendrePret(3000); // les cartes partagées arrivent en général en moins d'une seconde
-    const f = new FormData(formulaire);
-    Object.assign(prefs, { nom: f.get("nom").trim(), ia: Number(f.get("ia")), objectif: f.get("objectif"), delai: Number(f.get("delai")), rythme: Number(f.get("rythme")), ...(!casePaquets.hidden && { mesQuantites: f.has("mesQuantites") }) });
-    ecrire(CLE_PREFS, prefs);
     const [missionsVictoire, bastosVictoire] = prefs.objectif.split("-").map(Number);
     const joueurs = [{ nom: prefs.nom || "Joueur" }, ...NOMS_IA.filter((n) => n !== prefs.nom).slice(0, prefs.ia).map((n) => ({ nom: n, ia: true }))];
     commencer({ ...mesPaquets(), joueurs, graine: crypto.getRandomValues(new Uint32Array(1))[0], reglages: { ...reglagesBase, missionsVictoire, bastosVictoire, delaiReaction: prefs.delai } }, []);
-  };
+  }, "bouton principal jouer");
+  // Ce que « Jouer » va lancer ; le toucher ouvre les paramètres.
+  const resume = bouton("", () => ouvrirParametres(majResume), "lien resume-partie");
+  const majResume = () => { resume.textContent = `${prefs.ia} adversaire${prefs.ia > 1 ? "s" : ""}, ${OBJECTIFS.find(([v]) => v === prefs.objectif)?.[1] ?? ""}`; };
+  majResume();
+  const engrenage = el("button", "petit engrenage", icone("engrenage"));
+  engrenage.type = "button";
+  engrenage.setAttribute("aria-label", "Paramètres");
+  engrenage.onclick = () => ouvrirParametres(majResume);
   let reprise = null;
   if (sauvee && (sauvee.empreinte === empreinte || (empreinte === REPRISE && connue(sauvee.empreinte)))) reprise = el("div", "reprise", el("p", "", `Une partie de ${sauvee.parametres.joueurs.length} joueurs est en cours.`), bouton("Reprendre la partie", () => commencer(adapter(sauvee.empreinte, sauvee.parametres), sauvee.suite, sauvee), "bouton principal"));
   else if (sauvee) reprise = el("div", "reprise", el("p", "", "Les cartes ont changé depuis votre dernière partie : elle ne peut pas être reprise."));
-  const dernier = lire(CLE_DERNIER);
-  const ancien = dernier && el("div", "nouvelle", el("p", "", `Journal de votre dernière partie terminée (${dernier.date})`), ...boutonsJournal(() => dernier));
-  const plusieurs_ = enLigne && onglet === "plusieurs", changer = (o) => (o === "creer" ? ouvrirAtelier() : montrerAccueil({ onglet: o }));
-  const onglets = el("div", "onglets", ...[["seul", enLigne ? "Jouer seul" : "Jouer"], enLigne && ["plusieurs", "À plusieurs"], !JOUEURS && ["creer", "Créer"]].filter(Boolean).map(([o, t]) => { const b = bouton(t, () => changer(o), ""); b.setAttribute("aria-pressed", String(o === (plusieurs_ ? "plusieurs" : "seul"))); return b; }));
+  const plusieurs_ = enLigne && onglet === "plusieurs";
+  const onglets = el("div", "onglets", ...[["seul", "Jouer seul"], ["plusieurs", "À plusieurs"]].map(([o, t]) => { const b = bouton(t, () => montrerAccueil({ onglet: o }), ""); b.setAttribute("aria-pressed", String(o === (plusieurs_ ? "plusieurs" : "seul"))); return b; }));
   const guidee = bouton("Première partie guidée", async () => {
     guidee.disabled = true;
-    Object.assign(prefs, { nom: nom.value.trim() });
-    ecrire(CLE_PREFS, prefs);
     await retouches.attendrePret(3000);
     commencerTutoriel();
   });
-  const decouvrir = el("div", "decouvrir", guidee, bouton("Lire les règles", ouvrirRegles));
-  let contenu = [reprise, formulaire];
+  const decouvrir = el("div", "decouvrir", guidee, JOUEURS ? null : bouton("Atelier des cartes", () => ouvrirAtelier()));
+  let contenu = [reprise, el("div", "depart", lancer, resume)];
   if (plusieurs_) {
     const retour = memoire && !code ? el("div", "reprise", el("p", "", `Vous avez une partie en ligne, code ${memoire}.`), bouton("Revenir à la table", (e) => revenir(memoire, e.target), "bouton principal")) : null;
     contenu = [message ? el("p", "message", message) : null, retour, formulaireEnLigne(auSalon({ code }))];
@@ -1106,7 +1109,7 @@ function montrerAccueil({ onglet = "seul", code = "", message = "" } = {}) {
   // Dans une petite fenêtre d'un autre site, on propose de jouer en grand.
   const enGrand = JOUEURS && self !== top ? el("a", "bouton en-grand", "Jouer en plein écran") : null;
   if (enGrand) Object.assign(enGrand, { href: location.href, target: "_blank", rel: "noopener" });
-  zone.replaceChildren(...[titre, invite, enGrand, decouvrir, onglets.children.length > 1 ? onglets : null, ...contenu, ancien, boutonAvis(null)].filter(Boolean));
+  zone.replaceChildren(...[engrenage, titre, invite, enGrand, enLigne ? onglets : null, ...contenu, decouvrir, boutonAvis(null)].filter(Boolean));
 }
 /** Retour direct dans une partie en ligne déjà rejointe depuis cet appareil. */
 async function revenir(code, b = null) {
@@ -1161,6 +1164,7 @@ document.addEventListener("wheel", (e) => {
   e.preventDefault();
 }, { passive: false });
 
+$("#ouvrir-menu").append(icone("engrenage"));
 $("#ouvrir-menu").onclick = ouvrirMenu;
 $("#ouvrir-journal").onclick = ouvrirJournal;
 try {
@@ -1172,6 +1176,7 @@ try {
   prefs = { ...prefs, nom, ia, ...lire(CLE_PREFS) };
   anim.regler(prefs.animations);
   if (JOUEURS) { const x = await fetch("donnees/version-joueurs.json", { cache: "no-cache" }).then((y) => (y.ok ? y.json() : {})).catch(() => ({})); retouches.demarrer(cartes, x.atelier ?? {}); lienAvis = /^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(x.lienAvis ?? "") ? x.lienAvis : null; } else retouches.demarrer(cartes);
+  preparerHorsLigne(cartes);
   enLigne = await disponible();
   const invitation = nettoyerCode(new URLSearchParams(location.search).get("partie"));
   if (enLigne && invitation && lire(CLE_LIGNE)?.code === invitation) { montrerAccueil({ onglet: "plusieurs", code: invitation }); revenir(invitation); }

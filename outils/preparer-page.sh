@@ -5,7 +5,7 @@ set -eu
 D=${1:?Indiquez un dossier vide}
 mkdir -p "$D/js/externes" "$D/docs"
 [ -z "$(ls -A "$D/docs")" ] || { echo "Le dossier n'est pas vide."; exit 1; }
-cp jeu.html "$D/index.html"
+cp index.html manifest.webmanifest sw.js "$D/"
 cp -r style polices images donnees "$D/"
 cp js/*.js "$D/js/"
 cp -r js/moteur "$D/js/"

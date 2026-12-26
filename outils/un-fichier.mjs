@@ -8,7 +8,7 @@ import { build } from "esbuild";
 const joueurs = process.argv.includes("--joueurs"), arg = process.argv.slice(2).find((x) => !x.startsWith("--"));
 const racine = fileURLToPath(new URL("../", import.meta.url));
 const lire = (f) => readFileSync(racine + f, "utf8"), donnees = (f) => `data:image/webp;base64,${readFileSync(racine + f).toString("base64")}`;
-let page = lire("jeu.html");
+let page = lire("index.html").replace(/.*rel="(manifest|apple-touch-icon)".*\n/g, "");
 const styles = [...page.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
 const commun = { bundle: true, write: false, absWorkingDir: racine, logLevel: "error" };
 const css = (await build({ ...commun, stdin: { contents: styles.map((f) => `@import "./${f}";`).join("\n"), loader: "css", resolveDir: racine }, loader: { ".webp": "dataurl", ".woff2": "dataurl" } })).outputFiles[0].text;

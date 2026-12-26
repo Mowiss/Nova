@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.7 | 26/12/2026 | Le lien ouvre directement le jeu, paramètres et règles dans l'engrenage, jeu installable et jouable sans connexion |
 | 1.6 | 26/12/2026 | Cartes tenues en main, en éventail (une main jusqu'à 2 cartes, deux à partir de 3), nouveau logo NOVA |
 | 1.5 | 26/12/2026 | Écrans plus clairs : qui vous vise et avec quelle carte, pourquoi une décision vous revient, ce qui détruit un objet ou tue un personnage |
 | [1.4](https://github.com/flox13400-web/nova-aldebaran/tree/550fa665a7c69f59768121a2777232febca67d5f) | 25/12/2026 | Première partie guidée en cinq leçons, règles dès l'accueil, livret de règles dans le jeu |
@@ -56,7 +57,8 @@ Les titres, images et quantités changés dans l'atelier sont enregistrés avec 
 | `donnees/enligne.json` | L'adresse de la base Firebase (vide tant qu'elle n'est pas reliée) |
 | `outils/firebase-regles.json` | Les règles de sécurité à copier dans Firebase |
 | `donnees/reglages.json` | Les réglages : missions et Bastos pour gagner, limite de main, délai de réaction... |
-| `jeu.html` | Le jeu |
+| `index.html` | Le jeu (`jeu.html`, son ancienne adresse, y renvoie) |
+| `manifest.webmanifest`, `sw.js`, `js/installer.js` | L'installation comme une application, et le jeu sans connexion |
 | `cartes.html`, `js/atelier.js`, `js/moteur/quantites.js` | L'atelier : toutes les cartes, leur titre, leur image et leur nombre dans chaque paquet |
 | `js/retouches.js`, `js/cadrage.js` | L'enregistrement partagé des changements de l'atelier, et le cadrage des images |
 | `js/scenes.js` | Les scènes de la tombe et de l'imprimante 3D |
