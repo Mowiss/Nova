@@ -1,0 +1,16 @@
+{
+  "bastosVictoire": 20,
+  "missionsVictoire": 3,
+  "lootDepart": 5,
+  "limiteMain": 5,
+  "nombreMains": 2,
+  "prixRepromatologie": 5,
+  "paquetDepart": true,
+  "defaiteDefausse": true,
+  "garderPersonnage": true,
+  "piocheAuPassage": true,
+  "delaiReaction": 10,
+  "interactionEntreMilieux": false,
+  "deuxCartes": false,
+  "cachesGardees": 0
+}

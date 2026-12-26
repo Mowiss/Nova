@@ -1,0 +1,55 @@
+/* Pioches et défausses : une bande au-dessus de la table, une colonne à gauche sur grand écran */
+.pioches { --c: 34px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .4rem; padding: .35rem .7rem; border-bottom: 1px solid var(--bord); background: rgb(11 15 26 / .55); }
+.paquet { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: .55rem; row-gap: .15rem; }
+.paquet strong { grid-column: 1 / -1; text-align: center; font-size: .82rem; line-height: 1; color: var(--doux); }
+.pioche, .rebut { position: relative; width: var(--c); aspect-ratio: 840 / 1360; padding: 0; border: 0; border-radius: 5px; background: none; cursor: pointer; }
+/* Zone de toucher élargie : les cartes sont petites sur un téléphone */
+.pioche::after, .rebut::after { content: ""; position: absolute; inset: -16px -4px -4px; }
+.dos-pile, .vol { display: grid; place-items: center; border: 2px solid #0b0f1a; border-radius: 5px; background: repeating-linear-gradient(45deg, rgb(0 0 0 / .2) 0 4px, transparent 4px 8px), var(--cadre); }
+.dos-pile { width: 100%; height: 100%; box-shadow: calc(min(var(--epais), 1) * 2px) calc(min(var(--epais), 1) * 2px) 0 -1px #46536f, calc(min(var(--epais), 2) * 2px) calc(min(var(--epais), 2) * 2px) 0 -1px #2f3a54, calc(min(var(--epais), 3) * 2px) calc(min(var(--epais), 3) * 2px) 0 -1px #46536f, calc(var(--epais) * 2px) calc(var(--epais) * 2px) 0 -1px #2f3a54; }
+.dos-pile img, .vol img { width: 62%; height: auto; }
+.pioche b, .rebut b { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 .28rem; border-radius: 4px; background: rgb(6 9 17 / .88); font-size: .82rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.epuisee .dos-pile { opacity: .25; box-shadow: none; }
+.rebut { border: 2px dashed var(--bord); overflow: hidden; }
+.rebut:has(img) { border: 2px solid #46536f; }
+.rebut img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+.rebut b { color: var(--doux); }
+.prete strong { color: var(--accent); }
+.prete .pioche { box-shadow: 0 0 0 3px var(--accent); }
+/* Seule l'image bouge : la zone à toucher reste immobile */
+.anime .prete .dos-pile { animation: appel 1.2s ease-in-out infinite; }
+@keyframes appel { 50% { transform: translateY(-4px); box-shadow: 0 0 16px 5px rgb(48 194 233 / .7); } }
+.anime .tiree .dos-pile { animation: tiree .28s ease-out; }
+@keyframes tiree { 35% { transform: translate(3px, 3px) scale(.93); } }
+.anime .melange .dos-pile { animation: melange .6s steps(6, end); }
+@keyframes melange { 20% { transform: translateX(-7px) rotate(-9deg); } 40% { transform: translateX(7px) rotate(8deg); } 60% { transform: translateX(-6px) rotate(-6deg); } 80% { transform: translateX(5px) rotate(4deg); } }
+
+/* Carte en vol : elle ne bloque jamais un clic */
+.vol { position: absolute; top: 0; left: 0; aspect-ratio: 840 / 1360; opacity: 0; will-change: transform; box-shadow: 0 6px 14px rgb(0 0 0 / .5); }
+.vol.face { overflow: hidden; border-color: #46536f; background: #0b0f1a; }
+.vol.face img { width: 100%; height: 100%; object-fit: cover; }
+.vol.face b { font-size: .5rem; line-height: 1; text-align: center; overflow-wrap: anywhere; }
+/* À l'arrivée : la carte du centre se retourne, celles de la main se posent */
+.anime .retourne.vole .dos { opacity: 0; animation: dos-pose .5s cubic-bezier(.3, .7, .3, 1) var(--vol) forwards; }
+.anime .retourne.vole .carte { animation: face-pose .5s cubic-bezier(.3, .7, .3, 1) var(--vol) both; }
+.anime .retourne.vole::after { animation-delay: calc(var(--vol) + .42s); }
+.anime .vignette.vole { animation: pose .16s ease-out var(--vol) backwards; }
+@keyframes dos-pose { 0% { opacity: 1; transform: none; } 100% { opacity: 1; transform: rotateY(-180deg); } }
+@keyframes face-pose { 0% { transform: rotateY(180deg); } 80% { transform: rotateY(-9deg) scale(1.03); } 100% { transform: none; } }
+@keyframes pose { from { opacity: 0; transform: scale(.82); } }
+
+.detail-pioche { display: flex; flex-wrap: wrap; gap: .5rem; max-height: 52dvh; overflow-y: auto; padding: 3px; }
+
+@media (max-height: 800px) and (max-width: 899px) {
+  /* Petites cartes, noms au-dessus */
+  .pioches { --c: 24px; padding: .2rem .5rem .25rem; }
+  .paquet { column-gap: .35rem; row-gap: .1rem; }
+  .paquet strong { font-size: .72rem; }
+  .pioche::after, .rebut::after { inset: -5px -3px; }
+  .pioche b, .rebut b { padding: 0 .15rem; font-size: .76rem; }
+}
+@media (min-width: 1150px) {
+  .pioches { --c: clamp(26px, calc(8.6vh - 25px), 68px); grid-auto-flow: row; grid-auto-columns: auto; align-content: start; gap: .5rem; padding: .7rem .4rem .7rem 1rem; border: 0; background: none; overflow: hidden; }
+  .paquet { row-gap: .3rem; column-gap: .8rem; }
+  .paquet strong { font-size: 1rem; }
+}

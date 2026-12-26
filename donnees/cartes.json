@@ -1,0 +1,3839 @@
+{
+  "version": 1,
+  "cartes": [
+    {
+      "id": "hero-la-droide",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "La Droïde",
+      "texte": "Créature mécanique au cerveau positronique, les droïdes sont des êtres mécaniques plutôt doués avec les armes à énergie.\n\nSymbiose mécanique : utiliser une arme à énergie lui confère un bonus de +1 POWER.",
+      "quantite": 1,
+      "image": "la-droide.webp",
+      "imageInterieur": "la-droide-interieur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusFamille",
+          "famille": "energie",
+          "valeur": 1,
+          "parArme": false
+        }
+      ]
+    },
+    {
+      "id": "hero-la-trifide",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "La Trifide",
+      "texte": "Issus de mutations OGM, les trifides sont des êtres végétaux sentients. Ils sont en osmose avec la nature d'Aldébaran.\n\nPhotosynthèse : elle dispose d'un bonus de +1 POWER quand elle se trouve en extérieur.",
+      "quantite": 1,
+      "image": "la-trifide.webp",
+      "imageInterieur": "la-trifide-interieur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusLieu",
+          "lieu": "surface",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "hero-le-troll",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "Le Troll",
+      "texte": "Quand une partie de l'humanité a été contrainte de vivre dans les sous-sols des grandes cités, elle a muté pour donner naissance aux trolls.\n\nBiscotos : il considère 3 mains disponibles au lieu de 2 comme les autres aventuriers.",
+      "quantite": 1,
+      "image": "le-troll.webp",
+      "imageInterieur": "le-troll-interieur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "mains",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "hero-le-demon",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "Le Démon",
+      "texte": "Les Narakéens, ou démons, sont le peuple endémique d'Aldébaran. Ils maîtrisent une force appelée magie par les autres peuples.\n\nReliquaire : votre main peut contenir jusqu'à 6 cartes au lieu de 5.",
+      "quantite": 1,
+      "image": "le-demon.webp",
+      "imageInterieur": "le-demon-interieur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "hero-l-elfe",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "L'Elfe",
+      "texte": "Le peuple de l'Est. Ce sont de véritables écolos convaincus et des as de la récupération et du recyclage.\n\nReconditionnement : à son tour, l'Elfe peut échanger un objet de sa main (de valeur égale ou supérieure) avec le dernier objet défaussé.",
+      "quantite": 1,
+      "image": "l-elfe.webp",
+      "imageInterieur": "l-elfe-interieur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "recyclage"
+        }
+      ]
+    },
+    {
+      "id": "hero-l-humain",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "L'Humain",
+      "texte": "Migrant de la Terre vers Aldébaran, l'humain n'a que peu changé depuis ces 4000 dernières années.\n\nAvarice : l'Humain commence la partie avec 2 Bastos en poche.",
+      "quantite": 1,
+      "image": "l-humain.webp",
+      "imageInterieur": "l-humain-interieur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bastosDepart",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "hero-le-foghorien",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "Le Foghorien",
+      "texte": "Autotomie : permet de fuir un combat en défaussant une carte de sa main.",
+      "quantite": 1,
+      "image": "le-foghorien.webp",
+      "imageInterieur": "le-foghorien-interieur.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "note": "Présent dans le tableur mais absent du site.",
+      "effets": [
+        {
+          "type": "fuiteContreCarte"
+        }
+      ]
+    },
+    {
+      "id": "hero-la-vantryxienne",
+      "pile": "personnage",
+      "type": "heros",
+      "nom": "La Vantryxienne",
+      "texte": "VRP : le coût d'achat ou de troc est réduit de 1 Bastos en votre faveur.",
+      "quantite": 1,
+      "image": "la-vantryxienne.webp",
+      "imageInterieur": "la-vantryxienne-interieur.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "note": "Présente dans le tableur mais absente du site.",
+      "effets": [
+        {
+          "type": "reduction",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-a-la-table-de-justin",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "À la table de Justin",
+      "texte": "Le célèbre chef Justin Ptipeu est embêté. Son fournisseur de crevettes arc-en-ciel l'a planté quelques heures avant le service. Il vous propose de vous rémunérer si vous abattez et lui ramenez cette créature.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 6,
+        "unite": "bastos"
+      },
+      "image": "a-la-table-de-justin.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "ave-crevette-arc-en-ciel"
+              ]
+            }
+          ],
+          "bastos": 6
+        }
+      ]
+    },
+    {
+      "id": "ave-cyberscalibur",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Cyberscalibur",
+      "texte": "Vous tombez sur une cyber-épée plantée dans un rocher. Elle ne reconnaîtra que l'être élu, vous en êtes certain. Pour vous en emparer, il faudra disposer de la force nécessaire. Vous saisissez alors le pommeau à deux mains et tirez le plus fort que vous pouvez. La lame ne bouge pas, mais vous parvenez à décoller le rocher du sol, transformant l'épée en massue géante : +5 POWER ✋✋",
+      "quantite": 1,
+      "power": 13,
+      "recompense": {
+        "valeur": "Arme",
+        "unite": null
+      },
+      "image": "cyberscalibur.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "devientArme": {
+        "bonus": 5,
+        "mains": 2,
+        "familles": [
+          "corps-a-corps"
+        ]
+      },
+      "effets": [
+        {
+          "type": "exploit"
+        }
+      ]
+    },
+    {
+      "id": "ave-green-soylen",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Green Soylen ©",
+      "texte": "Un scientifique de chez Green Soylen Corp. vous aborde, paniqué, et vous demande de retrouver ses hybrides échappés durant la pause méridienne. Il vous promet 6 Bastos si vous lui ramenez 3 Proto-pigeons. Posez les cartes Créatures abattues sur cette carte ; elles retourneront dans la pioche à la résolution de la quête. C'est le joueur qui pose la 3e carte Proto-pigeon qui empoche la récompense.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 6,
+        "unite": "bastos"
+      },
+      "image": "green-soylen.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Récompense : 6 Bastos sur le site, 2 dans le tableur. Valeur du site retenue.",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "ave-proto-pigeon"
+              ]
+            },
+            {
+              "cartes": [
+                "ave-proto-pigeon"
+              ]
+            },
+            {
+              "cartes": [
+                "ave-proto-pigeon"
+              ]
+            }
+          ],
+          "bastos": 6
+        }
+      ]
+    },
+    {
+      "id": "ave-kessaoutss-le-droide",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Kessaoutss le Droïde",
+      "texte": "Vous croisez un droïde bien amoché. Celui-ci tente de se réparer mais ne dispose pas des outils nécessaires. Vous voyant les poches pleines, il vous propose de vous racheter n'importe quel outil ou $kraps en votre possession pour 2 Bastos par carte.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 2,
+        "unite": "bastos"
+      },
+      "image": "kessaoutss-le-droide.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "rachat",
+          "offres": [
+            {
+              "cible": {
+                "famille": "outil"
+              },
+              "prix": 2
+            },
+            {
+              "cible": {
+                "cartes": [
+                  "loot-skraps"
+                ]
+              },
+              "prix": 2
+            }
+          ],
+          "plusieurs": true
+        }
+      ]
+    },
+    {
+      "id": "ave-la-forge-chtonienne",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "La Forge chtonienne",
+      "texte": "Le vent souffle sur les dunes, dévoilant peu à peu une sorte d'autel de pierres taillées encerclé par trois piédestaux. Les symboles chtoniens gravés sur sa base laissent penser que si 3 catalyseurs d'énergie y étaient associés, celui-ci pourrait améliorer un objet de manière permanente. À sa résolution, placez cette carte avec l'arme que vous voulez améliorer.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": "+4 POWER",
+        "unite": null
+      },
+      "image": "la-forge-chtonienne.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "loot-catalyseur-d-energie"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-catalyseur-d-energie"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-catalyseur-d-energie"
+              ]
+            }
+          ],
+          "amelioration": 4
+        }
+      ]
+    },
+    {
+      "id": "ave-la-bete-des-plaines",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "La Bête des plaines",
+      "texte": "Interloqué par des jappements, vous vous approchez discrètement et découvrez 3 cyber-gobelins qui gardent un corgi tricéphale dans une cage pendant qu'un autre prépare un bouillon dans un gros chaudron. Pour libérer le corgi, il faudra vaincre les gobelins, après quoi le chien deviendra votre allié. Ajoute +2 POWER à votre statistique d'attaque.",
+      "quantite": 1,
+      "power": 10,
+      "recompense": {
+        "valeur": "Compagnon",
+        "unite": null
+      },
+      "image": "la-bete-des-plaines.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "exploit"
+        },
+        {
+          "type": "compagnon",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "ave-la-gigabombe",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "La Gigabombe",
+      "texte": "Tic tac tic tac... Le mécanisme de cette gigabombe est fonctionnel. Si 2 autres cartes Gigabombe sont posées sur celle-ci, la bombe explose et tous les joueurs à la surface seront carbonisés. Ils devront dépenser 5 Bastos pour ressusciter... s'ils le peuvent. Pour la désamorcer, il faudra réunir un tournevis sonique et une pince coupante laser.",
+      "quantite": 3,
+      "image": "la-gigabombe.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "note": "Le texte exige 3 exemplaires au minimum pour que l'explosion soit possible. Aucune récompense n'est prévue pour le désamorçage.",
+      "effets": [
+        {
+          "type": "bombe",
+          "autres": 2
+        },
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "loot-tournevis-sonique"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-pince-coupante-laser"
+              ]
+            }
+          ],
+          "bastos": 0
+        }
+      ]
+    },
+    {
+      "id": "ave-la-vieille-et-le-chien",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "La Vieille et le Chien",
+      "texte": "Vous passez devant une vieille cabane devant laquelle une vieille dame appelle son chien, l'air paniqué. En vous voyant, elle vous demande si vous ne l'avez pas croisé. Elle vous explique que son chien, un corgi cerbère, a disparu et vous propose une récompense si vous le lui ramenez.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 5,
+        "unite": "bastos"
+      },
+      "image": "la-vieille-et-le-chien.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "ave-la-bete-des-plaines"
+              ]
+            }
+          ],
+          "bastos": 5
+        }
+      ]
+    },
+    {
+      "id": "ave-l-artisan",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "L'Artisan",
+      "texte": "Vous êtes alerté par un bruit de métal que l'on martèle. En remontant la source, vous tombez sur un droïde travaillant le métal dans son atelier. Il vous propose de vous débarrasser de vos $kraps pour vous confectionner un objet. Pour chaque lot de 3 cartes $kraps défaussées, piochez 1 Loot. Cette carte reste active jusqu'à la fin de la partie.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "l-artisan.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "atelier",
+          "cible": {
+            "cartes": [
+              "loot-skraps"
+            ]
+          },
+          "nombre": 3,
+          "loot": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-le-marche-noir",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Le Marché noir",
+      "texte": "Vous entrez dans une sombre échoppe tenue par un troll malodorant. Piochez deux cartes Loot de type équipement ou armement et placez-les sur la carte. Vous pouvez dès à présent acheter ou troquer un objet contre sa valeur en Bastos, ou contre un objet de valeur équivalente. (La carte reste active tant qu'il reste des objets dessus.)",
+      "quantite": 1,
+      "image": "le-marche-noir.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "marche",
+          "nombre": 2,
+          "types": [
+            "armure",
+            "arme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ave-lonesome-cowboy",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Lonesome Cowboy",
+      "texte": "Vous rencontrez un homme pieds nus qui tente maladroitement de marcher dans le sable brûlant du désert. Il vous explique qu'il a perdu ses bottes au poker et doit rentrer chez lui. Il vous propose d'acheter n'importe quelle carte Bottes à sa valeur +1 Bastos pour le dérangement.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": "X + 1",
+        "unite": "bastos"
+      },
+      "image": "lonesome-cowboy.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "rachat",
+          "offres": [
+            {
+              "cible": {
+                "emplacement": "pieds"
+              },
+              "prixPlus": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ave-le-village-trifide",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Le Village trifide",
+      "texte": "L'ancien du village vous explique que l'épée sacrée a été volée par un troll. Il vous paiera 5 Bastos si vous la lui ramenez. Néanmoins, il vous offrira 2 Bastos si vous lui offrez une épée quelconque à la place.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": "2 ou 5",
+        "unite": "bastos"
+      },
+      "image": "le-village-trifide.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "rachat",
+          "offres": [
+            {
+              "cible": {
+                "cartes": [
+                  "ave-un-troll-opportuniste"
+                ]
+              },
+              "prix": 5
+            },
+            {
+              "cible": {
+                "famille": "epee"
+              },
+              "prix": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ave-prouve-ta-valeur",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Prouve ta valeur",
+      "texte": "Le chef Moulagofre vous provoque en duel ! Battez-le et il vous offrira son aide dans votre quête.\n\nAjoutez +3 POWER à votre stat.",
+      "quantite": 1,
+      "power": 12,
+      "recompense": {
+        "valeur": "Compagnon",
+        "unite": null
+      },
+      "image": "prouve-ta-valeur.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "exploit"
+        },
+        {
+          "type": "compagnon",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "ave-timothe-lansdal",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Timothé Lansdal",
+      "texte": "Timothé est l'un des deux stylistes fondateurs de VIC.TIM. Il décèle en vous un potentiel endormi et vous propose de devenir mannequin pour sa collection « Rétrofutur ». Si vous parvenez à réunir :\n- Très haut de forme\n- Veste de crooner\n- Moonboots\nil vous offrira 4 Bastos pour votre concours.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 4,
+        "unite": "bastos"
+      },
+      "image": "timothe-lansdal.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "loot-tres-haut-de-forme"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-veste-de-crooner"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-paire-de-moonboots"
+              ]
+            }
+          ],
+          "bastos": 4
+        }
+      ]
+    },
+    {
+      "id": "ave-victor-magnus",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Victor Magnus",
+      "texte": "Victor est l'un des deux stylistes fondateurs de VIC.TIM. Il vous propose de devenir mannequin pour sa collection « Cyberwarrior ». Réunissez :\n- Veste Cooltek\n- Pist'o'laser\n- Turbottes\n- 1 MOD cybernétique\nil vous offrira 5 Bastos pour votre concours.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 5,
+        "unite": "bastos"
+      },
+      "image": "victor-magnus.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "cartes": [
+                "loot-veste-cooltek"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-pist-o-laser"
+              ]
+            },
+            {
+              "cartes": [
+                "loot-paire-de-turbottes"
+              ]
+            },
+            {
+              "type": "mod"
+            }
+          ],
+          "bastos": 5
+        }
+      ]
+    },
+    {
+      "id": "ave-le-pink-flamingo",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Le Pink Flamingo",
+      "texte": "Le Pink Flamingo est un bar à cocktails très prisé. Ici, vous pouvez enfin vous détendre dans un lieu sécurisé.\n\nSi vous décidez de dépenser 1 Bastos pour boire un verre, vous disposerez de +1 POWER au prochain tour. Cette carte reste sur la table après avoir été tirée.",
+      "quantite": 1,
+      "image": "le-pink-flamingo.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bar",
+          "prix": 1,
+          "bonus": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-so-dom-go-more",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "So Dom & Go More",
+      "texte": "Le So Dom & Go More est un bar privé des bas-fonds de Cité 17. Ici, vous pouvez enfin vous détendre dans un « lieu sécurisé ».\n\nSi vous décidez de dépenser 1 Bastos pour boire un verre, vous disposerez de +1 POWER au prochain tour. Cette carte reste sur la table après avoir été tirée.",
+      "quantite": 1,
+      "image": "so-dom-go-more.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bar",
+          "prix": 1,
+          "bonus": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-le-cyber-balto",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Le Cyber Balto",
+      "texte": "Le Cyber Balto est le bar-tabac PMU le plus fréquenté de Luckydale. Ici, vous pouvez enfin vous détendre dans un lieu sécurisé.\n\nSi vous décidez de dépenser 1 Bastos pour boire un verre, vous disposerez de +1 POWER au prochain tour. Cette carte reste sur la table après avoir été tirée.",
+      "quantite": 1,
+      "image": "le-cyber-balto.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bar",
+          "prix": 1,
+          "bonus": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-le-bar-bar",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Le Bar Bar",
+      "texte": "Le Bar Bar, un immonde trou à rats puant fréquenté par les plus ignobles raclures de la ville. Ici, vous pouvez enfin vous détendre dans un lieu sécurisé (pour ce que ça signifie dans ce genre de lieu).\n\nSi vous décidez de dépenser 1 Bastos pour boire un verre, vous disposerez de +1 POWER au prochain tour. Cette carte reste sur la table après avoir été tirée.",
+      "quantite": 1,
+      "image": "le-bar-bar.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bar",
+          "prix": 1,
+          "bonus": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-the-elder-scroll",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "The Elder Scroll",
+      "texte": "Vous entendez des râles de douleur provenant d'une vieille cabane malodorante. Un bras en jaillit en tendant la main. La personne à l'intérieur vous explique qu'elle est bloquée ici depuis 3 jours et vous demande un peu de papier. Si vous fournissez du PQ (ou tout autre « papier ») à la créature, elle vous remerciera avec une poignée de Bastos.",
+      "quantite": 2,
+      "recompense": {
+        "valeur": 4,
+        "unite": "bastos"
+      },
+      "image": "the-elder-scroll.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "famille": "papier"
+            }
+          ],
+          "bastos": 4
+        }
+      ]
+    },
+    {
+      "id": "ave-jacques-l-etripeur",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Jacques l'Étripeur",
+      "texte": "Jacques sévit dans les rues de San Flamingo. Il ne s'arrêtera que s'il est vaincu ou qu'il arrive à tuer 3 personnes. (Posez jusqu'à 3 cartes « Pile de cadavres » pour résoudre l'aventure.)\n\nSi vous parvenez à vaincre Jacques, vous récupérez son couteau (gardez cette carte comme carte Objet) : 7 POWER ✋",
+      "quantite": 1,
+      "power": 21,
+      "recompense": {
+        "valeur": "Arme",
+        "unite": null
+      },
+      "image": "jacques-l-etripeur.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "devientArme": {
+        "bonus": 7,
+        "mains": 1,
+        "familles": [
+          "corps-a-corps"
+        ]
+      },
+      "effets": [
+        {
+          "type": "exploit"
+        },
+        {
+          "type": "victimes",
+          "max": 3
+        }
+      ]
+    },
+    {
+      "id": "ave-exploration-entree",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Exploration",
+      "texte": "Vous pénétrez dans un donjon, retournez votre carte Personnage côté intérieur. À partir de maintenant et jusqu'à ce que vous trouviez une sortie, vous piocherez vos cartes Évènement dans le paquet Exploration. Piochez-en une tout de suite.",
+      "quantite": 10,
+      "image": "exploration-entree.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "entrer"
+        }
+      ]
+    },
+    {
+      "id": "ave-un-troll-opportuniste",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Un troll opportuniste",
+      "texte": "Vous croisez la route d'un troll qui fait des moulinets avec une superbe épée. Il vous explique qu'il a trouvé le « joli coupe-coupe qui brille » dans une vieille cabane et est prêt à vous le vendre 4 Bastos. Vous pouvez toutefois le lui prendre de force. (Gardez cette carte comme carte Objet) : +5 POWER ✋",
+      "quantite": 1,
+      "power": 5,
+      "image": "un-troll-opportuniste.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "devientArme": {
+        "bonus": 5,
+        "mains": 1,
+        "familles": [
+          "corps-a-corps",
+          "epee"
+        ]
+      },
+      "effets": [
+        {
+          "type": "offre",
+          "prix": 4,
+          "deForce": true
+        }
+      ]
+    },
+    {
+      "id": "ave-mamy-traillette",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Mamy-Traillette ©",
+      "texte": "Mamy-Traillette vous propose son nouveau fusil M17 à balles explosives. Il a l'air dévastateur. Elle vous annonce un prix de 3 Bastos, ou un échange contre un objet de valeur équivalente ou supérieure. Elle est dure en affaires, la vieille ! (Gardez cette carte. Ajoutez +3 POWER ✋✋)",
+      "quantite": 1,
+      "recompense": {
+        "valeur": "Arme",
+        "unite": null
+      },
+      "image": "mamy-traillette.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "devientArme": {
+        "bonus": 3,
+        "mains": 2,
+        "familles": [
+          "feu"
+        ]
+      },
+      "effets": [
+        {
+          "type": "offre",
+          "prix": 3,
+          "troc": true
+        }
+      ]
+    },
+    {
+      "id": "ave-marley-le-producteur",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Marley le Producteur",
+      "texte": "Marley le trifide vous propose de vous asseoir avec lui pour partager un peu de Zion. Vous êtes tellement raide que vous sautez votre prochain tour.\n\nPour 1 Bastos dépensé, vous pouvez inviter un autre joueur à partager la Zion. Celui-ci sera retardé également.",
+      "quantite": 1,
+      "image": "marley-le-producteur.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "sauterTour",
+          "invitation": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-les-banana-boyz",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Les Banana Boyz",
+      "texte": "Pedro, le chef des Banana Boyz, vous doit la vie. Pour payer sa dette, il vous propose de voler 2 Bastos ou un objet de valeur équivalente ou inférieure à un autre joueur.",
+      "quantite": 1,
+      "image": "les-banana-boyz.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "volOffert",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "ave-la-cargaison-perdue",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "La Cargaison perdue",
+      "texte": "Votre pied a heurté un... coffre enfoui dans le sable. Piochez 3 cartes Loot, choisissez-en une et replacez les autres dans la pioche avant de la remélanger.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": "3 pour 1",
+        "unite": "loot"
+      },
+      "image": "la-cargaison-perdue.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "choisirLoot",
+          "piocher": 3,
+          "garder": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-piege-a-corbours",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Piège à Corbours",
+      "texte": "Une gigantesque mâchoire en acier se referme sur votre jambe. Fort heureusement, l'os n'est pas brisé. Passez votre prochain tour à lutter contre les ressorts du mécanisme pour vous en extraire. (Sautez un tour.)",
+      "quantite": 1,
+      "image": "piege-a-corbours.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "sauterTour"
+        }
+      ]
+    },
+    {
+      "id": "ave-le-prospector",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Le Prospector ©",
+      "texte": "C'est le roi de la récup'. Il vous propose de fouiller son sac et d'acheter un truc. Fouillez la défausse et achetez l'objet de votre choix à son prix en Bastos ou en échange d'un objet de valeur équivalente ou supérieure.",
+      "quantite": 1,
+      "image": "le-prospector.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "acheterDefausse"
+        }
+      ]
+    },
+    {
+      "id": "ave-la-decharge-de-cite-017",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "La Décharge de Cité-017",
+      "texte": "De véritables montagnes de détritus se dressent devant vous. Fouillez la défausse, récupérez une carte Item « consommable » et ajoutez-la à votre main.",
+      "quantite": 1,
+      "image": "la-decharge-de-cite-017.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "recuperer",
+          "cible": {
+            "type": "consommable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ave-le-collectionneur",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Le Collectionneur",
+      "texte": "Jasper le collectionneur a repéré cet objet rare et brillant accroché à votre ceinture. Il vous aborde et vous propose de vous le racheter. Vous pouvez lui vendre l'objet le plus cher équipé à son prix en Bastos.",
+      "quantite": 5,
+      "recompense": {
+        "valeur": "X",
+        "unite": "bastos"
+      },
+      "image": "le-collectionneur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "vendrePlusCher"
+        }
+      ]
+    },
+    {
+      "id": "ave-les-troms",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Les TR🌀MS",
+      "texte": "En sortant d'un bar un peu éméché, vous décidez de passer par une sombre ruelle. Vous êtes rapidement accosté par un gang de trolls musculeux et bardés de chromes. Ils observent votre corps. Si vous ne possédez pas de MOD cyber, vous êtes passé à tabac et racketté (ils vous volent 3 Bastos). Si vous possédez 1 MOD, ils vous laissent passer. Si vous possédez 2 MOD ou plus, ils vous offrent un objet : piochez une carte Loot.",
+      "quantite": 1,
+      "image": "les-troms.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "controleMods",
+          "perte": 3,
+          "loot": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-les-encheres-secretes",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Les Enchères secrètes",
+      "texte": "Vous pénétrez dans une sombre salle où un commissaire-priseur présente un objet : piochez des cartes Loot jusqu'à tomber sur un Item. L'enchère débute alors avec votre voisin de gauche au prix indiqué sur la carte et continue jusqu'à ce que la personne suivante n'enchérisse plus. Le joueur devra payer l'objet en Bastos. Si personne n'enchérit, l'objet est gagné gratuitement par le joueur originel.",
+      "quantite": 2,
+      "image": "les-encheres-secretes.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "encheres"
+        }
+      ]
+    },
+    {
+      "id": "ave-les-yeux-mollets",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Les Yeux mollets",
+      "texte": "Oh non ! Vous avez muté !\nTes yeux décident de déménager à l'étage inférieur jusqu'à pendre leur crémaillère au niveau des mollets. C'est moins pratique pour viser : désormais, tu subis -2 POWER. Mais les yeux au ras du sol, c'est pas mal pour chercher des trucs : +2 Bastos à chaque fois que tu en trouves.",
+      "quantite": 1,
+      "power": -2,
+      "recompense": {
+        "valeur": "+2",
+        "unite": "bastos"
+      },
+      "image": "les-yeux-mollets.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "attacher"
+        },
+        {
+          "type": "bonusPower",
+          "valeur": -2
+        },
+        {
+          "type": "bonusBastosTrouves",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "ave-plus-de-papier",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Plus de papier ?!",
+      "texte": "Vous saviez que manger ce space kebab dans cette station pourrie était une mauvaise idée. Vous le regrettez encore plus quand, ayant contracté une cyber-diarrhée de l'espace, vous vous rendez compte qu'il n'y a plus de papier. Aux grands maux les grands remèdes : vous défaussez 2 cartes de votre main pour pouvoir vous essuyer. Défaussez-les et n'oubliez pas de tirer la chasse !",
+      "quantite": 4,
+      "image": "plus-de-papier.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "defausserMain",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "ave-tournee-generale",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Tournée générale !!!",
+      "texte": "On vous force un peu la main, mais vous finissez par craquer et payer votre tournée. Le montant de l'addition sera de 1 Bastos par bar déjà présent sur la table. Le joueur qui pioche cette carte doit s'acquitter du montant de la tournée. Tous les joueurs à la surface bénéficieront d'un bonus de +1 POWER pour leur prochain tour.",
+      "quantite": 1,
+      "image": "tournee-generale.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "tournee",
+          "prixParBar": 1,
+          "bonus": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-fetard-un-peu-relou",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Fêtard un peu relou",
+      "texte": "Vous croisez la route de Lavabo le troll. Il vous colle et ne veut plus vous lâcher ; en plus, il fait n'importe quoi et vous attire des ennuis. Tant que Lavabo est avec vous, votre POWER est diminué de 2. Si vous parvenez à accompagner Lavabo dans un bar, il vous offrira 5 Bastos pour la course. Conservez cette carte avec vous jusqu'à ce que vous passiez dans un bar.",
+      "quantite": 1,
+      "image": "fetard-un-peu-relou.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "attacher"
+        },
+        {
+          "type": "bonusPower",
+          "valeur": -2
+        },
+        {
+          "type": "aDeposerAuBar",
+          "bastos": 5
+        }
+      ]
+    },
+    {
+      "id": "ave-bagarre-generale",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Bagarre générale",
+      "texte": "Tous les joueurs (dans le même milieu que celui qui tire cette carte) sont pris dans une bagarre gigantesque ! Tous les participants mettent 1 Bastos en jeu. Le joueur qui a le score de POWER le plus élevé remporte la mise totale.",
+      "quantite": 1,
+      "image": "bagarre-generale.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bagarre",
+          "mise": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-pile-de-cadavres-1",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Pile de cadavres",
+      "texte": "Les corps s'empilent dans les rues de San Flamingo. Posez cette carte sur l'aventure « Jacques l'Étripeur ». Si cette carte n'est pas en jeu, remettez cette carte dans la pioche et mélangez-la.",
+      "quantite": 1,
+      "image": "pile-de-cadavres-1.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "poserSurQuete",
+          "quete": "ave-jacques-l-etripeur"
+        }
+      ]
+    },
+    {
+      "id": "ave-pile-de-cadavres-2",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Pile de cadavres",
+      "texte": "Les corps s'empilent dans les rues de San Flamingo. Posez cette carte sur l'aventure « Jacques l'Étripeur ». Si cette carte n'est pas en jeu, remettez cette carte dans la pioche et mélangez-la.",
+      "quantite": 1,
+      "image": "pile-de-cadavres-2.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "poserSurQuete",
+          "quete": "ave-jacques-l-etripeur"
+        }
+      ]
+    },
+    {
+      "id": "ave-pile-de-cadavres-3",
+      "pile": "aventure",
+      "type": "rencontre",
+      "nom": "Pile de cadavres",
+      "texte": "Les corps s'empilent dans les rues de San Flamingo. Posez cette carte sur l'aventure « Jacques l'Étripeur ». Si cette carte n'est pas en jeu, remettez cette carte dans la pioche et mélangez-la.",
+      "quantite": 1,
+      "image": "pile-de-cadavres-3.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "poserSurQuete",
+          "quete": "ave-jacques-l-etripeur"
+        }
+      ]
+    },
+    {
+      "id": "ave-beau-temps",
+      "pile": "aventure",
+      "type": "environnement",
+      "nom": "Beau temps",
+      "texte": "Le ciel est... vert, les proto-pigeons chantent : en soi, une belle journée sur Aldébaran. Remplacez la carte météo en vigueur par celle-ci.",
+      "quantite": 5,
+      "image": "beau-temps.webp",
+      "origine": "tableur",
+      "origineQuantite": "auteur",
+      "effets": []
+    },
+    {
+      "id": "ave-orage-detraqueur",
+      "pile": "aventure",
+      "type": "environnement",
+      "nom": "Orage détraqueur",
+      "texte": "Tempête électromagnétique dotée de conscience, engendrée par l'utilisation de magie sur Aldébaran. Les armes à énergie ne fonctionnent plus tant que cette carte est visible. Remplacez la carte météo en vigueur par celle-ci.",
+      "quantite": 1,
+      "image": "orage-detraqueur.webp",
+      "origine": "tableur",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "neutraliseFamille",
+          "famille": "energie"
+        }
+      ]
+    },
+    {
+      "id": "ave-pluie-radio-acide",
+      "pile": "aventure",
+      "type": "environnement",
+      "nom": "Pluie radio-acide",
+      "texte": "Déclenchée par la pollution excessive des grandes villes, la pluie radio-acide fera fondre votre couvre-chef (il est défaussé). Si vous n'en avez pas, perdez 1 Bastos. Il est impossible de porter un chapeau tant que cette carte est active. Remplacez la carte météo en vigueur par celle-ci.",
+      "quantite": 1,
+      "image": "pluie-radio-acide.webp",
+      "origine": "tableur",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "faitFondre",
+          "emplacement": "tete",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-comete-millenaire",
+      "pile": "aventure",
+      "type": "environnement",
+      "nom": "Comète millénaire",
+      "texte": "Une comète étrange strie le ciel mauve de la planète. Elle a une emprise sur les âmes des vivants. Durant cet évènement, les cartes Assurance vie ne pourront pas être utilisées, car la comète empêche les résurrections. La mort est définitive.",
+      "quantite": 1,
+      "image": "comete-millenaire.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "sansResurrection"
+        }
+      ]
+    },
+    {
+      "id": "ave-corbours",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Corbours",
+      "texte": "Mi-corbeau, mi-ours et encore mi-corbeau derrière. S'il vous dévore, il engloutira votre objet équipé le plus puissant.",
+      "quantite": 2,
+      "power": 15,
+      "recompense": {
+        "valeur": 5,
+        "unite": "loot"
+      },
+      "image": "corbours.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "devoreMeilleurObjet"
+        }
+      ]
+    },
+    {
+      "id": "ave-crevette-arc-en-ciel",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Crevette arc-en-ciel",
+      "texte": "À sa mort, vous pouvez décider de la garder avec vous, elle encombrera une ✋. Il y a sûrement quelqu'un que ça intéressera.",
+      "quantite": 3,
+      "power": 12,
+      "recompense": {
+        "valeur": 3,
+        "unite": "loot"
+      },
+      "image": "crevette-arc-en-ciel.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gardable",
+          "mains": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-gnome-chapardeur",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Gnome chapardeur",
+      "texte": "Le peuple des bois. Ils sont spécialisés dans le kidnapping de poulets.",
+      "quantite": 5,
+      "power": 2,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "gnome-chapardeur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-lapilope",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Lapilope",
+      "texte": "Sorte de lapin cervidé, il est très rapide et commun dans les plaines.",
+      "quantite": 7,
+      "power": 4,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "lapilope.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-licorne-bicylindre",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Licorne bicylindre",
+      "texte": "Un paisible et magnifique animal. Si vous ne l'attaquez pas, elle ne vous attaquera pas.",
+      "quantite": 3,
+      "power": 10,
+      "recompense": {
+        "valeur": 4,
+        "unite": "loot"
+      },
+      "image": "licorne-bicylindre.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "paisible"
+        }
+      ]
+    },
+    {
+      "id": "ave-le-catken",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Le Catken",
+      "texte": "La Némésis d'Aldébaran ! Vestige des atrocités perpétrées par les Chtoniens, il hante les océans.",
+      "quantite": 1,
+      "power": 20,
+      "recompense": {
+        "valeur": 5,
+        "unite": "loot"
+      },
+      "image": "le-catken.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-marouflard",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Marouflard",
+      "texte": "Quoi qu'il se passe, il dévorera un Bastos de votre réserve.",
+      "quantite": 7,
+      "power": 1,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "marouflard.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "mangeBastos",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "ave-netrunner",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Netrunner",
+      "texte": "Le Netrunner disposera de +2 POWER si vous possédez au moins 1 MOD cybernétique.",
+      "quantite": 3,
+      "power": 8,
+      "recompense": {
+        "valeur": 3,
+        "unite": "loot"
+      },
+      "image": "netrunner.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "renforceSiMod",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "ave-pneumocoq",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Pneumocoq",
+      "texte": "Poulet pneumatique. Il n'y a pas plus inoffensif.",
+      "quantite": 7,
+      "power": 2,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "pneumocoq.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-proto-pigeon",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Proto-pigeon",
+      "texte": "On en voit de plus en plus aux abords des grandes villes...",
+      "quantite": 7,
+      "power": 2,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "proto-pigeon.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-tyrannus",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Tyrannus",
+      "texte": "Son acuité visuelle est basée sur le mouvement. Si votre POWER général est inférieur à 5, il vous ignore.",
+      "quantite": 1,
+      "power": 15,
+      "recompense": {
+        "valeur": 5,
+        "unite": "loot"
+      },
+      "image": "tyrannus.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "paisible",
+          "powerMoinsDe": 5
+        }
+      ]
+    },
+    {
+      "id": "ave-raptor-laser",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Raptor laser",
+      "texte": "Ils attaquent en groupe et tirent des lasers avec les yeux.",
+      "quantite": 5,
+      "power": 7,
+      "recompense": {
+        "valeur": 3,
+        "unite": "loot"
+      },
+      "image": "raptor-laser.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-zombie",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Zombie",
+      "texte": "Un classique des jeux d'aventure. Revenu à la vie pour une raison diverse, il a faim et veut manger votre chair.",
+      "quantite": 6,
+      "power": 3,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "zombie.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "ave-flamand-gore",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Flamand gore",
+      "texte": "Leur couleur rose est due à leur consommation d'hémoglobine. Les individus les plus vieux arborent un plumage rouge écarlate. Ils n'attaquent pas les elfes, qui sont habitués à cette créature.",
+      "quantite": 4,
+      "power": 7,
+      "recompense": {
+        "valeur": 2,
+        "unite": "loot"
+      },
+      "image": "flamand-gore.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "paisible",
+          "heros": [
+            "hero-l-elfe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ave-slime",
+      "pile": "aventure",
+      "type": "creature",
+      "nom": "Slime",
+      "texte": "Même si vous réussissez à l'abattre, il aura le temps de dissoudre votre objet équipé le plus faible.",
+      "quantite": 5,
+      "power": 5,
+      "recompense": {
+        "valeur": 2,
+        "unite": "loot"
+      },
+      "image": "slime.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Le site ne montre le Slime qu'en Exploration ; le tableur le place aussi en Aventure (4 exemplaires).",
+      "effets": [
+        {
+          "type": "dissoutPireObjet"
+        }
+      ]
+    },
+    {
+      "id": "exp-par-ici-la-sortie",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Par ici la sortie",
+      "texte": "Vous avez trouvé une sortie, retournez votre carte Personnage côté extérieur. À partir de maintenant et jusqu'à ce que vous tombiez sur une entrée, vous piocherez vos cartes Évènement dans le paquet Aventure. Piochez-en une tout de suite.",
+      "quantite": 20,
+      "image": "par-ici-la-sortie.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "sortir"
+        }
+      ]
+    },
+    {
+      "id": "exp-banc-d-amneduses",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Banc d'amnéduses",
+      "texte": "Vous étiez dans ce tunnel sombre à la recherche d'un artefact ancien et avez croisé ces étranges méduses volantes et, tout d'un coup, plus rien... Vous êtes incapable de vous souvenir de ce que vous faisiez. Défaussez la carte Quête de votre choix.",
+      "quantite": 1,
+      "image": "banc-d-amneduses.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "oublierQuete"
+        }
+      ]
+    },
+    {
+      "id": "exp-boulet-geant",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Boulet géant",
+      "texte": "Un classique des donjons, « le boulet géant ». Il dévale la pente vers vous et risque de vous écraser. Réagissez rapidement en abandonnant votre objet disposant du bonus le plus élevé.",
+      "quantite": 1,
+      "image": "boulet-geant.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "perdreMeilleurObjet"
+        }
+      ]
+    },
+    {
+      "id": "exp-trappe-a-pointes",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Trappe à pointes",
+      "texte": "Le sol se dérobe sous vos pieds. Si vous portez des chaussures, rien ne se passe ; sinon, une pointe déchire votre bourse. Perdez 1 Bastos.",
+      "quantite": 2,
+      "image": "trappe-a-pointes.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "note": "Intitulée « Boulet géant » sur le site : nom du tableur rétabli.",
+      "effets": [
+        {
+          "type": "perdreBastosSans",
+          "emplacement": "pieds",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "exp-cache-de-bastos-1",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Cache de Bastos",
+      "texte": "Vous tombez sur une cache de Bastos.",
+      "quantite": 4,
+      "recompense": {
+        "valeur": 1,
+        "unite": "bastos"
+      },
+      "image": "cache-de-bastos-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gagnerBastos",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "exp-cache-de-bastos-2",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Cache de Bastos",
+      "texte": "Vous tombez sur une cache de Bastos.",
+      "quantite": 2,
+      "recompense": {
+        "valeur": 2,
+        "unite": "bastos"
+      },
+      "image": "cache-de-bastos-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gagnerBastos",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "exp-cache-de-bastos-3",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Cache de Bastos",
+      "texte": "Vous tombez sur une cache de Bastos.",
+      "quantite": 2,
+      "recompense": {
+        "valeur": 3,
+        "unite": "bastos"
+      },
+      "image": "cache-de-bastos-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gagnerBastos",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "exp-cache-de-bastos-4",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Cache de Bastos",
+      "texte": "Vous tombez sur une cache de Bastos.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 4,
+        "unite": "bastos"
+      },
+      "image": "cache-de-bastos-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gagnerBastos",
+          "valeur": 4
+        }
+      ]
+    },
+    {
+      "id": "exp-cache-de-bastos-5",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Cache de Bastos",
+      "texte": "Vous tombez sur une cache de Bastos.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 5,
+        "unite": "bastos"
+      },
+      "image": "cache-de-bastos-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gagnerBastos",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "exp-salle-du-tresor-1",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Salle du trésor",
+      "texte": "Vous découvrez une salle aux trésors. Piochez 1 carte Butin.",
+      "quantite": 3,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "salle-du-tresor-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "gagnerLoot",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "exp-salle-du-tresor-2",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Salle du trésor",
+      "texte": "Vous découvrez une salle aux trésors. Piochez 2 cartes Butin.",
+      "quantite": 2,
+      "recompense": {
+        "valeur": 2,
+        "unite": "loot"
+      },
+      "image": "salle-du-tresor-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Le texte du site indique « Piochez 1 carte » alors que la récompense est 2 : texte aligné sur la récompense.",
+      "effets": [
+        {
+          "type": "gagnerLoot",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "exp-salle-du-tresor-3",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Salle du trésor",
+      "texte": "Vous découvrez une salle aux trésors. Piochez 3 cartes Butin.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 3,
+        "unite": "loot"
+      },
+      "image": "salle-du-tresor-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Le texte du site indique « Piochez 1 carte » alors que la récompense est 3 : texte aligné sur la récompense.",
+      "effets": [
+        {
+          "type": "gagnerLoot",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "exp-salle-du-tresor-4",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Salle du trésor",
+      "texte": "Vous découvrez une salle aux trésors. Piochez 4 cartes Butin.",
+      "quantite": 0,
+      "recompense": {
+        "valeur": 4,
+        "unite": "loot"
+      },
+      "image": "salle-du-tresor-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Le texte du site indique « Piochez 1 carte » alors que la récompense est 4 : texte aligné sur la récompense.",
+      "effets": [
+        {
+          "type": "gagnerLoot",
+          "valeur": 4
+        }
+      ]
+    },
+    {
+      "id": "exp-salle-du-tresor-5",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Salle du trésor",
+      "texte": "Vous découvrez une salle aux trésors. Piochez 5 cartes Butin.",
+      "quantite": 0,
+      "recompense": {
+        "valeur": 5,
+        "unite": "loot"
+      },
+      "image": "salle-du-tresor-1.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Le texte du site indique « Piochez 1 carte » alors que la récompense est 5 : texte aligné sur la récompense.",
+      "effets": [
+        {
+          "type": "gagnerLoot",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "exp-les-yeux-mollets",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Les Yeux mollets",
+      "texte": "Oh non ! Vous avez muté !\nTes yeux décident de déménager à l'étage inférieur jusqu'à pendre leur crémaillère au niveau des mollets. C'est moins pratique pour viser : désormais, tu subis -2 POWER. Mais les yeux au ras du sol, c'est pas mal pour chercher des trucs : +2 Bastos à chaque fois que tu en trouves.",
+      "quantite": 1,
+      "power": -2,
+      "recompense": {
+        "valeur": "+2",
+        "unite": "bastos"
+      },
+      "image": "les-yeux-mollets.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "attacher"
+        },
+        {
+          "type": "bonusPower",
+          "valeur": -2
+        },
+        {
+          "type": "bonusBastosTrouves",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "exp-bagarre-generale",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "Bagarre générale",
+      "texte": "Tous les joueurs (dans le même milieu que celui qui tire cette carte) sont pris dans une bagarre gigantesque ! Tous les participants mettent 1 Bastos en jeu. Le joueur qui a le score de POWER le plus élevé remporte la mise totale.",
+      "quantite": 1,
+      "image": "bagarre-generale.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bagarre",
+          "mise": 1
+        }
+      ]
+    },
+    {
+      "id": "exp-l-aventurier-perdu",
+      "pile": "exploration",
+      "type": "rencontre",
+      "nom": "L'aventurier perdu",
+      "texte": "Vous croisez la route d'un aventurier perdu depuis des semaines. Il vous supplie de lui donner à boire. Si vous avez un Novacola, vous pouvez le lui vendre pour 4 Bastos.",
+      "quantite": 3,
+      "recompense": {
+        "valeur": 4,
+        "unite": "bastos"
+      },
+      "image": "l-aventurier-perdu.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "vendreA",
+          "cible": {
+            "cartes": [
+              "loot-soda-novacola"
+            ]
+          },
+          "prix": 4
+        }
+      ]
+    },
+    {
+      "id": "exp-slime",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Slime",
+      "texte": "Même si vous réussissez à l'abattre, il aura le temps de dissoudre votre objet équipé le plus faible.",
+      "quantite": 5,
+      "power": 5,
+      "recompense": {
+        "valeur": 2,
+        "unite": "loot"
+      },
+      "image": "slime.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "dissoutPireObjet"
+        }
+      ]
+    },
+    {
+      "id": "exp-marouflard",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Marouflard",
+      "texte": "Quoi qu'il se passe, il dévorera un Bastos de votre réserve.",
+      "quantite": 6,
+      "power": 1,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "marouflard.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "mangeBastos",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "exp-zombie",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Zombie",
+      "texte": "Un classique des jeux d'aventure. Revenu à la vie pour une raison diverse, il a faim et veut manger votre chair.",
+      "quantite": 6,
+      "power": 3,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "zombie.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "exp-netrunner",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Netrunner",
+      "texte": "Le Netrunner disposera de +2 POWER si vous possédez au moins 1 MOD cybernétique.",
+      "quantite": 4,
+      "power": 8,
+      "recompense": {
+        "valeur": 3,
+        "unite": "loot"
+      },
+      "image": "netrunner.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "renforceSiMod",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "exp-rattatron",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Rattatron",
+      "texte": "Un gros cyber-rat qui aime le cyber-fromage... et les cyber-aventuriers.",
+      "quantite": 6,
+      "power": 4,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "rattatron.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "exp-miaounotaure",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Miaounotaure",
+      "texte": "Boule de poils musculeuse, elle aime la bagarre en « 1 vs 1 ». Battez-la sans aide et gagnez 1 Butin supplémentaire.",
+      "quantite": 1,
+      "power": 18,
+      "recompense": {
+        "valeur": "5 (+1)",
+        "unite": "loot"
+      },
+      "image": "miaounotaure.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusLootSeul",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "exp-gnome-chapardeur",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Gnome chapardeur",
+      "texte": "Le peuple des bois. Ils sont spécialisés dans le kidnapping de poulets.",
+      "quantite": 6,
+      "power": 2,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "gnome-chapardeur.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Le site ne montre le Gnome qu'en Aventure ; le tableur le place aussi en Exploration (5 exemplaires).",
+      "effets": []
+    },
+    {
+      "id": "exp-terrafuge",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Terrafuge",
+      "texte": "Elle se nourrit de sang et n'attaque ni les droïdes ni les trifides.",
+      "quantite": 6,
+      "power": 2,
+      "recompense": {
+        "valeur": 1,
+        "unite": "loot"
+      },
+      "image": "terrafuge.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "paisible",
+          "heros": [
+            "hero-la-droide",
+            "hero-la-trifide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exp-foloque-geant",
+      "pile": "exploration",
+      "type": "creature",
+      "nom": "Foloque géant",
+      "texte": "Arachnide carnassier géant.",
+      "quantite": 5,
+      "power": 13,
+      "recompense": {
+        "valeur": 3,
+        "unite": "loot"
+      },
+      "image": "foloque-geant.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "note": "5 exemplaires à 13 POWER : c'est beaucoup pour une créature aussi puissante. À confirmer.",
+      "effets": []
+    },
+    {
+      "id": "loot-tres-haut-de-forme",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Très haut de forme",
+      "texte": "La classe des aristocrates de la vieille Terre adorait ce modèle.",
+      "quantite": 1,
+      "bonus": 1,
+      "prix": 1,
+      "emplacement": "tete",
+      "image": "tres-haut-de-forme.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "loot-cosmocombie",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Cosmocombie",
+      "texte": "Si ça résiste à l'espace, ça résiste à tout.",
+      "quantite": 1,
+      "bonus": 3,
+      "prix": 3,
+      "emplacement": "torse",
+      "image": "cosmocombie.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "loot-armure-pillow-mk2",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Armure Pillow MK2",
+      "texte": "On y est aussi bien que dans son propre lit.",
+      "quantite": 1,
+      "bonus": 4,
+      "prix": 4,
+      "emplacement": "torse",
+      "image": "armure-pillow-mk2.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "loot-veste-de-crooner",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Veste de crooner",
+      "texte": "Parfait pour devenir la reine du bal.",
+      "quantite": 1,
+      "bonus": 1,
+      "prix": 1,
+      "emplacement": "torse",
+      "image": "veste-de-crooner.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "loot-veste-cooltek",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Veste Cooltek",
+      "texte": "Un blouson équipé de nombreuses batteries et accumulateurs directement tissés dans la fibre du tissu. Les armes laser équipées ont un bonus de +1 POWER.",
+      "quantite": 1,
+      "bonus": 2,
+      "prix": 5,
+      "emplacement": "torse",
+      "image": "veste-cooltek.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusFamille",
+          "famille": "energie",
+          "valeur": 1,
+          "parArme": true
+        }
+      ]
+    },
+    {
+      "id": "loot-paire-de-turbottes",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Paire de Turbottes",
+      "texte": "Une paire de bottes à réaction permettant de booster la puissance des coups de pied. Vous disposez d'un bonus supplémentaire de +1 POWER contre les créatures de force égale ou inférieure à 5 POWER.",
+      "quantite": 1,
+      "bonus": 1,
+      "prix": 2,
+      "emplacement": "pieds",
+      "image": "paire-de-turbottes.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusContreFaible",
+          "seuil": 5,
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-paire-de-moonboots",
+      "pile": "loot",
+      "type": "armure",
+      "nom": "Paire de Moonboots",
+      "texte": "Disponible en trois coloris.",
+      "quantite": 1,
+      "bonus": 1,
+      "prix": 1,
+      "emplacement": "pieds",
+      "image": "paire-de-moonboots.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": []
+    },
+    {
+      "id": "loot-sacoche-banane",
+      "pile": "loot",
+      "type": "sac",
+      "nom": "Sacoche banane",
+      "texte": "Votre main compte désormais +1 carte.",
+      "quantite": 4,
+      "prix": 2,
+      "emplacement": "sac",
+      "image": "sacoche-banane.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-sac-a-main",
+      "pile": "loot",
+      "type": "sac",
+      "nom": "Sac à main",
+      "texte": "Votre main compte désormais +2 cartes.",
+      "quantite": 3,
+      "prix": 4,
+      "emplacement": "sac",
+      "image": "sac-a-main.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-sac-a-dos",
+      "pile": "loot",
+      "type": "sac",
+      "nom": "Sac à dos",
+      "texte": "Votre main compte désormais +3 cartes.",
+      "quantite": 3,
+      "prix": 6,
+      "emplacement": "sac",
+      "image": "sac-a-dos.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "loot-valise",
+      "pile": "loot",
+      "type": "sac",
+      "nom": "Valise",
+      "texte": "Votre main compte désormais +4 cartes.",
+      "quantite": 2,
+      "prix": 8,
+      "emplacement": "sac",
+      "image": "valise.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 4
+        }
+      ]
+    },
+    {
+      "id": "loot-revolver-bolt-38",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Revolver Bolt .38",
+      "texte": "Revolver 6 coups. Un classique. Consomme 1 Bastos pour profiter de son bonus.",
+      "quantite": 3,
+      "bonus": 3,
+      "prix": 5,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "revolver-bolt-38.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "feu"
+      ],
+      "effets": [
+        {
+          "type": "consomme",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-triple-canon-scie",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Triple canon scié",
+      "texte": "Apporte un bonus de +2 POWER s'il est utilisé à ✋✋.",
+      "quantite": 1,
+      "bonus": 3,
+      "prix": 7,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "triple-canon-scie.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "feu"
+      ],
+      "effets": [
+        {
+          "type": "bonusDeuxMains",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-desert-beagle-50",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Desert Beagle .50",
+      "texte": "Gros pistolet semi-automatique calibre 50. Il consomme 1 Bastos si vous voulez profiter de son bonus.",
+      "quantite": 2,
+      "bonus": 10,
+      "prix": 8,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "desert-beagle-50.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "+10 POWER pour 1 Bastos (le tableur indiquait +4). À confirmer : c'est autant que la Mitrailleuse lourde, à une seule main.",
+      "familles": [
+        "feu"
+      ],
+      "effets": [
+        {
+          "type": "consomme",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-mitrailleuse-lourde",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Mitrailleuse lourde",
+      "texte": "Dépensez 2 Bastos pour profiter de son bonus.",
+      "quantite": 2,
+      "bonus": 10,
+      "prix": 8,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "mitrailleuse-lourde.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "Intitulée « Veste de Crooner » sur le site : nom du tableur rétabli.",
+      "familles": [
+        "feu"
+      ],
+      "effets": [
+        {
+          "type": "consomme",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-pist-o-laser",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Pist'o'laser",
+      "texte": "La fiabilité à petit prix. Cette arme à énergie est abordable et très courante.",
+      "quantite": 5,
+      "bonus": 1,
+      "prix": 3,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "pist-o-laser.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "energie"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-proto-gun",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Proto-gun",
+      "texte": "Un prototype plutôt instable mais d'une puissance presque inégalée.",
+      "quantite": 1,
+      "bonus": 3,
+      "prix": 6,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "proto-gun.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "note": "+3 POWER à une main sur le site, contre +6 à deux mains dans le tableur : le texte (« puissance presque inégalée ») ne colle plus à la valeur.",
+      "familles": [
+        "energie"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-gigablade",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Gigablade",
+      "texte": "La Gigablade est une épée colossale issue de la technologie troll (si on peut appeler ça une technologie). Aussi appelée épée à 3 mains, elle infligera le double de son bonus si quelqu'un vous aide durant le combat.",
+      "quantite": 1,
+      "bonus": 2,
+      "prix": 5,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "gigablade.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "familles": [
+        "corps-a-corps",
+        "epee"
+      ],
+      "effets": [
+        {
+          "type": "doubleSiAide"
+        }
+      ]
+    },
+    {
+      "id": "loot-beam-blade",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Beam Blade",
+      "texte": "Il y a longtemps, dans une galaxie lointaine, très lointaine, des samouraïs de l'espace se battaient à l'aide de cette arme légendaire. Remise au goût du jour par une société d'électroménager, elle permet de trancher le pain et de le griller en même temps.",
+      "quantite": 1,
+      "bonus": 2,
+      "prix": 4,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "beam-blade.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "corps-a-corps",
+        "energie",
+        "epee"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-matra-k-k",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Matra K.K",
+      "texte": "Peut être défaussée sur un autre joueur. Celui-ci saute son prochain tour pour courir aux toilettes.",
+      "quantite": 1,
+      "bonus": 1,
+      "prix": 4,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "matra-k-k.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "corps-a-corps"
+      ],
+      "effets": [
+        {
+          "type": "faireSauterTour"
+        }
+      ]
+    },
+    {
+      "id": "loot-bat-a-clou",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Bat'a'clou",
+      "texte": "Pratique, douloureux et pas cher.",
+      "quantite": 1,
+      "bonus": 1,
+      "prix": 2,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "bat-a-clou.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "corps-a-corps"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-mekatana",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Mékatana",
+      "texte": "Une lame monomoléculaire d'un tranchant inégalé.",
+      "quantite": 1,
+      "bonus": 5,
+      "prix": 3,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "mekatana.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "familles": [
+        "corps-a-corps",
+        "epee"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-novembeam",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Novembeam",
+      "texte": "Sabre laser multi-lame. De quoi ratisser vos ennemis.",
+      "quantite": 1,
+      "bonus": 6,
+      "prix": 8,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "novembeam.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "familles": [
+        "corps-a-corps",
+        "energie",
+        "epee"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-stylet-d-assassin",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Stylet d'assassin",
+      "texte": "Lame fine et brillante. Profitez d'un bonus de +1 POWER quand vous aidez un autre joueur.",
+      "quantite": 1,
+      "bonus": 2,
+      "prix": 2,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "stylet-d-assassin.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "familles": [
+        "corps-a-corps"
+      ],
+      "effets": [
+        {
+          "type": "bonusEnAidant",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-junkgun",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "JunkGun",
+      "texte": "Arme qui peut être chargée avec des objets depuis votre main. Les objets seront détruits, mais votre POWER sera égal à la valeur en Bastos de l'objet utilisé comme munition.",
+      "quantite": 1,
+      "bonus": "X",
+      "prix": 8,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "junkgun.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "familles": [
+        "feu"
+      ],
+      "effets": [
+        {
+          "type": "munition"
+        }
+      ]
+    },
+    {
+      "id": "loot-grimoire-boule-de-feu",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Grimoire Boule de feu",
+      "texte": "Tire une boule de feu.",
+      "quantite": 1,
+      "bonus": 3,
+      "prix": 5,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "grimoire-boule-de-feu.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "familles": [
+        "magie",
+        "papier"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-grimoire-tempete-de-glace",
+      "pile": "loot",
+      "type": "arme",
+      "nom": "Grimoire Tempête de glace",
+      "texte": "Provoque une véritable tornade de glace tranchante.",
+      "quantite": 1,
+      "bonus": 5,
+      "prix": 7,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "grimoire-tempete-de-glace.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "familles": [
+        "magie",
+        "papier"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-triple-canon-b-f-g",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Triple canon B.F.G",
+      "texte": "Le Triple canon B.F.G peut être installé sur n'importe quelle arme à feu existante. Elle bénéficiera alors d'un bonus de +1 POWER.\n\nFait partie d'un ensemble de 4 pièces qui, une fois réunies, forment le Big Fucking Gun.\n\n+8 POWER // 1 ✋ // Consomme 1 Bastos",
+      "quantite": 1,
+      "bonus": "+1",
+      "prix": 3,
+      "image": "triple-canon-b-f-g.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "piece",
+          "famille": "feu",
+          "valeur": 1,
+          "ensemble": "B.F.G",
+          "taille": 4,
+          "bonusEnsemble": 8,
+          "mains": 1,
+          "consomme": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-viseur-holo-b-f-g",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Viseur holo B.F.G",
+      "texte": "Le Viseur holo B.F.G peut être installé sur n'importe quelle arme à feu existante. Elle bénéficiera alors d'un bonus de +1 POWER.\n\nFait partie d'un ensemble de 4 pièces qui, une fois réunies, forment le Big Fucking Gun.\n\n+8 POWER // 1 ✋ // Consomme 1 Bastos",
+      "quantite": 1,
+      "bonus": "+1",
+      "prix": 3,
+      "image": "viseur-holo-b-f-g.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "piece",
+          "famille": "feu",
+          "valeur": 1,
+          "ensemble": "B.F.G",
+          "taille": 4,
+          "bonusEnsemble": 8,
+          "mains": 1,
+          "consomme": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-culasse-cal-92-b-f-g",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Culasse cal. 92 B.F.G",
+      "texte": "La Culasse cal. 92 B.F.G peut être installée sur n'importe quelle arme à feu existante. Elle bénéficiera alors d'un bonus de +1 POWER.\n\nFait partie d'un ensemble de 4 pièces qui, une fois réunies, forment le Big Fucking Gun.\n\n+8 POWER // 1 ✋ // Consomme 1 Bastos",
+      "quantite": 1,
+      "bonus": "+1",
+      "prix": 3,
+      "image": "culasse-cal-92-b-f-g.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "piece",
+          "famille": "feu",
+          "valeur": 1,
+          "ensemble": "B.F.G",
+          "taille": 4,
+          "bonusEnsemble": 8,
+          "mains": 1,
+          "consomme": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-crosse-tactique-b-f-g",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Crosse tactique B.F.G",
+      "texte": "La Crosse tactique B.F.G peut être installée sur n'importe quelle arme à feu existante. Elle bénéficiera alors d'un bonus de +1 POWER.\n\nFait partie d'un ensemble de 4 pièces qui, une fois réunies, forment le Big Fucking Gun.\n\n+8 POWER // 1 ✋ // Consomme 1 Bastos",
+      "quantite": 1,
+      "bonus": "+1",
+      "prix": 3,
+      "image": "crosse-tactique-b-f-g.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "piece",
+          "famille": "feu",
+          "valeur": 1,
+          "ensemble": "B.F.G",
+          "taille": 4,
+          "bonusEnsemble": 8,
+          "mains": 1,
+          "consomme": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-tournevis-sonique",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Tournevis sonique",
+      "texte": "Outil de précision à pointe holographique. D'aucuns disent qu'il ne fonctionne pas sur le bois...",
+      "quantite": 3,
+      "prix": 1,
+      "image": "tournevis-sonique.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "familles": [
+        "outil"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-pince-coupante-laser",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Pince coupante laser",
+      "texte": "Un outil utile que tout droïde se doit d'avoir constamment sur lui.",
+      "quantite": 3,
+      "prix": 1,
+      "image": "pince-coupante-laser.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "familles": [
+        "outil"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-skraps",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "$kraps",
+      "texte": "Morceaux de métal encombrants. Ne peuvent pas être défaussés.",
+      "quantite": 10,
+      "prix": 1,
+      "image": "skraps.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "nonDefaussable": true,
+      "effets": []
+    },
+    {
+      "id": "loot-catalyseur-d-energie",
+      "pile": "loot",
+      "type": "objet",
+      "nom": "Catalyseur d'énergie",
+      "texte": "Une relique chtonienne inutilisable en l'état. Ne peut pas être défaussée.",
+      "quantite": 3,
+      "prix": 3,
+      "image": "catalyseur-d-energie.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "nonDefaussable": true,
+      "effets": []
+    },
+    {
+      "id": "loot-oeil-jetable",
+      "pile": "loot",
+      "type": "mod",
+      "nom": "Œil jetable",
+      "texte": "Module oculaire téléguidé. Il permet, une fois par tour, de tirer une carte au hasard dans la main de votre adversaire, la regarder et la lui rendre.",
+      "quantite": 2,
+      "prix": 2,
+      "emplacement": "mod",
+      "image": "oeil-jetable.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "espionner"
+        }
+      ]
+    },
+    {
+      "id": "loot-metalskin",
+      "pile": "loot",
+      "type": "mod",
+      "nom": "Metalskin",
+      "texte": "Protection sous-cutanée : -1 POWER aux créatures.",
+      "quantite": 2,
+      "prix": 3,
+      "emplacement": "mod",
+      "image": "metalskin.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "affaiblitCreature",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-bradditionnel",
+      "pile": "loot",
+      "type": "mod",
+      "nom": "Bradditionnel",
+      "texte": "Ajoute une ✋ à votre héros.",
+      "quantite": 2,
+      "prix": 6,
+      "emplacement": "mod",
+      "image": "bradditionnel.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "mains",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-bras-piston",
+      "pile": "loot",
+      "type": "mod",
+      "nom": "Bras Piston",
+      "texte": "Les armes de corps à corps équipées ont un bonus de +1 POWER.",
+      "quantite": 2,
+      "bonus": 1,
+      "prix": 2,
+      "emplacement": "mod",
+      "image": "bras-piston.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusFamille",
+          "famille": "corps-a-corps",
+          "valeur": 1,
+          "parArme": true
+        }
+      ]
+    },
+    {
+      "id": "loot-bras-pneumamuscle",
+      "pile": "loot",
+      "type": "mod",
+      "nom": "Bras Pneumamuscle",
+      "texte": "Les armes de corps à corps équipées ont un bonus de +3 POWER.",
+      "quantite": 2,
+      "bonus": 3,
+      "prix": 4,
+      "emplacement": "mod",
+      "image": "bras-pneumamuscle.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "bonusFamille",
+          "famille": "corps-a-corps",
+          "valeur": 3,
+          "parArme": true
+        }
+      ]
+    },
+    {
+      "id": "loot-en-faiiit-non",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "En faiiit... non...",
+      "texte": "Vous pensiez avoir vu un truc briller... mais en fait non, c'était juste un déchet. Vous pouvez défausser cette carte immédiatement.",
+      "quantite": 3,
+      "image": "en-faiiit-non.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "dechet"
+        }
+      ]
+    },
+    {
+      "id": "loot-hack-controle",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Hack : contrôle",
+      "texte": "Jouez cette carte pour pirater un autre joueur (si celui-ci possède au moins un MOD cybernétique). Vous prenez le contrôle de son corps et de sa main pour ce tour.\n\n« À l'avenir, pensez à mettre à jour votre base de signatures virales... »",
+      "quantite": 2,
+      "prix": 5,
+      "image": "hack-controle.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "piraterControle"
+        }
+      ]
+    },
+    {
+      "id": "loot-hack-rediffusion",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Hack : rediffusion",
+      "texte": "Jouez cette carte pour pirater un autre joueur (si celui-ci possède au moins un MOD cybernétique). Vous prenez le contrôle des yeux d'un autre joueur et pouvez voir les cartes qu'il a en main.\n\n« Pose ce paquet de chips, Kevin, tu en as sur ton T-shirt. »",
+      "quantite": 2,
+      "prix": 3,
+      "image": "hack-rediffusion.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "piraterMain"
+        }
+      ]
+    },
+    {
+      "id": "loot-pain-de-c-6",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Pain de C.6",
+      "texte": "L'explosif portatif le plus puissant du « marché ». Défaussez cette carte pour obtenir un bonus de +10 POWER.",
+      "quantite": 1,
+      "bonus": 10,
+      "prix": 8,
+      "image": "pain-de-c-6.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "boost",
+          "valeur": 10
+        }
+      ]
+    },
+    {
+      "id": "loot-stimulant-de-combat",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Stimulant de combat",
+      "texte": "Produit développé par Green Soylen. Ajoute +1 POWER à la créature (ajoute aussi +1 🎁 Butin).",
+      "quantite": 5,
+      "bonus": "+1",
+      "prix": 3,
+      "image": "stimulant-de-combat.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "dopeCreature",
+          "power": 1,
+          "loot": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-huile-de-violence",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Huile de violence",
+      "texte": "Vous vous enduisez le corps avec l'huile essentielle de violence. Vos muscles doublent soudainement de volume. +10 POWER pour le tour, mais vous ne pouvez pas utiliser vos armes.",
+      "quantite": 7,
+      "bonus": 10,
+      "prix": 6,
+      "image": "huile-de-violence.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "boost",
+          "valeur": 10,
+          "sansArmes": true
+        }
+      ]
+    },
+    {
+      "id": "loot-mine-protonique",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Mine protonique",
+      "texte": "Si vous décidez d'activer la Mine protonique, coupez la pioche de cartes Aventure et placez votre carte Mine protonique face visible, puis refermez le paquet. Le joueur qui devra piocher une carte Aventure et qui piochera la Mine protonique devra perdre 2 Bastos.",
+      "quantite": 2,
+      "prix": 3,
+      "image": "mine-protonique.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "mine",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-p-q-uantique",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "P.Q(uantique)",
+      "texte": "Un simple papier toilette triple épaisseur. Il est certain qu'à un moment, il vous sera utile.",
+      "quantite": 2,
+      "prix": 1,
+      "image": "p-q-uantique.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "familles": [
+        "papier"
+      ],
+      "effets": []
+    },
+    {
+      "id": "loot-soda-novacola",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Soda Novacola",
+      "texte": "Le Novacola est sans doute le soda le plus consommé de la galaxie. Défaussez cette carte pour obtenir un bonus temporaire de +2 POWER et vous sortir d'un mauvais pas.",
+      "quantite": 8,
+      "bonus": 2,
+      "prix": 1,
+      "image": "soda-novacola.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "boost",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-grenade-s-m-o-c-k",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Grenade S.M.O.C.K",
+      "texte": "Défaussez cette carte pour fuir un combat sans risque.",
+      "quantite": 5,
+      "prix": 4,
+      "image": "grenade-s-m-o-c-k.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "fuite"
+        }
+      ]
+    },
+    {
+      "id": "loot-colle-univer-cell",
+      "pile": "loot",
+      "type": "consommable",
+      "nom": "Colle UNIVER CELL",
+      "texte": "Une colle extra-forte qui vous permet de coller un équipement sur un autre pour pouvoir en porter deux du même type (ne fonctionne pas avec les armes).",
+      "quantite": 6,
+      "prix": 5,
+      "image": "colle-univer-cell.webp",
+      "origine": "tableur",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "colle"
+        }
+      ]
+    },
+    {
+      "id": "loot-a-qui-qu-il-est-ce-sac",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "À qui qu'il est ce sac",
+      "texte": "« Je ne sais plus où j'ai mis mon sac », qu'il disait... Vous tentez de le récupérer dans la cohue, mais ce n'est vraisemblablement pas le bon. Tous les joueurs passent leur main au joueur à leur gauche. (Les cartes qu'ils ne peuvent pas porter doivent être défaussées.)",
+      "quantite": 3,
+      "image": "a-qui-qu-il-est-ce-sac.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "passerMains"
+        }
+      ]
+    },
+    {
+      "id": "loot-steak-de-raptor",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Steak de raptor",
+      "texte": "Rien ni personne sur Aldébaran ne peut résister à l'odeur d'un délicieux steak de raptor laser. Cette carte vous permettra d'attirer n'importe quelle créature dévoilée sur n'importe quel joueur (vous y compris). En cas de réussite, c'est le joueur cible qui récupère les récompenses.",
+      "quantite": 3,
+      "image": "steak-de-raptor.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "detournerCreature"
+        }
+      ]
+    },
+    {
+      "id": "loot-poussette-amicale",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Poussette amicale",
+      "texte": "Discrètement, vous vous reculez, prenez un peu d'élan et poussez violemment votre voisin dans le piège qui vous était destiné. Le joueur proche de votre choix subira les effets de la carte Aventure à votre place. Il obtiendra cependant les récompenses qui y sont associées en cas de réussite.",
+      "quantite": 3,
+      "image": "poussette-amicale.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "refilerAventure"
+        }
+      ]
+    },
+    {
+      "id": "loot-repromaton",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Assurance vie",
+      "texte": "Encore une fois, vous trompez la mort. Défaussez cette carte pour ignorer le destin funeste auquel vous étiez voué.",
+      "quantite": 5,
+      "image": "repromaton.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "esquiverMort"
+        }
+      ]
+    },
+    {
+      "id": "loot-grosse-ristourne",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Grosse ristourne",
+      "texte": "Votre charisme se déverse dans la petite boutique et submerge le vendeur, qui accepte à contrecœur de vous vendre l'article convoité avec une réduction de 1 Bastos sur sa valeur.",
+      "quantite": 3,
+      "image": "grosse-ristourne.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "ristourne",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-bullet-time",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Bullet time",
+      "texte": "L'adrénaline monte dans vos veines et le temps ralentit. Vous êtes en capacité d'esquiver n'importe quel désagrément provoqué par une aventure.",
+      "quantite": 3,
+      "image": "bullet-time.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "esquiverAventure"
+        }
+      ]
+    },
+    {
+      "id": "loot-prorata-participatif",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Prorata participatif",
+      "texte": "Vous estimez avoir participé à la réussite de ce plan et le faites savoir l'arme au poing. À la suite d'une aventure réussie, le joueur cible doit donner la carte Loot fraîchement tirée de son choix au possesseur de cette carte.",
+      "quantite": 3,
+      "image": "prorata-participatif.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "prorata"
+        }
+      ]
+    },
+    {
+      "id": "loot-dette-de-sang",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Dette de sang",
+      "texte": "« Tu te souviens quand je t'ai sauvé la vie ? » Il est temps de payer sa dette. Le joueur qui subit l'effet de cette carte est contraint d'apporter son aide au combat. Son score de POWER sera additionné, mais il n'en tirera aucune récompense.",
+      "quantite": 3,
+      "image": "dette-de-sang.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "detteDeSang"
+        }
+      ]
+    },
+    {
+      "id": "loot-mains-baladeuses",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Mains baladeuses",
+      "texte": "Hoooo ! La jolie paire de bottes ! Vous profitez d'un moment d'inattention pour subtiliser une pièce d'équipement équipée.",
+      "quantite": 3,
+      "image": "mains-baladeuses.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "volerEquipement"
+        }
+      ]
+    },
+    {
+      "id": "loot-here-we-go-again",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Here we go again",
+      "texte": "Votre soif d'aventure est insatiable. À peine sorti d'un donjon, vous repartez en vadrouille ! Piochez une nouvelle carte Aventure et résolvez-la si vous pouvez.",
+      "quantite": 3,
+      "image": "here-we-go-again.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "relancerAventure"
+        }
+      ]
+    },
+    {
+      "id": "loot-grasse-matinee",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Grasse matinée",
+      "texte": "Hier soir, vous avez un peu forcé sur le whisky troll. Ce matin, vous décidez de ne pas vous réveiller et passez votre tour d'aventure. Vous pouvez tout de même résoudre une quête en cours.",
+      "quantite": 3,
+      "image": "grasse-matinee.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "grasseMatinee"
+        }
+      ]
+    },
+    {
+      "id": "loot-ah-finalement-non",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Ah ! Finalement... non !",
+      "texte": "Un joueur est venu vous aider ? Le pauvre... Vous profitez d'une seconde d'inattention pour vous soustraire de l'équation, laissant votre allié seul face à la bête.",
+      "quantite": 3,
+      "image": "ah-finalement-non.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "abandonnerAllie"
+        }
+      ]
+    },
+    {
+      "id": "loot-porte-muree",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Porte murée",
+      "texte": "Vous pensiez avoir trouvé une porte de donjon ? Ou une sortie de ce labyrinthe morbide ? Eh bien non ! La porte a été murée. Ignorez la carte Exploration.",
+      "quantite": 3,
+      "image": "porte-muree.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "murerPorte"
+        }
+      ]
+    },
+    {
+      "id": "loot-court-circuit",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Court-circuit",
+      "texte": "La chaleur s'intensifie dans votre cortex positronique ! La cible de cette fourberie est incapable d'utiliser ses « MOD cybernétiques » ce tour-ci.",
+      "quantite": 3,
+      "image": "court-circuit.webp",
+      "origine": "site",
+      "origineQuantite": "tableur",
+      "effets": [
+        {
+          "type": "courtCircuit"
+        }
+      ]
+    },
+    {
+      "id": "loot-trou-dans-le-sol",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Trou dans le sol",
+      "texte": "Attention où vous mettez les pieds ! Le joueur ciblé (ou vous-même) tombe subitement dans un trou et se retrouve dans les souterrains. Il retourne sa carte côté intérieur et, jusqu'à ce qu'il trouve une sortie, il piochera ses cartes dans le paquet Exploration.",
+      "quantite": 2,
+      "image": "trou-dans-le-sol.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "tomber"
+        }
+      ]
+    },
+    {
+      "id": "loot-trou-dans-le-mur",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Trou dans le mur",
+      "texte": "Il est porteur, ce mur ? Ha bah non... Le joueur ciblé (ou vous-même) s'est appuyé sur le mauvais mur. Celui-ci s'effondre, le faisant sortir du bâtiment. Il retourne sa carte côté extérieur et, jusqu'à ce qu'il tombe à nouveau sur une entrée de bâtiment, il piochera ses cartes dans le paquet Aventure.",
+      "quantite": 3,
+      "image": "trou-dans-le-mur.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "ejecter"
+        }
+      ]
+    },
+    {
+      "id": "loot-un-plan-previsible",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Un plan prévisible",
+      "texte": "Vous avez une longueur d'avance et étiez au courant des manigances qui vous visaient. Cette carte, quand elle est jouée, annule n'importe quelle carte Fourberie.",
+      "quantite": 3,
+      "image": "un-plan-previsible.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "annulerFourberie"
+        }
+      ]
+    },
+    {
+      "id": "loot-trou-dans-le-sac",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Trou dans le sac",
+      "texte": "Vous n'auriez jamais dû traverser ce buisson de ronces. Manifestement, votre sac s'est déchiré sur une épine et son contenu s'est déversé au sol. Choisissez une carte au hasard dans la main de votre victime et défaussez-la.",
+      "quantite": 3,
+      "image": "trou-dans-le-sac.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "trouerSac"
+        }
+      ]
+    },
+    {
+      "id": "loot-equi-table",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Équi-table",
+      "texte": "Pas la peine de monter sur vos grands chevaux ! Jouez cette carte au moment de la distribution des Loots après un combat pour ignorer la répartition prévue lors de la négociation. Mélangez les cartes et distribuez-les à chaque participant face cachée en commençant par vous.",
+      "quantite": 3,
+      "image": "equi-table.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "equiTable"
+        }
+      ]
+    },
+    {
+      "id": "loot-testament-falsifie",
+      "pile": "loot",
+      "type": "fourberie",
+      "nom": "Testament falsifié",
+      "texte": "Hop, hop, hop ! Pas si vite... J'ai ici un papier dûment signé qui prouve que tout ce qui lui appartenait revient désormais à ma poche. C'est écrit en tout petit juste là, voyez ?\n\nCette carte prouve votre filiation avec le défunt : vous pouvez défausser cette carte pour distribuer les possessions du joueur décédé dans le sens horaire en commençant par vous.",
+      "quantite": 3,
+      "image": "testament-falsifie.webp",
+      "origine": "site",
+      "origineQuantite": "auteur",
+      "familles": [
+        "papier"
+      ],
+      "effets": [
+        {
+          "type": "detournerHeritage"
+        }
+      ]
+    },
+    {
+      "id": "loot-bastos-perdu",
+      "pile": "loot",
+      "type": "bastos",
+      "nom": "Bastos perdu",
+      "texte": "Une balle oubliée au fond d'une poche. Sur Aldébaran, c'est déjà un début de fortune.\n\nPendant votre tour, défaussez cette carte pour encaisser 1 Bastos.",
+      "quantite": 6,
+      "image": "bastos-perdu.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-paire-de-bastos",
+      "pile": "loot",
+      "type": "bastos",
+      "nom": "Paire de Bastos",
+      "texte": "Deux balles valent mieux qu'une, surtout quand il s'agit de payer sa tournée.\n\nPendant votre tour, défaussez cette carte pour encaisser 2 Bastos.",
+      "quantite": 5,
+      "image": "paire-de-bastos.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-poignee-de-bastos",
+      "pile": "loot",
+      "type": "bastos",
+      "nom": "Poignée de Bastos",
+      "texte": "Trois belles balles encore tièdes. Mieux vaut ne pas demander à qui elles étaient.\n\nPendant votre tour, défaussez cette carte pour encaisser 3 Bastos.",
+      "quantite": 4,
+      "image": "poignee-de-bastos.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 3
+        }
+      ]
+    },
+    {
+      "id": "loot-barillet-garni",
+      "pile": "loot",
+      "type": "bastos",
+      "nom": "Barillet garni",
+      "texte": "Quatre balles dans un barillet. Il en manque deux, et personne ne sait où elles sont passées.\n\nPendant votre tour, défaussez cette carte pour encaisser 4 Bastos.",
+      "quantite": 3,
+      "image": "barillet-garni.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 4
+        }
+      ]
+    },
+    {
+      "id": "loot-chargeur-plein",
+      "pile": "loot",
+      "type": "bastos",
+      "nom": "Chargeur plein",
+      "texte": "Un chargeur complet, le rêve de tout aventurier fauché. Gardez-le bien caché.\n\nPendant votre tour, défaussez cette carte pour encaisser 5 Bastos.",
+      "quantite": 2,
+      "image": "chargeur-plein.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 5
+        }
+      ]
+    },
+    {
+      "id": "dep-bat-a-clou",
+      "pile": "depart",
+      "type": "arme",
+      "nom": "Bat'a'clou",
+      "texte": "Pratique, douloureux et pas cher.",
+      "quantite": 6,
+      "bonus": 1,
+      "prix": 2,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "bat-a-clou.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "familles": [
+        "corps-a-corps"
+      ],
+      "effets": [],
+      "jumelle": "loot-bat-a-clou"
+    },
+    {
+      "id": "dep-stylet-d-assassin",
+      "pile": "depart",
+      "type": "arme",
+      "nom": "Stylet d'assassin",
+      "texte": "Lame fine et brillante. Profitez d'un bonus de +1 POWER quand vous aidez un autre joueur.",
+      "quantite": 4,
+      "bonus": 2,
+      "prix": 2,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "stylet-d-assassin.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "familles": [
+        "corps-a-corps"
+      ],
+      "effets": [
+        {
+          "type": "bonusEnAidant",
+          "valeur": 1
+        }
+      ],
+      "jumelle": "loot-stylet-d-assassin"
+    },
+    {
+      "id": "dep-grimoire-boule-de-feu",
+      "pile": "depart",
+      "type": "arme",
+      "nom": "Grimoire Boule de feu",
+      "texte": "Tire une boule de feu.",
+      "quantite": 4,
+      "bonus": 3,
+      "prix": 5,
+      "emplacement": "main",
+      "mains": 2,
+      "image": "grimoire-boule-de-feu.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "familles": [
+        "magie",
+        "papier"
+      ],
+      "effets": [],
+      "jumelle": "loot-grimoire-boule-de-feu"
+    },
+    {
+      "id": "dep-revolver-bolt-38",
+      "pile": "depart",
+      "type": "arme",
+      "nom": "Revolver Bolt .38",
+      "texte": "Revolver 6 coups. Un classique. Consomme 1 Bastos pour profiter de son bonus.",
+      "quantite": 3,
+      "bonus": 3,
+      "prix": 5,
+      "emplacement": "main",
+      "mains": 1,
+      "image": "revolver-bolt-38.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "familles": [
+        "feu"
+      ],
+      "effets": [
+        {
+          "type": "consomme",
+          "valeur": 1
+        }
+      ],
+      "jumelle": "loot-revolver-bolt-38"
+    },
+    {
+      "id": "dep-bras-piston",
+      "pile": "depart",
+      "type": "mod",
+      "nom": "Bras Piston",
+      "texte": "Les armes de corps à corps équipées ont un bonus de +1 POWER.",
+      "quantite": 3,
+      "bonus": 1,
+      "prix": 2,
+      "emplacement": "mod",
+      "image": "bras-piston.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "bonusFamille",
+          "famille": "corps-a-corps",
+          "valeur": 1,
+          "parArme": true
+        }
+      ],
+      "jumelle": "loot-bras-piston"
+    },
+    {
+      "id": "dep-sacoche-banane",
+      "pile": "depart",
+      "type": "sac",
+      "nom": "Sacoche banane",
+      "texte": "Votre main compte désormais +1 carte.",
+      "quantite": 5,
+      "prix": 2,
+      "emplacement": "sac",
+      "image": "sacoche-banane.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 1
+        }
+      ],
+      "jumelle": "loot-sacoche-banane"
+    },
+    {
+      "id": "dep-sac-a-main",
+      "pile": "depart",
+      "type": "sac",
+      "nom": "Sac à main",
+      "texte": "Votre main compte désormais +2 cartes.",
+      "quantite": 2,
+      "prix": 4,
+      "emplacement": "sac",
+      "image": "sac-a-main.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "tailleMain",
+          "valeur": 2
+        }
+      ],
+      "jumelle": "loot-sac-a-main"
+    },
+    {
+      "id": "dep-skraps",
+      "pile": "depart",
+      "type": "objet",
+      "nom": "$kraps",
+      "texte": "Morceaux de métal encombrants. Ne peuvent pas être défaussés.",
+      "quantite": 5,
+      "prix": 1,
+      "image": "skraps.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "nonDefaussable": true,
+      "effets": [],
+      "jumelle": "loot-skraps"
+    },
+    {
+      "id": "dep-grenade-s-m-o-c-k",
+      "pile": "depart",
+      "type": "consommable",
+      "nom": "Grenade S.M.O.C.K",
+      "texte": "Défaussez cette carte pour fuir un combat sans risque.",
+      "quantite": 3,
+      "prix": 4,
+      "image": "grenade-s-m-o-c-k.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "fuite"
+        }
+      ],
+      "jumelle": "loot-grenade-s-m-o-c-k"
+    },
+    {
+      "id": "dep-bastos-perdu",
+      "pile": "depart",
+      "type": "bastos",
+      "nom": "Bastos perdu",
+      "texte": "Une balle oubliée au fond d'une poche. Sur Aldébaran, c'est déjà un début de fortune.\n\nPendant votre tour, défaussez cette carte pour encaisser 1 Bastos.",
+      "quantite": 6,
+      "image": "bastos-perdu.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 1
+        }
+      ],
+      "jumelle": "loot-bastos-perdu"
+    },
+    {
+      "id": "dep-paire-de-bastos",
+      "pile": "depart",
+      "type": "bastos",
+      "nom": "Paire de Bastos",
+      "texte": "Deux balles valent mieux qu'une, surtout quand il s'agit de payer sa tournée.\n\nPendant votre tour, défaussez cette carte pour encaisser 2 Bastos.",
+      "quantite": 3,
+      "image": "paire-de-bastos.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "encaisser",
+          "valeur": 2
+        }
+      ],
+      "jumelle": "loot-paire-de-bastos"
+    },
+    {
+      "id": "dep-trou-dans-le-sol",
+      "pile": "depart",
+      "type": "fourberie",
+      "nom": "Trou dans le sol",
+      "texte": "Attention où vous mettez les pieds ! Le joueur ciblé (ou vous-même) tombe subitement dans un trou et se retrouve dans les souterrains. Il retourne sa carte côté intérieur et, jusqu'à ce qu'il trouve une sortie, il piochera ses cartes dans le paquet Exploration.",
+      "quantite": 2,
+      "image": "trou-dans-le-sol.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "tomber"
+        }
+      ],
+      "jumelle": "loot-trou-dans-le-sol"
+    },
+    {
+      "id": "dep-trou-dans-le-mur",
+      "pile": "depart",
+      "type": "fourberie",
+      "nom": "Trou dans le mur",
+      "texte": "Il est porteur, ce mur ? Ha bah non... Le joueur ciblé (ou vous-même) s'est appuyé sur le mauvais mur. Celui-ci s'effondre, le faisant sortir du bâtiment. Il retourne sa carte côté extérieur et, jusqu'à ce qu'il tombe à nouveau sur une entrée de bâtiment, il piochera ses cartes dans le paquet Aventure.",
+      "quantite": 4,
+      "image": "trou-dans-le-mur.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "ejecter"
+        }
+      ],
+      "jumelle": "loot-trou-dans-le-mur"
+    },
+    {
+      "id": "dep-steak-de-raptor",
+      "pile": "depart",
+      "type": "fourberie",
+      "nom": "Steak de raptor",
+      "texte": "Rien ni personne sur Aldébaran ne peut résister à l'odeur d'un délicieux steak de raptor laser. Cette carte vous permettra d'attirer n'importe quelle créature dévoilée sur n'importe quel joueur (vous y compris). En cas de réussite, c'est le joueur cible qui récupère les récompenses.",
+      "quantite": 3,
+      "image": "steak-de-raptor.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "detournerCreature"
+        }
+      ],
+      "jumelle": "loot-steak-de-raptor"
+    },
+    {
+      "id": "dep-grasse-matinee",
+      "pile": "depart",
+      "type": "fourberie",
+      "nom": "Grasse matinée",
+      "texte": "Hier soir, vous avez un peu forcé sur le whisky troll. Ce matin, vous décidez de ne pas vous réveiller et passez votre tour d'aventure. Vous pouvez tout de même résoudre une quête en cours.",
+      "quantite": 5,
+      "image": "grasse-matinee.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "grasseMatinee"
+        }
+      ],
+      "jumelle": "loot-grasse-matinee"
+    },
+    {
+      "id": "dep-repromaton",
+      "pile": "depart",
+      "type": "fourberie",
+      "nom": "Assurance vie",
+      "texte": "Encore une fois, vous trompez la mort. Défaussez cette carte pour ignorer le destin funeste auquel vous étiez voué.",
+      "quantite": 2,
+      "image": "repromaton.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "esquiverMort"
+        }
+      ],
+      "jumelle": "loot-repromaton"
+    },
+    {
+      "id": "ave-trophee",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Trophée",
+      "texte": "Un collectionneur de têtes empaillées cherche de quoi garnir son salon. Rapportez-lui une créature de 4 POWER ou plus que vous venez de vaincre : il paie comptant et ne regarde ni l'état de la bête, ni le vôtre.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 2,
+        "unite": "bastos"
+      },
+      "image": "trophee.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "type": "creature",
+              "powerMin": 4
+            }
+          ],
+          "bastos": 2
+        }
+      ]
+    },
+    {
+      "id": "ave-prime",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Prime",
+      "texte": "L'avis de recherche est placardé sur tous les murs de la Cité : mort ou vif, mais surtout mort. Rapportez une créature de 7 POWER ou plus que vous venez de vaincre pour toucher la prime.",
+      "quantite": 1,
+      "recompense": {
+        "valeur": 4,
+        "unite": "bastos"
+      },
+      "image": "prime.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "type": "creature",
+              "powerMin": 7
+            }
+          ],
+          "bastos": 4
+        }
+      ]
+    },
+    {
+      "id": "ave-ravitaillement",
+      "pile": "aventure",
+      "type": "quete",
+      "nom": "Ravitaillement",
+      "texte": "Un campement de mineurs est coupé de tout et commence à saliver devant ses propres bottes. Apportez-lui 2 consommables. C'est le joueur qui pose le second qui empoche la récompense.",
+      "quantite": 3,
+      "recompense": {
+        "valeur": 2,
+        "unite": "bastos"
+      },
+      "image": "ravitaillement.webp",
+      "origine": "jeu",
+      "origineQuantite": "auteur",
+      "effets": [
+        {
+          "type": "demande",
+          "elements": [
+            {
+              "type": "consommable"
+            },
+            {
+              "type": "consommable"
+            }
+          ],
+          "bastos": 2
+        }
+      ]
+    }
+  ]
+}

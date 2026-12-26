@@ -1,0 +1,9 @@
+// Mise en ligne de la version pour les testeurs chez Cloudflare, à partir de ce dépôt privé.
+{
+  "name": "nova-aldebaran",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "sh outils/preparer-joueurs.sh" },
+  "assets": { "directory": "./joueurs" },
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -1,0 +1,27 @@
+:root { color-scheme: dark; --fond: #0b0f1a; --panneau: #141c2f; --bord: #2b3754; --texte: #e6ebf5; --doux: #9fb0cc; --accent: #30c2e9; --alerte: #f59e0b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 600 1.05rem/1.45 "Rajdhani", system-ui, sans-serif; }
+a { color: var(--accent); }
+h1, h2 { line-height: 1.1; margin: 0; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.3rem; border-radius: 10px; border: 1px solid var(--bord); background: var(--panneau); color: var(--texte); text-decoration: none; font-weight: 700; cursor: pointer; }
+.bouton.principal { background: var(--accent); border-color: var(--accent); color: #06202a; }
+
+.accueil { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 2rem 1rem; text-align: center; background: linear-gradient(rgb(11 15 26 / .78), rgb(11 15 26 / .96)), url("../images/fond-atelier.webp") center / cover; }
+.accueil img { width: min(62vw, 280px); height: auto; }
+.accueil p { max-width: 34rem; margin: 0; text-wrap: balance; }
+.accueil nav { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+
+dialog.fiche { width: min(96vw, 860px); max-height: 94dvh; padding: 0; border: 1px solid var(--bord); border-radius: 16px; background: var(--panneau); color: var(--texte); }
+dialog.fiche::backdrop { background: rgb(3 6 14 / .82); }
+.fiche-corps { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1.4rem; padding: 1.2rem; }
+.fiche-carte { width: 100%; max-width: 340px; justify-self: center; }
+.fiche h2 { font-size: 1.7rem; margin-bottom: .6rem; }
+.fiche-texte { white-space: pre-line; margin: 0 0 1rem; }
+.fiche dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+.fiche dt { color: var(--doux); } .fiche dd { margin: 0; }
+.fiche .note { border: 1px solid var(--alerte); border-radius: 10px; padding: .6rem .8rem; margin: 0 0 1rem; }
+.fiche-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 640px) { .fiche-corps { grid-template-columns: 1fr; } .fiche-carte { max-width: 280px; } }
