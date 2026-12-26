@@ -1,8 +1,10 @@
 /* Établi : la table sous les mains, l'équipement autour de la silhouette */
 .moi, .moi.actif { container-type: inline-size; padding: 0; gap: 0; border-top: 0; background: linear-gradient(#0b0f1a, #15100c 30%, #0c0908); }
 .anime .moi.actif::before { content: none; }
-.etabli { --w: min(calc(100cqw / .87), 66dvh); position: relative; height: calc(var(--w) * .385); }
-.planche { position: absolute; left: 50%; top: calc(var(--w) * -.077); width: var(--w); aspect-ratio: 4 / 3; margin-left: calc(var(--w) * -.5); background: url("../images/etabli.webp") center / 100% 100%; }
+.etabli { --w: min(calc(100cqw / .79), 72dvh); position: relative; height: calc(var(--w) * .365); }
+.planche { position: absolute; left: 50%; top: calc(var(--w) * -.077); width: var(--w); aspect-ratio: 4 / 3; margin-left: calc(var(--w) * -.5); z-index: 0; }
+/* À bord perdu : l'image couvre l'écran, et ses planches se répètent de chaque côté s'il est plus large */
+.planche::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -8%; left: calc(var(--w) * -3); right: calc(var(--w) * -3); background: url("../images/etabli.webp") calc(var(--w) * 3.105) 0 / calc(var(--w) * .79) 100% no-repeat, url("../images/etabli-bois.webp") calc(var(--w) * 2.625) 0 / calc(var(--w) * .48) 100% repeat-x; }
 .planche > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .planche path { fill: none; stroke: #ece7db; stroke-width: 6; stroke-linecap: round; opacity: .95; }
 .planche path + path { stroke-width: 3; opacity: .7; }
@@ -32,12 +34,12 @@
 .zone-main { position: relative; z-index: 2; min-height: calc(clamp(74px, 11.8dvh, 100px) * 1.3); }
 .eventail { margin: 0; height: calc(var(--c) * 1.34); }
 .zone-main .rien { margin: 0; padding-top: 1.4rem; text-align: center; color: var(--doux); }
-@media (max-width: 899px) and (max-height: 700px) { .etabli { height: calc(var(--w) * .35); } }
+@media (max-width: 899px) and (max-height: 700px) { .etabli { height: calc(var(--w) * .335); } }
 
 /* Grand écran : la table à gauche, la main à droite */
 @media (min-width: 900px) {
   .moi { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
-  .etabli { --w: min(48cqw, 56dvh); width: calc(var(--w) * .92); height: calc(var(--w) * .5); overflow: clip; overflow-clip-margin: 0; }
+  .etabli { --w: min(48cqw, 56dvh); width: calc(var(--w) * .92); height: calc(var(--w) * .5); }
   .eventail { --c: clamp(84px, 14dvh, 130px); height: calc(var(--c) * 1.5); }
 }
 .consigne { margin: 0; color: var(--doux); }

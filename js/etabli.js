@@ -3,7 +3,7 @@ import { el } from "./carte.js";
 import { actif } from "./animations.js";
 
 // Repères en parts de la largeur (x) et de la hauteur (y) de l'image.
-const PLACES = { K: [0.385, 0.232], A: [0.268, 0.232], B: [0.15, 0.232], C: [0.268, 0.393], D: [0.15, 0.393], E: [0.268, 0.553], F: [0.15, 0.553], G: [0.735, 0.393], H: [0.852, 0.393], I: [0.735, 0.553], J: [0.852, 0.553] };
+const PLACES = { K: [0.39, 0.232], A: [0.282, 0.232], B: [0.17, 0.232], C: [0.282, 0.39], D: [0.17, 0.39], E: [0.282, 0.545], F: [0.17, 0.545], G: [0.718, 0.39], H: [0.83, 0.39], I: [0.718, 0.545], J: [0.83, 0.545] };
 const CORPS = { tete: [0.483, 0.345], torse: [0.485, 0.47], gauche: [0.372, 0.468], droite: [0.633, 0.468], pieds: [0.462, 0.63], dos: [0.455, 0.41], puce: [0.545, 0.425], cote: [0.528, 0.55] };
 const PREFERE = { tete: "KAB", torse: "ACB", pieds: "EFI", gauche: "CDA", droite: "GHI", sac: "BDF", mod: "HJI", autre: "JIF" };
 const ORDRE = "GCEAIKHDJBF";
