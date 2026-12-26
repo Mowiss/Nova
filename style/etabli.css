@@ -1,10 +1,14 @@
 /* Établi : la table sous les mains, l'équipement autour de la silhouette */
-.moi, .moi.actif { container-type: inline-size; padding: 0; gap: 0; border-top: 0; background: linear-gradient(#0b0f1a, #15100c 30%, #0c0908); }
+.moi, .moi.actif { container-type: inline-size; padding: 0; gap: 0; border-top: 0; background: none; pointer-events: none; margin-top: calc(var(--bande) * -1); }
+.moi button, .zone-main { pointer-events: auto; }
+/* Hauteur au-dessus du bois (câbles, écran) : le jeu continue dessous */
+.jeu { --bande: calc(min(100vw, 58dvh) * .072); }
 .anime .moi.actif::before { content: none; }
 .etabli { --w: min(100cqw, 58dvh); position: relative; height: calc(var(--w) * .462); }
 .planche { position: absolute; left: 50%; top: calc(var(--w) * -.088); width: var(--w); aspect-ratio: 1815 / 1393; margin-left: calc(var(--w) * -.5); z-index: 0; }
 /* À bord perdu : l'image couvre l'écran, et ses planches se répètent de chaque côté s'il est plus large */
-.planche::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -24%; left: calc(var(--w) * -3); right: calc(var(--w) * -3); background: url("../images/table-nova.webp") calc(var(--w) * 3) 0 / var(--w) 100% no-repeat, url("../images/table-nova-bois.webp") calc(var(--w) * 2.7) 0 / calc(var(--w) * .6) 100% repeat-x; }
+.planche { --cote: .5; }
+.planche::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -24%; left: calc(var(--w) * var(--cote) * -1); right: calc(var(--w) * var(--cote) * -1); background: url("../images/table-nova.webp") calc(var(--w) * var(--cote)) 0 / var(--w) 100% no-repeat, url("../images/table-nova-bois.webp") calc(var(--w) * (var(--cote) - .3)) 0 / calc(var(--w) * .6) 100% repeat-x; filter: drop-shadow(0 -2px 3px rgb(0 0 0 / .75)) drop-shadow(0 -10px 16px rgb(0 0 0 / .7)); }
 .planche > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .planche path { fill: none; stroke: #ece7db; stroke-width: 6; stroke-linecap: round; opacity: .95; }
 .planche path + path { stroke-width: 3; opacity: .7; }
@@ -38,9 +42,15 @@
 
 /* Grand écran : la table à gauche, la main à droite */
 @media (min-width: 900px) {
+  .jeu { --bande: 3.2dvh; }
+  .planche { --cote: 3; }
   .moi { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
   .etabli { --w: min(38cqw, 45dvh); width: calc(var(--w) * 1.1); height: calc(var(--w) * .63); }
   .eventail { --c: clamp(84px, 14dvh, 130px); height: calc(var(--c) * 1.5); }
 }
 .consigne { margin: 0; color: var(--doux); }
 .planche .vignette.choisie { outline: 4px solid var(--alerte); outline-offset: 0; scale: 1.15; z-index: 3; }
+/* Le jeu passe sous les câbles, mais ses boutons et la fin de la liste restent au-dessus du bois */
+.jeu:not(.choix-heros) > .table { padding-bottom: calc(var(--bande) + .7rem); }
+/* Si du texte défile derrière les boutons, il se floute au lieu de s'y mélanger ; aucun cadre sombre */
+.suite-scene > .choix:last-child { bottom: -.5rem; background: none; border-radius: 12px; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }

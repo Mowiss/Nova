@@ -2,11 +2,14 @@
 .deja-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 899px) {
   .jeu:not(.choix-heros) > .table { container-type: size; }
-  .jeu:not(.tutoriel, .choix-heros) .scene:not(.sans-carte) { --carte: clamp(92px, (100cqh - 9rem) * .6176, 40cqw); grid-template-columns: var(--carte) minmax(0, 1fr); }
+  .jeu:not(.tutoriel, .choix-heros) .scene:not(.sans-carte) { --carte: clamp(92px, (100cqh - var(--bande) - 9rem) * .6176, 40cqw); grid-template-columns: var(--carte) minmax(0, 1fr); }
   /* Peu de boutons : ils tiennent à droite, et la carte prend toute la hauteur */
-  .jeu:not(.tutoriel, .choix-heros) .scene.a-cote { --carte: clamp(110px, (100cqh - 1.1rem) * .6176, 44cqw); grid-template-rows: auto minmax(0, 1fr); }
+  .jeu:not(.tutoriel, .choix-heros) .scene.a-cote { --carte: clamp(110px, (100cqh - var(--bande) - 1.1rem) * .6176, 44cqw); grid-template-rows: auto minmax(0, 1fr); }
   .jeu:not(.tutoriel, .choix-heros) .scene.a-cote > .montree { grid-row: 1 / 3; }
   .jeu:not(.tutoriel, .choix-heros) .scene.a-cote > .suite-scene { grid-column: 2; align-content: start; }
+  /* Un récit long défile dans sa colonne : les boutons restent sous lui, à hauteur de la carte */
+  .scene.a-cote :is(.deroule, .evenements) { max-height: calc(var(--carte, 130px) * 1.619 - 8.4rem); min-height: 3rem; overflow-y: auto; scrollbar-width: none; mask-image: linear-gradient(#000 calc(100% - 1rem), transparent); padding-bottom: .8rem; }
+  .a-cote .ecarts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .scene h2 { line-height: 1.1; text-wrap: balance; }
   .scene .pourquoi { font-size: .95rem; line-height: 1.2; }
   .a-cote .pourquoi .mini { display: none; }

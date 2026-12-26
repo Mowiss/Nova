@@ -21,7 +21,7 @@ import { installable, installer, preparerHorsLigne } from "./installer.js";
 import { animerTrajets, dessinerPioches, DOS, places } from "./pioches.js";
 
 const $ = (s) => document.querySelector(s);
-const VERSION = "2.7";
+const VERSION = "2.8";
 /** Version pour les testeurs, assemblée par outils/preparer-joueurs.sh : mêmes cartes que dans l'atelier, mais sans l'atelier. */
 const JOUEURS = document.documentElement.dataset.version === "joueurs";
 const montrerAtelier = JOUEURS ? null : (await import("./atelier.js")).montrerAtelier;
@@ -822,6 +822,8 @@ function dessinerScene(d) {
   if (carte && !aCote && bas.querySelector(".duel")) haut.append(bas.querySelector(".duel"));
   scene.dataset.montre = String(montre);
   scene.replaceChildren(...[carte, haut, bas].filter(Boolean));
+  const recit_ = scene.querySelector(".evenements");
+  if (recit_) recit_.scrollTop = recit_.scrollHeight; // le plus récent d'abord sous les yeux
 }
 /** En ligne, pendant qu'un autre joueur décide : la carte en jeu, ce qui s'est passé depuis le début du tour et qui l'on attend. */
 function sceneSpectateur(d, haut, bas) {

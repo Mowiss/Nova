@@ -22,6 +22,7 @@ GitHub conserve tous les états du projet. Pour revenir à une version, il suffi
 
 | Version | Date | Contenu |
 |---|---|---|
+| 2.8 | 26/12/2026 | Table sans fond sombre, avec une ombre portée |
 | 2.7 | 26/12/2026 | Toucher une carte la fait venir en grand en tournant sur elle-même, fond flou ; toucher à côté la renvoie à sa place |
 | 2.6 | 26/12/2026 | Le texte des cartes n'est plus recopié à côté : la carte est agrandie |
 | 2.5 | 26/12/2026 | Table recadrée par Momo, décor toujours à jour après une mise en ligne |
